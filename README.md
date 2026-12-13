@@ -29,7 +29,8 @@
 
 - [黏土制作包说明](clay/README.md) 收录原图、材质预设、Blender 样块、Three.js 函数和跨城市提示词。
 - [苏州美术与地理依据](design/references.md) 区分已核对的空间关系、虚构住址和示意区域。[苏州黏土概念图](design/targets/suzhou-01.png) 仅供比色和造型评审。
-- [本轮规格](docs/SPEC.md) · [玩法取舍](docs/PLAY.md) · [键鼠、触控与间距实测](qa/r03/README.md) · [第二轮导航复测](qa/r02/README.md) · [首轮实测](qa/README.md) · [图文对照页](review.html)
+- [项目入口](docs/SPEC.md) · [任务队列](docs/sdd/tasks.md) · [单卡执行规则](docs/sdd/RUN.md)。运行 `node tools/card.mjs` 查当前卡，`node tools/card.mjs --check` 校验队列与各卡上下文。
+- [本轮规格](docs/SZ-00.md) · [玩法取舍](docs/PLAY.md) · [键鼠、触控与间距实测](qa/r03/README.md) · [第二轮导航复测](qa/r02/README.md) · [首轮实测](qa/README.md) · [图文对照页](review.html)
 
 ### 本地重建
 
