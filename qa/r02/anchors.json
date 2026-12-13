@@ -1,0 +1,57 @@
+{
+  "html": "2cea4a804b82fd798b9a7b175d55190e1d9db7587c80a739a2813dc2cc5c1965",
+  "errors": [],
+  "measurements": [
+    {
+      "test": "off-centre wheel",
+      "actual": 675.011,
+      "expected": 675.0106647800258,
+      "error": 0.00033521997420393745,
+      "pass": true
+    },
+    {
+      "test": "pan",
+      "actual": 864,
+      "expected": 864,
+      "error": 0,
+      "pass": true
+    },
+    {
+      "test": "pan after resize",
+      "actual": 864,
+      "expected": 864,
+      "error": 0,
+      "pass": true
+    },
+    {
+      "test": "cancel after rotation",
+      "actual": 864,
+      "expected": 864,
+      "error": 0,
+      "pass": true
+    },
+    {
+      "test": "off-centre pinch with pan",
+      "actual": 150,
+      "expected": 150,
+      "error": 0,
+      "pass": true
+    },
+    {
+      "test": "drag from label",
+      "actual": 245,
+      "expected": 245,
+      "error": 0,
+      "pass": true
+    },
+    {
+      "test": "pinch from label",
+      "actual": 180,
+      "expected": 180,
+      "error": 0,
+      "pass": true
+    }
+  ],
+  "saveUnchanged": true,
+  "pass": true
+}

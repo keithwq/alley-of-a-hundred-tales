@@ -6,7 +6,7 @@ import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {model} from '../maps/suzhou/model.mjs'
 import {verify} from '../maps/suzhou/verify.mjs'
-import {city} from '../maps/suzhou/city.mjs'
+import {city,landmarks} from '../maps/suzhou/city.mjs'
 const dir=process.argv[2]||'output/build'
 mkdirSync(dir,{recursive:true})
 verify(city)
@@ -40,7 +40,10 @@ a.forEach((v,i)=>{
   v.matrix.forEach((n,k)=>{max=Math.max(max,Math.abs(n-w.matrix[k]))})
 })
 if(!(max<.0001))throw Error('实例位姿误差 '+max)
-const {outputFiles}=await build({entryPoints:['src/main.mjs'],bundle:true,write:false,minify:true,format:'iife',legalComments:'inline',target:'es2022'})
+const thumbnails=Object.fromEntries(Object.keys(landmarks).map(id=>[
+  id,'data:image/jpeg;base64,'+read('src/landmarks/'+id+'.jpg').toString('base64')
+]))
+const {outputFiles}=await build({define:{LANDMARK_SHOTS:JSON.stringify(thumbnails)},entryPoints:['src/main.mjs'],bundle:true,write:false,minify:true,format:'iife',legalComments:'inline',target:'es2022'})
 const html=read('src/page.html','utf8').replace('/*style*/',()=>read('src/style.css','utf8'))
   .replace('/*app*/',()=>outputFiles[0].text.replaceAll('</script','<\\/script'))
   .replace('<!--license-->',()=>'<!--'+read('node_modules/three/LICENSE','utf8')+'-->')

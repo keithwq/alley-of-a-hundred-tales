@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "npm test && npm run build && node tools/browser.mjs",
+    "check": "npm test && npm run build && node tools/view-regression.mjs && node tools/browser.mjs",
     "pack": "node tools/pack.mjs"
   },
   "dependencies": {

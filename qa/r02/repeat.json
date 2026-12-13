@@ -1,0 +1,13 @@
+{
+  "city": "suzhou",
+  "instances": 10297,
+  "groups": 222,
+  "triangles": 1167944,
+  "max": 5.960464477539063e-8,
+  "glb": "c046e20793312c6cafb209c2ec2f7814fe07f204d1e5c5b2a33c83b397fcd7aa",
+  "html": "2cea4a804b82fd798b9a7b175d55190e1d9db7587c80a739a2813dc2cc5c1965",
+  "bytes": {
+    "glb": 1510108,
+    "html": 777205
+  }
+}

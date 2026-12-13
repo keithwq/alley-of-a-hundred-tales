@@ -1,7 +1,8 @@
 import * as T from 'three'
 import {light,texture,recipe} from '../clay/kit.mjs'
-import {viewFor} from './camera.mjs'
-import {homes,landmarks,hometown} from '../maps/suzhou/city.mjs'
+import {viewFor,resizeView,moveView,northAngle} from './camera.mjs'
+import {menu,mapLabels} from './atlas.mjs'
+import {homes,hometown} from '../maps/suzhou/city.mjs'
 import {model,person} from '../maps/suzhou/model.mjs'
 import {wake,preview,choose,restore,encode,status,time,saveKey} from './life.mjs'
 
@@ -43,12 +44,23 @@ function boot(){
   const hero=person('#ec3c23')
   hero.rotation.y=.4
   scene.add(hero)
+  // 先读街景深度，只画被遮住的人形。真人物最后按正常深度绘制，覆盖可见部分。
+  const silhouette=hero.clone()
+  const amber=new T.MeshBasicMaterial({color:0xffc44f,depthFunc:T.GreaterDepth,depthWrite:false})
+  silhouette.renderOrder=1
+  hero.renderOrder=2
+  for(const part of silhouette.children){
+    part.material=amber;part.instanceColor=null
+    part.castShadow=part.receiveShadow=false
+  }
+  scene.add(silhouette)
   const ring=new T.Mesh(new T.TorusGeometry(.54,.062,8,32),new T.MeshBasicMaterial({color:0xffdf69}))
   ring.rotation.x=Math.PI/2;scene.add(ring)
   const trail=new T.InstancedMesh(new T.SphereGeometry(.088,7,5),new T.MeshBasicMaterial({color:0xfff5c2}),300)
   trail.frustumCulled=false;trail.count=0;scene.add(trail)
 
-  let selected='',key=s.rev?'me':'birth',view=viewFor(key,s,innerWidth/innerHeight),previous=null
+  let aspect=innerWidth/innerHeight,selected='',view=viewFor(s.rev?'me':'birth',s,aspect),previous=null
+  const labels=mapLabels($('atlas-pins'),navigate)
   const fingers=new Map()
   let drag=null
   const pins={}
@@ -59,7 +71,7 @@ function boot(){
     $('pins').append(b);pins[id]=b
   }
   function frame(){
-    const aspect=innerWidth/innerHeight,tall=aspect<.86
+    const tall=aspect<.86
     let {x,z,y,span,yaw,elevation}=view,oy=0
     if(selected){
       const site=sites[selected]
@@ -75,6 +87,8 @@ function boot(){
     camera.lookAt(look)
     Object.assign(camera,{left:-width/2,right:width/2,top:h*(.5+oy),bottom:h*(-.5+oy)})
     camera.updateProjectionMatrix()
+    const overview=!selected&&span>=viewFor('wide',s,aspect).span*.8
+    silhouette.visible=!overview&&!main.classList.contains('quiet')
     renderer.render(scene,camera)
     $('viewpoint').hidden=!view.label
     $('viewpoint').textContent=view.label||''
@@ -82,7 +96,12 @@ function boot(){
     const toolbar=document.querySelector('nav')
     if(!selected&&tall&&!main.classList.contains('quiet'))toolbar.style.bottom=innerHeight-$('note').getBoundingClientRect().top+12+'px'
     else toolbar.style.bottom=''
-    const avoid=[toolbar,$('note'),$('places'),$('viewpoint')].map(el=>el.getBoundingClientRect())
+    $('compass').style.setProperty('--direction',northAngle(view)+'deg')
+    $('atlas-pins').hidden=!overview
+    $('pins').hidden=overview
+    if(selected||main.classList.contains('quiet'))return
+    const avoid=[toolbar,$('note'),$('places'),$('viewpoint'),$('compass'),$('stats'),document.querySelector('header')].map(el=>el.getBoundingClientRect())
+    if(overview){labels(camera,hero.position,avoid);return}
     for(const id of new Set([s.place,'studio','shop','gate','home','garden','wall'])){
       const {x,z}=sites[id], b=pins[id]
       const v=new T.Vector3(x,id===s.place?2.38:1.29,z).project(camera)
@@ -96,9 +115,9 @@ function boot(){
     }
   }
   function navigate(target){
-    key=target;selected='';previous=null
+    resetGesture();selected='';previous=null
     main.classList.remove('focus');$('detail').hidden=true;trail.count=0
-    view=viewFor(key,s,innerWidth/innerHeight)
+    view=viewFor(target,s,aspect)
     frame()
   }
   function cancel(){
@@ -112,6 +131,7 @@ function boot(){
     pins.home.textContent=sites.home.name
     const site=sites[s.place]
     hero.position.set(site.x,.13,site.z)
+    silhouette.position.copy(hero.position)
     ring.position.set(site.x,.17,site.z)
     renderer.shadowMap.needsUpdate=true
     $('clock').innerHTML='第 '+s.day+' 天 <span>'+time(s.at)+'</span>'
@@ -136,7 +156,7 @@ function boot(){
   function inspect(id){
     if(s.ending){journal();return}
     const proposal=preview(s,id),{task,path,why,end,energy}=proposal,site=sites[id]
-    previous={...view}
+    resetGesture();previous={...view}
     selected=id;main.classList.add('focus')
     view={...view,span:innerWidth<680?13:23,yaw:recipe.suzhou.camera.yaw}
     $('detail').hidden=false
@@ -178,58 +198,73 @@ function boot(){
     for(const btn of $('inside').querySelectorAll('button'))btn.onclick=()=>{$('paper').close();inspect(btn.dataset.id)}
   }
   $('nav').onclick=()=>{
-    const item=(id,name,caption,cls='')=>'<button class="destination '+cls+'" data-target="'+id+'">'+name+'<small>'+caption+' ›</small></button>'
-    sheet('<h2>一键导航</h2><p>切换视角，人物留在原地。</p>'+
-      item('me','我的位置',sites[s.place].name,'shortcut')+item('birth','我的出生地',sites.home.name,'shortcut')+
-      item('wide','全景','苏州','shortcut')+'<h3>按地标查看街区</h3>'+
-      Object.entries(landmarks).map(([id,p])=>item(id,p.name,p.district)).join(''))
+    sheet(menu(sites,s.place,view.label?view.key:null))
     for(const el of $('inside').querySelectorAll('[data-target]'))el.onclick=()=>{
       $('paper').close();navigate(el.dataset.target)
     }
   }
-  function bounded(width){
-    return T.MathUtils.clamp(width,7.2,viewFor('wide',s,innerWidth/innerHeight).span)
+  function resetGesture(){
+    fingers.clear()
+    drag=null
   }
-  function zoom(ratio){
-    view.span=bounded(view.span*ratio)
-    if(!selected&&view.span===viewFor('wide',s,innerWidth/innerHeight).span){navigate('wide');return}
-    if(key==='wide')view.label=''
+  function adjust(origin,from,to,ratio){
+    view=moveView(origin,from,to,ratio,innerWidth,innerHeight,viewFor('wide',s,aspect))
     frame()
+  }
+  function zoom(ratio,at={x:innerWidth/2,y:innerHeight/2}){
+    if(selected){
+      view.span=T.MathUtils.clamp(view.span*ratio,7.2,viewFor('wide',s,aspect).span)
+      frame()
+      return
+    }
+    resetGesture()
+    adjust(view,at,at,ratio)
   }
   $('plus').onclick=()=>zoom(.77);$('minus').onclick=()=>zoom(1.3)
   $('locate').onclick=()=>navigate('me')
-  $('spin').onclick=()=>{view.yaw=(view.yaw+60)%360;frame()}
+  $('spin').onclick=()=>{resetGesture();view.yaw=(view.yaw+60)%360;frame()}
   $('clean').onclick=()=>{$('clean').textContent=main.classList.toggle('quiet')?'返回':'纯景';frame()}
-  canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(T.MathUtils.clamp(e.deltaY*.0018,-.5,.5)))}
-  function gesture(){
-    const [a,b]=fingers.values()
-    if(!a)return null
-    if(!b)return {x:a.x,z:a.y,distance:0}
-    return {x:(a.x+b.x)/2,z:(a.y+b.y)/2,distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+  const surface=e=>e.target.closest('canvas,.pin,.map-label')
+  main.onwheel=e=>{
+    if(!surface(e))return
+    e.preventDefault()
+    const unit=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1
+    zoom(Math.exp(T.MathUtils.clamp(e.deltaY*unit*.0018,-.5,.5)),{x:e.clientX,y:e.clientY})
   }
-  function begin(){drag={...gesture(),origin:{...view}}}
-  canvas.onpointerdown=e=>{
-    if(selected||fingers.size>=2)return
-    canvas.setPointerCapture(e.pointerId)
+  function begin(){
+    const [a,b]=fingers.values()
+    if(!a){drag=null;return}
+    drag={...gesture(a,b),origin:view}
+  }
+  function gesture(a,b){
+    if(!b)return {...a,distance:0}
+    return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+  }
+  // 标牌也属于可拖动的地图。保留点击和键盘激活，吞掉拖拽末尾的合成点击。
+  let moved=false
+  main.addEventListener('click',e=>{
+    if(moved&&e.detail&&surface(e)){e.preventDefault();e.stopPropagation()}
+  },true)
+  main.onpointerdown=e=>{
+    const el=surface(e)
+    if(!el||selected||fingers.size>=2||e.button!==0)return
+    moved=fingers.size>0
+    el.setPointerCapture(e.pointerId)
     fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});begin()
   }
-  canvas.onpointermove=e=>{
+  main.onpointermove=e=>{
     if(!fingers.has(e.pointerId))return
     fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
-    const g=gesture(),o=drag.origin
-    view.span=bounded(g.distance?o.span*drag.distance/g.distance:o.span)
-    const a=o.yaw*Math.PI/180,dx=(g.x-drag.x)*view.span/innerWidth,dz=(g.z-drag.z)*view.span/innerWidth/Math.sin(o.elevation*Math.PI/180)
-    view.x=T.MathUtils.clamp(o.x-dx*Math.cos(a)-dz*Math.sin(a),-26,24)
-    view.z=T.MathUtils.clamp(o.z+dx*Math.sin(a)-dz*Math.cos(a),-15,13)
-    view.label=''
-    frame()
+    const g=gesture(...fingers.values())
+    if(!moved&&Math.hypot(g.x-drag.x,g.y-drag.y)<5)return
+    moved=true
+    adjust(drag.origin,drag,g,g.distance?drag.distance/g.distance:1)
   }
   function end(e){
-    if(!fingers.delete(e.pointerId))return
-    if(drag.distance&&view.span>=viewFor('wide',s,innerWidth/innerHeight).span)navigate('wide')
-    begin()
+    if(fingers.delete(e.pointerId))begin()
   }
-  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=end
+  main.onpointerup=main.onpointercancel=main.onlostpointercapture=end
+  window.addEventListener('blur',resetGesture)
   window.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!$('paper').open){
       if(main.classList.contains('quiet'))$('clean').click()
@@ -240,8 +275,14 @@ function boot(){
   function resize(){
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
     renderer.setSize(innerWidth,innerHeight,false)
-    if(selected){previous=viewFor(key,s,innerWidth/innerHeight);view.span=innerWidth<680?13:23;frame()}
-    else navigate(key)
+    resetGesture()
+    const next=innerWidth/innerHeight
+    if(selected){
+      previous=resizeView(previous,s,aspect,next)
+      view.span=innerWidth<680?13:23
+    }else view=resizeView(view,s,aspect,next)
+    aspect=next
+    frame()
   }
   window.addEventListener('resize',resize)
   showState();resize()
