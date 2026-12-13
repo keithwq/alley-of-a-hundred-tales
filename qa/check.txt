@@ -1,0 +1,47 @@
+
+> 18city@0.1.0 check
+> npm test && npm run build && node tools/browser.mjs
+
+
+> 18city@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ SZ-00.1 原图指纹 (8.4738ms)
+✔ SZ-00.2 各出生地往返、巷桥与跨区路径 (26.2908ms)
+✔ SZ-00.2 反例须拒绝删桥、换桥、路河颠倒和节点落水 (0.9863ms)
+✔ SZ-00.3 出生 / 人物 / 地标 / 全景相互独立 (2.8256ms)
+✔ SZ-00.4 预览不扣费，画铺解锁面试，旧确认不重复执行 (0.7166ms)
+✔ SZ-00.4 过晚、缺精力、缺钱均可回家，面试有截止时间 (0.796ms)
+✔ SZ-00.4 结局分化、三日房租一次、存档重载和旧档 (2.9416ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 258.3576
+
+> 18city@0.1.0 build
+> node tools/build.mjs
+
+{
+  city: 'suzhou',
+  instances: 10297,
+  groups: 222,
+  triangles: 1167944,
+  max: 5.960464477539063e-8,
+  glb: 'c046e20793312c6cafb209c2ec2f7814fe07f204d1e5c5b2a33c83b397fcd7aa',
+  html: 'cc84b0ea21d39f6a015874d92ea1487e0694d0ea7f68e78e1b702c0daaa6bcc8',
+  bytes: { glb: 1510108, html: 627076 }
+}
+OK 390 第 1 天
+10:13 48 币
+精力 69　画艺 1 沿河的两份约定
+OK 844 第 1 天
+10:43 48 币
+精力 69　画艺 1 沿河的两份约定
+OK 1536 第 1 天
+10:28 48 币
+精力 69　画艺 1 沿河的两份约定
+OK offline, no page errors, storage failure visible

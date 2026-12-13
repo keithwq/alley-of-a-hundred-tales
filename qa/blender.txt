@@ -1,0 +1,6 @@
+Info: Saved as "pigments.blend"
+Material roundtrip OK 16
+Blender 4.5.9 LTS (hash 8bf95cbd38d1 built 2026-04-21 01:33:45)
+Read blend: "D:\games\18city\output\blender-test\pigments.blend"
+
+Blender quit

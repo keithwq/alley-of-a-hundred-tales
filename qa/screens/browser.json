@@ -1,0 +1,80 @@
+{
+  "browser": "159.0.8154.6",
+  "file": "index.html",
+  "screens": [
+    {
+      "width": 390,
+      "height": 844,
+      "birth": "pingjiang",
+      "touch": true,
+      "pictures": [
+        "390-birth.jpg",
+        "390-nav.jpg",
+        "390-wide.jpg",
+        "390-shop.jpg",
+        "390-garden.jpg",
+        "390-wall.jpg",
+        "390-gate.jpg",
+        "390-studio.jpg",
+        "390-turn.jpg",
+        "390-zoom.jpg",
+        "390-pinch.jpg",
+        "390-preview.jpg",
+        "390-after.jpg",
+        "390-return-birth.jpg",
+        "390-ending.jpg"
+      ],
+      "pinch": true,
+      "settlement": "第 1 天\n10:13 48 币\n精力 69　画艺 1",
+      "ending": "沿河的两份约定"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "birth": "huxi",
+      "touch": true,
+      "pictures": [
+        "844-birth.jpg",
+        "844-nav.jpg",
+        "844-wide.jpg",
+        "844-gate.jpg",
+        "844-studio.jpg",
+        "844-turn.jpg",
+        "844-zoom.jpg",
+        "844-preview.jpg",
+        "844-after.jpg",
+        "844-return-birth.jpg",
+        "844-ending.jpg"
+      ],
+      "settlement": "第 1 天\n10:43 48 币\n精力 69　画艺 1",
+      "ending": "沿河的两份约定"
+    },
+    {
+      "width": 1536,
+      "height": 1024,
+      "birth": "gusu",
+      "touch": false,
+      "pictures": [
+        "1536-birth.jpg",
+        "1536-nav.jpg",
+        "1536-wide.jpg",
+        "1536-gate.jpg",
+        "1536-studio.jpg",
+        "1536-turn.jpg",
+        "1536-zoom.jpg",
+        "1536-wheel.jpg",
+        "1536-preview.jpg",
+        "1536-after.jpg",
+        "1536-return-birth.jpg",
+        "1536-ending.jpg"
+      ],
+      "wheel": true,
+      "settlement": "第 1 天\n10:28 48 币\n精力 69　画艺 1",
+      "ending": "沿河的两份约定"
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "storage": "write refused, warning visible, session playable",
+  "pass": true
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "refs": {
+    "town-2.5d-v1.png": "c8386e21ff3cc1c3272564528c0f4a702c7bad8cb440c9f8414f97c2912e0baa",
+    "post-reference.png": "b1562c5971e07973a4c20f7741885f9ab8441be2239f0b291a180d1e158ecd03"
+  },
+  "source": {
+    "camera": {"projection":"orthographic","yaw":-35,"elevation":30,"frame":[1536,1024]},
+    "clay": {"cream":"#ffedbd","gold":"#ffb730","wood":"#a35b34","teal":"#267469","red":"#dd5036","ink":"#573932","glass":"#526964","greens":["#598930","#89ac36","#729b34","#a6bd47"]},
+    "blender": {"bevelMaxFraction":0.47,"bevelSegments":3,"noiseScale":13,"detail":2.5,"strength":0.29,"distance":0.032,"sunAngle":19,"sunPower":2.76,"sunColor":[1,0.84,0.65],"background":0.77},
+    "web": {"sun":"#ffecd1","intensity":2.5,"sky":"#fff8ee","ground":"#ffd5b5","fill":1.85,"direction":[-20,35,-4],"shadow":2048,"grain":0.016,"roughness":0.95}
+  },
+  "suzhou": {
+    "camera": {"yaw":14,"elevation":42},
+    "palette": {"wall":"#fff1d3","roof":"#414c59","ridge":"#566575","aqua":"#47b6b2","jade":"#408879","brick":"#dc5736","yellow":"#ffb93b","tea":"#786144","stone":"#e1c09d","window":"#416069","cedar":"#915333","path":"#efd5ad","road":"#bf9d86","lawn":"#aac757","lake":"#4ab7c5","mint":"#70c5ba"},
+    "sunPosition":[-32,50,25],"sunPower":2.55,"fill":1.68,"grain":0.037,"seed":73
+  }
+}
