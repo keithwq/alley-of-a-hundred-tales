@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {light,texture,recipe} from '../clay/kit.mjs'
-import {viewFor,resizeView,moveView,northAngle} from './camera.mjs'
+import {viewFor,resizeView,moveView,northAngle,orient,gesture,twoFingerView} from './camera.mjs'
+import {installKeys,guide} from './desktop.mjs'
 import {menu,mapLabels} from './atlas.mjs'
 import {homes,hometown} from '../maps/suzhou/city.mjs'
 import {model,person} from '../maps/suzhou/model.mjs'
@@ -62,7 +63,7 @@ function boot(){
   let aspect=innerWidth/innerHeight,selected='',view=viewFor(s.rev?'me':'birth',s,aspect),previous=null
   const labels=mapLabels($('atlas-pins'),navigate)
   const fingers=new Map()
-  let drag=null
+  let drag=null,orbit=null,returnTo=null
   const pins={}
   for(const [id,site] of Object.entries(sites)){
     const b=document.createElement('button')
@@ -79,7 +80,7 @@ function boot(){
       if(tall)oy=-.045
     }
     const width=span,h=width/aspect
-    const elev=(selected?(selected==='gate'?33:38):elevation)*Math.PI/180,a=yaw*Math.PI/180
+    const elev=elevation*Math.PI/180,a=yaw*Math.PI/180
     const shift=selected&&!tall?-.135*width:0
     const look=new T.Vector3(x,selected?1.25:y,z)
     look.add(new T.Vector3(Math.cos(a),0,-Math.sin(a)).multiplyScalar(shift))
@@ -96,11 +97,12 @@ function boot(){
     const toolbar=document.querySelector('nav')
     if(!selected&&tall&&!main.classList.contains('quiet'))toolbar.style.bottom=innerHeight-$('note').getBoundingClientRect().top+12+'px'
     else toolbar.style.bottom=''
+    $('angles').textContent='朝向 '+Math.round(yaw)%360+'°　俯角 '+Math.round(elevation)+'°'
     $('compass').style.setProperty('--direction',northAngle(view)+'deg')
     $('atlas-pins').hidden=!overview
     $('pins').hidden=overview
     if(selected||main.classList.contains('quiet'))return
-    const avoid=[toolbar,$('note'),$('places'),$('viewpoint'),$('compass'),$('stats'),document.querySelector('header')].map(el=>el.getBoundingClientRect())
+    const avoid=[$('mouseTip'),toolbar,$('note'),$('places'),$('viewpoint'),$('compass'),$('stats'),document.querySelector('header')].map(el=>el.getBoundingClientRect())
     if(overview){labels(camera,hero.position,avoid);return}
     for(const id of new Set([s.place,'studio','shop','gate','home','garden','wall'])){
       const {x,z}=sites[id], b=pins[id]
@@ -115,16 +117,19 @@ function boot(){
     }
   }
   function navigate(target){
-    resetGesture();selected='';previous=null
+    stopKeys();resetGesture();selected='';previous=null;returnTo=null
     main.classList.remove('focus');$('detail').hidden=true;trail.count=0
     view=viewFor(target,s,aspect)
     frame()
   }
   function cancel(){
     if(!previous)return
-    selected='';view=previous;previous=null
+    stopKeys();resetGesture();selected='';view=previous;previous=null
     main.classList.remove('focus');$('detail').hidden=true;trail.count=0
     frame()
+    const origin=returnTo?.offsetWidth?returnTo:$('places')
+    returnTo=null
+    origin.focus({preventScroll:true})
   }
   function showState(){
     sites=hometown(s.birth).sites
@@ -156,9 +161,10 @@ function boot(){
   function inspect(id){
     if(s.ending){journal();return}
     const proposal=preview(s,id),{task,path,why,end,energy}=proposal,site=sites[id]
-    resetGesture();previous={...view}
+    returnTo=document.activeElement
+    stopKeys();resetGesture();previous={...view}
     selected=id;main.classList.add('focus')
-    view={...view,span:innerWidth<680?13:23,yaw:recipe.suzhou.camera.yaw}
+    view={...view,span:innerWidth<680?13:23,yaw:recipe.suzhou.camera.yaw,elevation:id==='gate'?33:38}
     $('detail').hidden=false
     const chips=['到达 '+time(s.at+path.minutes),id==='home'?(s.day===3?'结算房租':'次日 08:00'):'结束 '+time(end)]
     if(task.cash)chips.push((task.cash>0?'+':'')+task.cash+' 币')
@@ -174,6 +180,7 @@ function boot(){
       if(next===s)return
       s=next
       save();showState();navigate('me')
+      $('places').focus({preventScroll:true})
       if(s.ending)journal()
     }
     drawPath(path.points)
@@ -181,8 +188,14 @@ function boot(){
     $('back').focus({preventScroll:true})
   }
   function sheet(html){
+    stopKeys();resetGesture()
     $('paper').classList.toggle('atlas',html.includes('data-target'))
-    $('inside').innerHTML=html;$('paper').showModal();$('paper').scrollTop=0
+    $('inside').innerHTML=html
+    $('paper').setAttribute('aria-label',$('inside').querySelector('h2').textContent)
+    $('paper').showModal()
+    const first=$('inside').querySelector('[data-target],[data-id]')||$('dismiss')
+    first.focus({preventScroll:true})
+    $('paper').scrollTop=0
   }
   function journal(){
     const logs=s.log.map(({day,id,at,story})=>'<div class="log"><small>第 '+day+' 天　'+time(at)+'　'+sites[id].name+'</small><p>'+story+'</p></div>')
@@ -191,6 +204,7 @@ function boot(){
       s=newLife();save();$('paper').close();showState();navigate('birth')
     }
   }
+  $('controls').onclick=()=>sheet(guide())
   $('diary').onclick=journal
   $('places').onclick=()=>{
     if(s.ending){journal();return}
@@ -206,6 +220,8 @@ function boot(){
   function resetGesture(){
     fingers.clear()
     drag=null
+    orbit=null
+    main.classList.remove('turning')
   }
   function adjust(origin,from,to,ratio){
     view=moveView(origin,from,to,ratio,innerWidth,innerHeight,viewFor('wide',s,aspect))
@@ -222,11 +238,19 @@ function boot(){
   }
   $('plus').onclick=()=>zoom(.77);$('minus').onclick=()=>zoom(1.3)
   $('locate').onclick=()=>navigate('me')
-  $('spin').onclick=()=>{resetGesture();view.yaw=(view.yaw+60)%360;frame()}
+  function turn(yaw,elevation=view.elevation){
+    view=orient(view,yaw,elevation)
+    frame()
+  }
+  $('spin').onclick=()=>{resetGesture();turn(view.yaw+60)}
   $('clean').onclick=()=>{$('clean').textContent=main.classList.toggle('quiet')?'返回':'纯景';frame()}
   const surface=e=>e.target.closest('canvas,.pin,.map-label')
+  main.oncontextmenu=e=>{
+    if(surface(e)&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey)e.preventDefault()
+  }
   main.onwheel=e=>{
-    if(!surface(e))return
+    if(!surface(e)||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+    stopKeys()
     e.preventDefault()
     const unit=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1
     zoom(Math.exp(T.MathUtils.clamp(e.deltaY*unit*.0018,-.5,.5)),{x:e.clientX,y:e.clientY})
@@ -236,10 +260,6 @@ function boot(){
     if(!a){drag=null;return}
     drag={...gesture(a,b),origin:view}
   }
-  function gesture(a,b){
-    if(!b)return {...a,distance:0}
-    return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
-  }
   // 标牌也属于可拖动的地图。保留点击和键盘激活，吞掉拖拽末尾的合成点击。
   let moved=false
   main.addEventListener('click',e=>{
@@ -247,32 +267,69 @@ function boot(){
   },true)
   main.onpointerdown=e=>{
     const el=surface(e)
-    if(!el||selected||fingers.size>=2||e.button!==0)return
+    if(!el||orbit||fingers.size>=2)return
+    const orbitButton=e.button===2||e.button===1||(e.button===0&&e.shiftKey)
+    if(e.pointerType==='mouse'&&orbitButton&&!fingers.size&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      e.preventDefault()
+      moved=true
+      canvas.setPointerCapture(e.pointerId)
+      orbit={id:e.pointerId,x:e.clientX,y:e.clientY,buttons:e.buttons,origin:view}
+      main.classList.add('turning')
+      return
+    }
+    if(selected||e.button!==0)return
     moved=fingers.size>0
     el.setPointerCapture(e.pointerId)
     fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});begin()
   }
   main.onpointermove=e=>{
+    if(orbit?.id===e.pointerId){
+      if(!(e.buttons&orbit.buttons)){resetGesture();return}
+      turn(orbit.origin.yaw+(e.clientX-orbit.x)*.3,orbit.origin.elevation-(e.clientY-orbit.y)*.2)
+      return
+    }
     if(!fingers.has(e.pointerId))return
     fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
     const g=gesture(...fingers.values())
     if(!moved&&Math.hypot(g.x-drag.x,g.y-drag.y)<5)return
     moved=true
-    adjust(drag.origin,drag,g,g.distance?drag.distance/g.distance:1)
+    if(g.distance){
+      view=twoFingerView(drag,g,innerWidth,innerHeight,viewFor('wide',s,aspect))
+      frame()
+    }else adjust(drag.origin,drag,g,1)
   }
   function end(e){
+    if(orbit?.id===e.pointerId){resetGesture();return}
     if(fingers.delete(e.pointerId))begin()
   }
   main.onpointerup=main.onpointercancel=main.onlostpointercapture=end
   window.addEventListener('blur',resetGesture)
-  window.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!$('paper').open){
-      if(main.classList.contains('quiet'))$('clean').click()
-      else if(selected)cancel()
-      else navigate('me')
+  document.addEventListener('visibilitychange',resetGesture)
+  const quiet=()=>main.classList.contains('quiet')
+  const stopKeys=installKeys({
+    dialog:$('paper'),preview:()=>!!selected,quiet,
+    pan(x,y){
+      resetGesture()
+      adjust(view,{x:0,y:0},{x:-x,y:-y},1)
+    },
+    command({action,target}){
+      resetGesture()
+      if(target){navigate(target);return}
+      if(action==='back'){
+        if(quiet())$('clean').click()
+        else if(selected)cancel()
+        else navigate('me')
+      }else if(action==='left')turn(view.yaw-60)
+      else if(action==='raise'||action==='lower')turn(view.yaw,view.elevation+(action==='raise'?8:-8))
+      else{
+        const button=$(action)
+        if(['nav','places','controls','diary'].includes(action))button.focus({preventScroll:true})
+        button.click()
+      }
     }
   })
   function resize(){
+    stopKeys()
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
     renderer.setSize(innerWidth,innerHeight,false)
     resetGesture()

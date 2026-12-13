@@ -4,9 +4,18 @@ import {architecture} from './buildings.mjs'
 const {cream,gold,teal,red,ink,greens}=recipe.source.clay,p=recipe.suzhou.palette
 const pi=Math.PI
 
-export function model(c=city){
+export function model(c=city,plots){
   const kit=clayKit(),{box,ball,rod,hoop}=kit
-  const {house,tower,gate,cityWall,roof}=architecture(kit)
+  const {house:drawHouse,tower:drawTower,gate,cityWall,roof}=architecture(kit)
+  // 以瓦垄管径与屋檐外缘测量楼间净距，普通高楼按最宽的基座测量。
+  function house(x,z,w,d,...rest){
+    plots?.push({kind:'house',x,z,w:w+.45+.362,d:d+.62+.362})
+    drawHouse(x,z,w,d,...rest)
+  }
+  function tower(x,z,w,d,...rest){
+    plots?.push({kind:'tower',x,z,w:w+.22,d:d+.25})
+    drawTower(x,z,w,d,...rest)
+  }
   const rand=randomSource()
   const {water:W,streets:S,sites}=c
   const from=(a)=>a[Math.floor(rand()*a.length)]
@@ -89,29 +98,25 @@ export function model(c=city){
   street(S.pingjiang,-10,1.56,39,'#e2bd91')
   street(20,7.56,1.92,4.4,'#efbc8c')
   // 姑苏住宅、商业街与河岸画铺，入口朝向相连的步道
-  house(sites.home.x,-10.22,4.2,3.52,2.53,null,'#ffe1b2')
-  for(const x of [-22.5,-14.56])house(x,-10.1,3.03,3.41,3.25)
-  for(const x of [-22.86,-18.93,-14.91]){
-    if(x!==-18.93)house(x,-5.84,3.22,1.93,2.17)
-    if(x!==-18.93)house(x,5.98,3.23,2.5,2.11,null,from([p.wall,'#ffdfbc']))
-  }
-  house(sites.shop.x,-2.25,3.47,2.4,3.26,red,'#ffd888')
-  house(-22.96,-2.25,3.39,2.37,2.56,teal)
-  house(-15.04,-2.25,3.39,2.37,2.74,gold,'#ffce98')
-  for(const z of [-3.08,2.64])house(-8.27,z,4.25,3.19,2.28)
-  house(-8.23,7.41,3.48,1.95,2)
-  house(-8.33,-8.73,3.6,2.06,1.89)
-  for(const z of [-15.61,-10.43,-6.46,-2.75]){
-    const studio=z===-2.75
-    house(studio?1.61:1.15,z,studio?2.98:3.23,2.62,studio?3.1:2.14,studio?teal:null)
-  }
+  house(sites.home.x,-10.22,3.86,3.15,2.51,null,'#ffe1b2')
+  house(-23,-10.37,2.64,2.47,2.17)
+  house(-22.37,6.1,2.93,2.18,2.14,null,'#ffdfbc')
+  house(-15.64,6.21,2.79,2.21,2.18)
+  house(sites.shop.x,-2.25,3,2.22,2.79,red,'#ffd888')
+  house(-23.29,-2.25,2.39,1.99,2.37,teal)
+  house(-14.71,-2.25,2.39,1.99,2.44,gold,'#ffce98')
+  house(-8.47,-3.22,3.15,2.16,2.07)
+  house(-8.23,7.47,2.95,1.84,2)
+  house(-8.74,-8.83,2.71,2.01,2.11)
+  house(2.31,-14.61,2.94,2.32,2.17)
+  house(1.24,-7.84,2.81,2.31,2.42)
+  house(2.12,-2.13,2.82,1.98,2.35,teal)
   cityWall(4.45,4.98)
   gate(sites.gate.x,1.65)
   for(const [x,z,w,d,n,tint] of [
-    [16,-4.6,3.12,3.14,8,p.mint],[20.25,-5.46,4.16,3.96,9,'#549da8'],
-    [17.3,-10,4,4.15,12,'#91cebf'],[21.91,-11.83,3.44,3.25,7,'#54a5a1'],
-    [16.1,4.58,3.62,4.41,3,'#85caba'],[15.52,-.3,2.42,3.47,5,'#50a9ac'],
-    [22.75,6.43,2.45,3.3,2,'#66adaa']
+    [15.84,-4.88,2.77,2.94,7,p.mint],[20.91,-4.95,3.46,3.24,8,'#549da8'],
+    [17.01,-10.44,3.43,3.47,10,'#91cebf'],[22.05,-12.06,3.04,2.88,6,'#54a5a1'],
+    [15.5,4.95,2.84,3.24,3,'#85caba'],[22.94,6.87,2.1,2.73,2,'#66adaa']
   ])tower(x,z,w,d,n,tint)
   // 画面向外延展，不把街廓堆在悬空底座上。
   for(let row=-4;row<=4;row++)for(let col=-4;col<=5;col++){
@@ -120,8 +125,9 @@ export function model(c=city){
     if(x>-26&&z<15&&z>-18)continue
     if((x<-27&&row%3===0)||(z>16&&col%3===0)||(x===1&&z<0))continue
     if(x>5&&x<14||x>-6&&x<-2&&z<12)continue
-    if(x<7)house(x,z,3.58,3.1,2.09+rand()*.94)
-    else tower(x,z,3.62,3.43,3+Math.floor(rand()*5),from([p.mint,'#6da2ad']))
+    if((row*2+col)%4===0)continue
+    if(x<7)house(x,z,2.92,2.41,2.08+rand()*.45)
+    else tower(x,z,3.07,2.96,3+Math.floor(rand()*4),from([p.mint,'#6da2ad']))
   }
   // 园林有水、石和廊亭
   slab('#adca54',-10.8,-5.26,-18,-11.95,.06)
@@ -186,7 +192,23 @@ export function model(c=city){
     for(const j of [-1,1])box(ink,x+j*.58,.18,1.92,.121,.29,.34)
   }
   for(const x of [-23.68,-20.94,-17.05,-13.9])shrub(x,.98,.87)
-  bed(-19.07,-5.84,3.65,1.74);tree(-20.06,-5.83,.81)
+  // 住宅退让后的小院与沿河坐凳。低矮绿地保留门口到街巷的视线。
+  function yard(x,z,w,d){
+    box('#b5c961',x,.035,z,w,.14,d,.12)
+    for(const side of [-1,1])box(p.stone,x,.12,z+side*(d/2-.07),w,.19,.15,.07)
+    box('#a16744',x,.39,z,1.45,.17,.49)
+    for(const side of [-1,1])box(p.cedar,x+side*.52,.22,z,.16,.28,.37)
+    shrub(x-w*.33,z+.08,.63)
+  }
+  yard(-21.39,-5.94,4.69,1.98)
+  yard(-15.51,-5.81,3.15,1.78)
+  yard(-8.42,2.97,3.64,2.34)
+  yard(2.36,-10.91,3.94,2.21)
+  yard(15.2,.26,2.87,2.04)
+  for(const [x,z,s] of [[-14.79,-10.46,.89],[-23.22,-6.13,.74],[-7.13,2.43,.69],[3.88,-11.63,.81],[14.53,-.2,.64]])tree(x,z,s)
+  for(const [x,z,n] of [[-18,-8.22,6],[-22.93,-8.5,2],[1.29,-6.33,4],[16,6.85,2]]){
+    for(let i=0;i<n;i++)box('#eed0a9',x,.05,z+i*.66,1.08,.11,.58,.083)
+  }
   bed(1.05,2.24,3.44,2.03);tree(1.64,2.09,.84)
   for(const x of [-10,-7,-3,0,3,6,10,13,16,19,22,25]){
     if(x===6||x===25||x===-3)continue

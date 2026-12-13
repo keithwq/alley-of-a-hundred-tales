@@ -1,0 +1,230 @@
+{
+  "browser": "159.0.8154.6",
+  "file": "index.html",
+  "html": "c7a0881b5e55695ec96fd0a5686203909cddec2a8f5bd31d78bd268790ef6d28",
+  "screens": [
+    {
+      "width": 390,
+      "height": 844,
+      "birth": "pingjiang",
+      "touch": true,
+      "pictures": [
+        "390-birth-gusu.jpg",
+        "390-occlusion-gusu.jpg",
+        "390-birth-huxi.jpg",
+        "390-occlusion-huxi.jpg",
+        "390-occlusion-pingjiang.jpg",
+        "390-birth.jpg",
+        "390-nav.jpg",
+        "390-wide.jpg",
+        "390-shop.jpg",
+        "390-garden.jpg",
+        "390-wall.jpg",
+        "390-gate.jpg",
+        "390-studio.jpg",
+        "390-turn.jpg",
+        "390-zoom.jpg",
+        "390-pinch.jpg",
+        "390-preview.jpg",
+        "390-after.jpg",
+        "390-return-birth.jpg",
+        "390-ending.jpg"
+      ],
+      "starts": [
+        {
+          "birth": "gusu",
+          "image": "390-birth-gusu.jpg",
+          "targets": [
+            "shop",
+            "garden",
+            "studio",
+            "wall",
+            "gate"
+          ]
+        },
+        {
+          "birth": "huxi",
+          "image": "390-birth-huxi.jpg",
+          "targets": [
+            "shop",
+            "garden",
+            "studio",
+            "wall",
+            "gate"
+          ]
+        },
+        {
+          "birth": "pingjiang",
+          "image": "390-birth.jpg",
+          "targets": [
+            "shop",
+            "garden",
+            "studio",
+            "wall",
+            "gate"
+          ]
+        }
+      ],
+      "occlusion": {
+        "gusu": {
+          "visible": 670,
+          "quiet": 0
+        },
+        "huxi": {
+          "visible": 699,
+          "quiet": 0
+        },
+        "pingjiang": {
+          "visible": 507,
+          "quiet": 0
+        }
+      },
+      "landmarkTaps": [
+        "观前街",
+        "水榭",
+        "积庆桥",
+        "相门",
+        "东方之门"
+      ],
+      "pinch": true,
+      "settlement": "第 1 天\n10:13 48 币\n精力 69　画艺 1",
+      "ending": "沿河的两份约定"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "birth": "huxi",
+      "touch": true,
+      "pictures": [
+        "844-birth-gusu.jpg",
+        "844-birth-pingjiang.jpg",
+        "844-birth.jpg",
+        "844-nav.jpg",
+        "844-wide.jpg",
+        "844-gate.jpg",
+        "844-studio.jpg",
+        "844-turn.jpg",
+        "844-zoom.jpg",
+        "844-preview.jpg",
+        "844-after.jpg",
+        "844-return-birth.jpg",
+        "844-ending.jpg"
+      ],
+      "starts": [
+        {
+          "birth": "gusu",
+          "image": "844-birth-gusu.jpg",
+          "targets": [
+            "shop",
+            "garden",
+            "studio",
+            "wall",
+            "gate"
+          ]
+        },
+        {
+          "birth": "pingjiang",
+          "image": "844-birth-pingjiang.jpg",
+          "targets": [
+            "shop",
+            "garden",
+            "studio",
+            "wall",
+            "gate"
+          ]
+        },
+        {
+          "birth": "huxi",
+          "image": "844-birth.jpg",
+          "targets": [
+            "shop",
+            "garden",
+            "studio",
+            "wall",
+            "gate"
+          ]
+        }
+      ],
+      "landmarkTaps": [
+        "观前街",
+        "水榭",
+        "积庆桥",
+        "相门",
+        "东方之门"
+      ],
+      "settlement": "第 1 天\n10:43 48 币\n精力 69　画艺 1",
+      "ending": "沿河的两份约定"
+    },
+    {
+      "width": 1536,
+      "height": 1024,
+      "birth": "gusu",
+      "touch": false,
+      "pictures": [
+        "1536-birth-pingjiang.jpg",
+        "1536-birth-huxi.jpg",
+        "1536-birth.jpg",
+        "1536-nav.jpg",
+        "1536-wide.jpg",
+        "1536-gate.jpg",
+        "1536-studio.jpg",
+        "1536-turn.jpg",
+        "1536-zoom.jpg",
+        "1536-wheel.jpg",
+        "1536-preview.jpg",
+        "1536-after.jpg",
+        "1536-return-birth.jpg",
+        "1536-ending.jpg"
+      ],
+      "starts": [
+        {
+          "birth": "pingjiang",
+          "image": "1536-birth-pingjiang.jpg",
+          "targets": [
+            "shop",
+            "garden",
+            "studio",
+            "wall",
+            "gate"
+          ]
+        },
+        {
+          "birth": "huxi",
+          "image": "1536-birth-huxi.jpg",
+          "targets": [
+            "shop",
+            "garden",
+            "studio",
+            "wall",
+            "gate"
+          ]
+        },
+        {
+          "birth": "gusu",
+          "image": "1536-birth.jpg",
+          "targets": [
+            "shop",
+            "garden",
+            "studio",
+            "wall",
+            "gate"
+          ]
+        }
+      ],
+      "landmarkTaps": [
+        "观前街",
+        "水榭",
+        "积庆桥",
+        "相门",
+        "东方之门"
+      ],
+      "wheel": true,
+      "settlement": "第 1 天\n10:28 48 币\n精力 69　画艺 1",
+      "ending": "沿河的两份约定"
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "storage": "write refused, warning visible, session playable",
+  "pass": true
+}

@@ -11,7 +11,8 @@ export function viewFor(key,state,aspect){
   if(key==='birth'||key==='me'){
     const site=key==='birth'?homes[state.birth]:hometown(state.birth).sites[state.place]
     const oldHouse=site===homes.gusu
-    return {...normal,elevation:oldHouse?48:normal.elevation,yaw:site===homes.pingjiang?4:oldHouse?8:angle,x:site.x,z:site.z,label:(key==='birth'?'出生地':'我的位置')+' · '+site.name}
+    const local=oldHouse?{elevation:48,yaw:8}:site===homes.huxi?{elevation:45,yaw:9}:site===homes.pingjiang?{yaw:4}:{}
+    return {...normal,...local,x:site.x,z:site.z,label:(key==='birth'?'出生地':'我的位置')+' · '+site.name}
   }
   if(!Object.hasOwn(landmarks,key))throw Error('未知地标')
   const mark=landmarks[key]
@@ -42,7 +43,7 @@ export function moveView(start,from,to,ratio,width,height,wide){
 export function resizeView(view,state,aspect,nextAspect){
   const preset=viewFor(view.key,state,aspect)
   const next=viewFor(view.key,state,nextAspect)
-  if(view.key==='wide'&&view.label&&view.yaw===preset.yaw)return next
+  if(view.key==='wide'&&view.label&&view.yaw===preset.yaw&&view.elevation===preset.elevation)return next
   const max=viewFor('wide',state,nextAspect).span
   const scale=view.scale??view.span/preset.span
   return {...view,scale,span:limit(next.span*scale,7.2,max)}
@@ -51,4 +52,33 @@ export function resizeView(view,state,aspect,nextAspect){
 export function northAngle(view){
   const a=view.yaw*rad
   return Math.atan2(Math.sin(a),Math.cos(a)*Math.sin(view.elevation*rad))/rad
+}
+
+export function orient(view,yaw,elevation){
+  return {...view,yaw:(yaw%360+360)%360,elevation:limit(elevation,27,72)}
+}
+
+export function gesture(a,b){
+  if(!b)return {...a,distance:0}
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),
+    angle:Math.atan2(b.y-a.y,b.x-a.x)/rad,first:a.y,second:b.y}
+}
+
+// 两个指针的 move 可能分开发送。两个触点同向移过阈值才锁定俯仰，直到抬指。
+export function twoFingerView(drag,g,width,height,wide){
+  const start=drag.origin
+  const delta=g.angle-(drag.lastAngle??drag.angle)
+  drag.twist=(drag.twist||0)+(delta+540)%360-180
+  drag.lastAngle=g.angle
+  const dy=g.y-drag.y,dx=g.x-drag.x
+  const parallel=(g.first-drag.first)*Math.sign(dy)>6&&(g.second-drag.second)*Math.sign(dy)>6
+  if(!drag.tilting&&parallel&&Math.abs(dy)>Math.max(10,Math.abs(dx)*1.5)&&
+    Math.abs(g.distance-drag.distance)<Math.max(9,drag.distance*.12)&&Math.abs(drag.twist)<9)drag.tilting=true
+  if(drag.tilting)return orient(start,start.yaw,start.elevation-dy*.23)
+  const ratio=Math.abs(g.distance-drag.distance)<2?1:drag.distance/g.distance
+  const next=moveView(start,drag,g,ratio,width,height,wide)
+  if(Math.abs(drag.twist)<3)return next
+  // 在最大视野里扭转时，两指间距略有缩短也要能转动。
+  if(next===wide&&start.span!==wide.span)return next
+  return orient(next===wide?start:next,start.yaw+drag.twist,start.elevation)
 }

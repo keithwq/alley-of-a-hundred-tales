@@ -46,7 +46,7 @@ export function architecture(kit){
       stamp('gable_'+d,()=>new T.ExtrudeGeometry(g,{depth:.12,bevelEnabled:false}),paint,x+sign*(w/2-.09),h+.04,z,1,1,1,0,sign*half)
       box(p.window,x+sign*w/2,1.32,z,.09,.85,d*.54)
       for(let j=-1;j<2;j++)box(p.cedar,x+sign*(w/2+.05),1.32,z+j*.46,.1,1,.06)
-      window(x+sign*w*.32,1.23,front,.67,.91)
+      window(x+sign*w*.34,1.23,front,Math.min(.67,w*.192),.91)
     }
     box(ink,x,1,front,.98,1.85,.16,.09)
     box(accent||p.cedar,x,.99,front+.08,.78,1.68,.13)
@@ -57,7 +57,7 @@ export function architecture(kit){
     const tint=accent?'#304f57':['#4b5964','#526672','#394754','#45545c'][Math.abs(Math.floor(x+z*3))%4]
     roof(x,h+.20,z,w+.45,d+.62,.82,tint,.34)
     for(const sign of [-1,1]){
-      const xf=x+sign*w*.32
+      const xf=x+sign*w*.34
       box('#c57846',xf,.66,front+.16,.85,.25,.23)
       for(let j=0;j<4;j++){
         const a=xf-.32+j*.21

@@ -8,28 +8,32 @@
 <style>/*style*/</style>
 <body>
 <main>
-  <canvas aria-label="苏州三维地图，单指拖动，双指或滚轮缩放"></canvas>
+  <canvas aria-label="苏州三维地图，单指或左键平移，右键拖动换视角，双指扭转或上下滑调整视角，双指张合或滚轮缩放，按问号键查看键鼠操作"></canvas>
   <div id="pins" aria-label="选择去处"></div>
   <div id="atlas-pins" aria-label="选择地标查看周边" hidden><span id="you" aria-label="我的位置"></span></div>
   <header>
     <div class="seal" title="重生18岁之我在苏州"><b>苏州</b><i>18</i></div>
     <div id="clock"></div>
     <div id="stats"></div>
-    <button id="nav">一键导航</button><button id="diary">手记</button>
+    <button id="nav" title="一键导航 (M)" aria-keyshortcuts="M">一键导航<kbd>M</kbd></button>
+    <button id="diary" title="手记 (J)" aria-keyshortcuts="J">手记<kbd>J</kbd></button>
+    <button id="controls" title="查看地图操作 (?)" aria-keyshortcuts="Shift+/ /"><span>键鼠</span>操作<kbd>?</kbd></button>
   </header>
   <div id="error" role="alert" hidden></div>
   <nav aria-label="镜头工具">
-    <button id="locate" aria-label="回到我" title="回到我">定位</button>
-    <button id="spin" aria-label="转向" title="转向">↻</button>
-    <button id="plus" aria-label="放大">＋</button>
-    <button id="minus" aria-label="缩小">−</button>
-    <button id="clean" aria-label="切换纯景">纯景</button>
+    <button id="locate" aria-label="回到我" title="回到我 (F)" aria-keyshortcuts="F">定位</button>
+    <button id="spin" aria-label="转向" title="向左 Q · 向右 E" aria-keyshortcuts="E">↻</button>
+    <button id="plus" aria-label="放大" title="放大 (+)">＋</button>
+    <button id="minus" aria-label="缩小" title="缩小 (−)">−</button>
+    <button id="clean" aria-label="切换纯景" title="切换纯景 (V)" aria-keyshortcuts="V">纯景</button>
   </nav>
+  <div id="mouseTip"><span>左键平移</span><b>右键拖动换视角</b><span>滚轮缩放</span></div>
+  <div id="angles"></div>
   <div id="viewpoint" role="status" hidden></div>
   <div id="compass" aria-label="指北针"><span>北</span><i></i></div>
   <div id="note" aria-live="polite"></div>
   <article id="detail" hidden></article>
-  <button id="places">去哪儿</button>
+  <button id="places" title="去哪儿 (G)" aria-keyshortcuts="G">去哪儿</button>
   <dialog id="paper"><div id="inside"></div><form method="dialog"><button id="dismiss">回到苏州</button></form></dialog>
   <noscript>请用支持 JavaScript 和 WebGL 2 的浏览器打开。</noscript>
 </main>

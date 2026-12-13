@@ -1,0 +1,24 @@
+{
+  "html": "2cea4a804b82fd798b9a7b175d55190e1d9db7587c80a739a2813dc2cc5c1965",
+  "browser": "159.0.8154.6",
+  "errors": [],
+  "external": [],
+  "screens": [
+    {
+      "width": 1280,
+      "height": 800,
+      "birth": "pingjiang",
+      "checks": {
+        "rightDrag": false,
+        "arrow": false,
+        "follow": false,
+        "zoom": false,
+        "turn": false,
+        "wide": false,
+        "menu": false,
+        "guide": false
+      },
+      "pictures": []
+    }
+  ]
+}

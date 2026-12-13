@@ -1,0 +1,132 @@
+> 18city@0.1.0 check
+> npm test && npm run build && node tools/view-regression.mjs && node tools/orbit.mjs && node tools/desktop.mjs && node tools/browser.mjs
+
+
+> 18city@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ SZ-00.3 旋转后滚轮或两指同时拖动缩放，地面锚点保持在指下 (10.1788ms)
+✔ SZ-00.3 旋转、平移和倍率跨屏并回到原屏，全景单独适配 (3.2979ms)
+✔ SZ-00.3 主动缩至全景，手动移动限制在片区内，普通加减不改变中心 (0.4247ms)
+✔ SZ-00.3 键盘同向不叠速，反向抵消，浏览器组合键与输入法保留 (2.7716ms)
+✔ SZ-00.3 双指跨角度零点、轻微抖动和并行滑动有独立结果 (1.7311ms)
+✔ SZ-00.2 普通房屋按含瓦垄外缘的屋檐或楼座检查，避免挤排 (279.8532ms)
+✔ SZ-00.1 原图指纹 (10.9112ms)
+✔ SZ-00.2 各出生地往返、巷桥与跨区路径 (28.9908ms)
+✔ SZ-00.2 反例须拒绝删桥、换桥、路河颠倒和节点落水 (0.9973ms)
+✔ SZ-00.3 出生 / 人物 / 地标 / 全景相互独立 (3.1659ms)
+✔ SZ-00.4 预览不扣费，画铺解锁面试，旧确认不重复执行 (1.006ms)
+✔ SZ-00.4 过晚、缺精力、缺钱均可回家，面试有截止时间 (1.0871ms)
+✔ SZ-00.4 结局分化、三日房租一次、存档重载和旧档 (1.0831ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 574.1406
+
+> 18city@0.1.0 build
+> node tools/build.mjs
+
+{
+  city: 'suzhou',
+  instances: 8635,
+  groups: 228,
+  triangles: 1032824,
+  max: 5.960464477539063e-8,
+  glb: '5df7fdd7cbcd0448ba2ec2ebebb10853b3ea519e1a61efd04d655eebc666888a',
+  html: 'c7a0881b5e55695ec96fd0a5686203909cddec2a8f5bd31d78bd268790ef6d28',
+  bytes: { glb: 1458120, html: 785040 }
+}
+{
+  html: 'c7a0881b5e55695ec96fd0a5686203909cddec2a8f5bd31d78bd268790ef6d28',
+  errors: [],
+  measurements: [
+    {
+      test: 'off-centre wheel',
+      actual: 675.011,
+      expected: 675.0106647800258,
+      error: 0.00033521997420393745,
+      pass: true
+    },
+    { test: 'pan', actual: 864, expected: 864, error: 0, pass: true },
+    {
+      test: 'pan after resize',
+      actual: 864,
+      expected: 864,
+      error: 0,
+      pass: true
+    },
+    {
+      test: 'cancel after rotation',
+      actual: 864,
+      expected: 864,
+      error: 0,
+      pass: true
+    },
+    {
+      test: 'off-centre pinch with pan',
+      actual: 150,
+      expected: 150,
+      error: 0,
+      pass: true
+    },
+    {
+      test: 'drag from label',
+      actual: 245,
+      expected: 245,
+      error: 0,
+      pass: true
+    },
+    {
+      test: 'pinch from label',
+      actual: 180,
+      expected: 180,
+      error: 0,
+      pass: true
+    }
+  ],
+  saveUnchanged: true,
+  pass: true
+}
+390 twist { x: 195, y: 379.993, streetX: 77.4764, north: 53.97238868199004 } true
+390 tilt { x: 195, y: 393.429, streetX: 182.471, north: 4.709132255109776 } true
+844 twist { x: 422, y: 155.141, streetX: 310.485, north: 53.97238868199004 } true
+844 tilt { x: 422, y: 167.889, streetX: 410.112, north: 4.709132255109776 } true
+1280 right { x: 640, y: 330.823, streetX: 449.88, north: 53.13029168091285 } true
+1280 pitch { x: 640, y: 354.154, streetX: 619.368, north: 4.66380200573203 } true
+1280 shift { x: 640, y: 330.823, streetX: 449.88, north: 53.13029168091285 } true
+1280 {
+  rightDrag: true,
+  arrow: true,
+  follow: true,
+  zoom: true,
+  turn: true,
+  wide: true,
+  menu: true,
+  guide: true
+}
+1280 keyboard ending, retry, mouse input OK
+1536 {
+  rightDrag: true,
+  arrow: true,
+  follow: true,
+  zoom: true,
+  turn: true,
+  wide: true,
+  menu: true,
+  guide: true
+}
+1536 keyboard ending, retry, mouse input OK
+OK 390 第 1 天
+10:13 48 币
+精力 69　画艺 1 沿河的两份约定
+OK 844 第 1 天
+10:43 48 币
+精力 69　画艺 1 沿河的两份约定
+OK 1536 第 1 天
+10:28 48 币
+精力 69　画艺 1 沿河的两份约定
+OK offline, no page errors, storage failure visible

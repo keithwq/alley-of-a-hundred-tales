@@ -2,7 +2,7 @@
 
 直接用支持 WebGL 2 的浏览器打开 [index.html](index.html)。网页自带场景代码和 Three.js，可断网运行。首轮是三天的单人生活样片，仅开放苏州核心片区。
 
-![湖西开局](qa/r02/screens/844-birth.jpg)
+![湖西开局](qa/r03/screens/844-birth.jpg)
 
 ### 从哪里看，去哪里生活
 
@@ -11,11 +11,25 @@
 3. 近景点地名或 **去哪儿**，看路线、到达和结束时刻、费用及精力。点行动按钮才结算。试试在平江路帮阿禾印画，带画去东方之门面试，第二天再回去找阿禾。
 4. 回家过夜，第 3 天结算 30 币房租，手记保留这次选择。进度存在本机同一浏览器的当前入口，换路径或换浏览器可能无法读取。结局后点“再回到十八岁”会替换本轮存档。
 
+### 如何转动镜头
+
+地图右上角的「操作」或「键鼠操作」里可以查看手势和快捷键。电脑按 `?` 也可打开。正在运行旧版时请刷新同一个文件，以免因换路径读不到浏览器中的存档。
+
+| 动作 | 鼠标 | 键盘 | 触屏 |
+| --- | --- | --- | --- |
+| 平移 | 左键拖动 | 方向键或 WASD，长按连续移动 | 单指拖动 |
+| 改变方向 | 右键或中键横拖，也可按住 Shift 拖左键 | Q / E | 双指扭转 |
+| 改变俯角 | 右键或中键上下拖，也可按住 Shift 拖左键 | R 增大，T 减小 | 双指同向上下滑 |
+| 缩放 | 滚轮跟随指针 | 加减号，围绕中心 | 双指张合 |
+| 查找地点 | 点一键导航或全景地标 | M 导航，F 人物，H 出生地，0 全景，1 至 5 对应导航顺序 | 点一键导航或全景地标 |
+
+按 G 选去处，J 看手记，V 切换纯景。菜单用方向键或 Tab 移动焦点，Enter 或空格选中。预览默认聚焦取消，按 Tab 选行动按钮后再确认。Esc 退出当前面板、取消预览或回人物身边。镜头操作不扣时间，也不会带人物移动。
+
 ### 迁移与交接
 
 - [黏土制作包说明](clay/README.md) 收录原图、材质预设、Blender 样块、Three.js 函数和跨城市提示词。
 - [苏州美术与地理依据](design/references.md) 区分已核对的空间关系、虚构住址和示意区域。[苏州黏土概念图](design/targets/suzhou-01.png) 仅供比色和造型评审。
-- [本轮规格](docs/SPEC.md) · [玩法取舍](docs/PLAY.md) · [本轮导航复测](qa/r02/README.md) · [首轮实测](qa/README.md) · [图文对照页](review.html)
+- [本轮规格](docs/SPEC.md) · [玩法取舍](docs/PLAY.md) · [键鼠、触控与间距实测](qa/r03/README.md) · [第二轮导航复测](qa/r02/README.md) · [首轮实测](qa/README.md) · [图文对照页](review.html)
 
 ### 本地重建
 
@@ -26,7 +40,7 @@
 | `npm test` | 原图、地理反例、出生点镜头、行动、结算与存档测试 |
 | `npm run build` | 重建根入口和 `output/build/`，导出并重读 suzhou.glb |
 | `node tools/build.mjs output/second` | 另存一轮，可用 Get-FileHash 比较两轮 index.html 和 suzhou.glb |
-| `npm run check` | 测试、构建、镜头回归与离线交互，记录写入 `output/view-regression/` 和 `output/playwright/` |
+| `npm run check` | 测试、构建、镜头回归与离线交互，记录写入 `output/view-regression/`、`output/orbit/`、`output/desktop/` 和 `output/playwright/` |
 | `npm run pack` | 生成 `output/18city-clay.zip` 与 `output/18city-suzhou.zip`，逐文件解压校验 |
 
 导航小图随离线网页一起打包。场景或地标改变后，先构建一次，再用 `node tools/landmark-shots.mjs` 将五个镜头直接渲染到 `output/landmarks/`。核对后将对应 JPG 放进 `src/landmarks/`，再运行 `npm run check`。生成器只操作独立测试浏览器。

@@ -1,0 +1,132 @@
+{
+  "html": "2cea4a804b82fd798b9a7b175d55190e1d9db7587c80a739a2813dc2cc5c1965",
+  "errors": [],
+  "samples": [
+    {
+      "width": 390,
+      "height": 844,
+      "action": "twist",
+      "start": {
+        "x": 195,
+        "y": 379.993,
+        "streetX": 182.471,
+        "north": 6.340400755933926
+      },
+      "end": {
+        "x": 195,
+        "y": 379.993,
+        "streetX": 182.471,
+        "north": 6.340400755933926
+      },
+      "pass": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "action": "tilt",
+      "start": {
+        "x": 195,
+        "y": 379.993,
+        "streetX": 182.471,
+        "north": 6.340400755933926
+      },
+      "end": {
+        "x": 195,
+        "y": 296.993,
+        "streetX": 182.471,
+        "north": 6.340400755933926
+      },
+      "pass": false
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "action": "twist",
+      "start": {
+        "x": 422,
+        "y": 155.141,
+        "streetX": 410.112,
+        "north": 6.340400755933926
+      },
+      "end": {
+        "x": 422,
+        "y": 155.141,
+        "streetX": 410.112,
+        "north": 6.340400755933926
+      },
+      "pass": false
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "action": "tilt",
+      "start": {
+        "x": 422,
+        "y": 155.141,
+        "streetX": 410.112,
+        "north": 6.340400755933926
+      },
+      "end": {
+        "x": 422,
+        "y": 72.1408,
+        "streetX": 410.112,
+        "north": 6.340400755933926
+      },
+      "pass": false
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "action": "right",
+      "start": {
+        "x": 640,
+        "y": 330.823,
+        "streetX": 619.368,
+        "north": 6.340400755933926
+      },
+      "end": {
+        "x": 640,
+        "y": 330.823,
+        "streetX": 619.368,
+        "north": 6.340400755933926
+      },
+      "pass": false
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "action": "pitch",
+      "start": {
+        "x": 640,
+        "y": 330.823,
+        "streetX": 619.368,
+        "north": 6.340400755933926
+      },
+      "end": {
+        "x": 640,
+        "y": 330.823,
+        "streetX": 619.368,
+        "north": 6.340400755933926
+      },
+      "pass": false
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "action": "shift",
+      "start": {
+        "x": 640,
+        "y": 330.823,
+        "streetX": 619.368,
+        "north": 6.340400755933926
+      },
+      "end": {
+        "x": 760,
+        "y": 330.823,
+        "streetX": 739.368,
+        "north": 6.340400755933926
+      },
+      "pass": false
+    }
+  ]
+}

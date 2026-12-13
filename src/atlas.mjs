@@ -1,3 +1,4 @@
+import {navKey} from './desktop.mjs'
 import {Vector3} from 'three'
 import {landmarks} from '../maps/suzhou/city.mjs'
 
@@ -13,7 +14,7 @@ export function menu(sites,place,active){
     const icon=symbols[id]?'<svg aria-hidden="true" viewBox="0 0 24 24">'+symbols[id]+'</svg>':
       '<img src="'+pictures[id]+'" alt="">'
     return '<button class="destination" data-target="'+id+'" '+(active===id?'aria-current="location"':'')+'>'+
-      icon+'<span>'+title+'<small>'+caption+'</small></span></button>'
+      icon+'<span>'+title+'<small>'+caption+'</small></span><kbd>'+navKey(id)+'</kbd></button>'
   }
   return '<h2>一键导航</h2><p>只移动镜头，你还在'+sites[place].name+'。</p><div class="shortcuts">'+
     button('me','我的位置',sites[place].name)+button('birth','我的出生地',sites.home.name)+button('wide','全景','苏州')+
