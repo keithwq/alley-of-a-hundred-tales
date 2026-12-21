@@ -118,33 +118,15 @@ await page.locator('select[name="game[type]"]').selectOption('html').catch(async
 await page.locator('select[name="game[genre]"]').selectOption('rpg').catch(() => {})
 await page.waitForTimeout(600)
 
-await showBanner(page, '正在从本机上传 630×500 新封面图与 4 张高清实机截图…')
-if (existsSync(FILES.cover)) {
-  const okCover = await smartUpload(
-    page,
-    '.cover_image_uploader input[type="file"], .edit_game_cover_col input[type="file"]',
-    '.edit_game_cover_col .upload_btn, .cover_image_uploader .upload_btn, button:has-text("Upload Cover Image"), a:has-text("Upload Cover Image")',
-    FILES.cover
-  ).catch(() => false)
-  console.log('COVER_UPLOADED=' + okCover)
-}
-if (FILES.shots.length) {
-  const okShots = await smartUpload(
-    page,
-    '.screenshot_list_widget input[type="file"], .screenshots_col input[type="file"]',
-    '.screenshots_col .upload_btn, .screenshot_list_widget .upload_btn, button:has-text("Add screenshots"), a:has-text("Add screenshots")',
-    FILES.shots
-  ).catch(() => false)
-  console.log('SHOTS_UPLOADED=' + okShots)
-}
-await page.waitForTimeout(1500)
-
 await showBanner(page, '正在从本机上传 HTML5 网页直玩包、完整正式版、数字典藏版与黏土 3D 资产包…')
 const toUpload = [FILES.demoZip, FILES.fullZip, FILES.collectorZip, FILES.clayZip].filter(existsSync)
+const fileBtn = page.locator('.add_file_btn_outer button, button:has-text("Upload files")').first()
+await fileBtn.scrollIntoViewIfNeeded().catch(() => {})
+await page.waitForTimeout(800)
 const okFiles = await smartUpload(
   page,
-  '.upload_list_widget input[type="file"], .uploads input[type="file"], .uploader input[type="file"]',
-  '.upload_list_widget .upload_btn, .uploads .upload_btn, .uploader .upload_btn, button:has-text("Upload files"), a:has-text("Upload files")',
+  '.add_file_btn_outer input[type="file"]',
+  '.add_file_btn_outer button, button:has-text("Upload files")',
   toUpload
 )
 console.log('FILES_TRIGGERED=' + okFiles + ' COUNT=' + toUpload.length)
@@ -154,13 +136,41 @@ if (!okFiles) {
 
 const upDeadline = Date.now() + 360000
 while (Date.now() < upDeadline) {
-  const uploading = await page.locator('.uploading, .progress_bar:visible').count().catch(() => 0)
-  const rows = await page.locator('.uploader_row, .upload_row, .upload_card').count().catch(() => 0)
-  if (rows >= toUpload.length && uploading === 0) break
-  await showBanner(page, `正在等待 ${toUpload.length} 份发行包上传完成（当前可见 ${rows}/${toUpload.length}）…`)
-  await page.waitForTimeout(1500)
+  const state = await page.evaluate(() => {
+    const uploading = document.querySelectorAll('.uploading, .progress_bar, .upload_progress').length
+    const progressVis = [...document.querySelectorAll('.progress_bar, .upload_progress')].filter(el => el.offsetParent !== null).length
+    const names = [...document.querySelectorAll('input[name*="display_name"], .upload_name, .filename, .uploader_row, .upload_row, .upload_list > div, .upload_list > li')]
+      .map(el => (el.value || el.textContent || '')).join('\n')
+    const matched = ['itch-demo.zip', 'itch-full.zip', 'collector-edition.zip', 'clay-kit.zip'].filter(k => names.includes(k)).length
+    return { uploading, progressVis, matched }
+  }).catch(() => ({ uploading: 0, progressVis: 0, matched: 0 }))
+  console.log('UPLOAD_POLL', JSON.stringify(state))
+  if (state.matched >= toUpload.length && state.progressVis === 0) break
+  await showBanner(page, `正在等待 ${toUpload.length} 份发行包上传完成（已就绪 ${state.matched}/${toUpload.length}）…`)
+  await page.waitForTimeout(3000)
 }
-await page.waitForTimeout(1800)
+await page.waitForTimeout(2000)
+
+await showBanner(page, '正在从本机上传 630×500 新封面图与 4 张高清实机截图…')
+if (existsSync(FILES.cover)) {
+  const okCover = await smartUpload(
+    page,
+    '.cover_image_uploader input[type="file"], .edit_game_cover_col input[type="file"]',
+    'button:has-text("Upload Cover Image"), .edit_game_cover_col .upload_btn',
+    FILES.cover
+  ).catch(() => false)
+  console.log('COVER_UPLOADED=' + okCover)
+}
+if (FILES.shots.length) {
+  const okShots = await smartUpload(
+    page,
+    '.screenshot_list_widget input[type="file"], .screenshots_col input[type="file"]',
+    'button:has-text("Add screenshots"), .screenshots_col .upload_btn',
+    FILES.shots
+  ).catch(() => false)
+  console.log('SHOTS_UPLOADED=' + okShots)
+}
+await page.waitForTimeout(2500)
 
 await page.evaluate(html => {
   for (const row of document.querySelectorAll('.uploader_row, .upload_row, li, div')) {
