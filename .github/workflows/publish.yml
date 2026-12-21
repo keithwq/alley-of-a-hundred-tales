@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -16,11 +16,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,33 +45,45 @@ jobs:
       - name: Build Demo, Full & Clay Asset Release Packages
         run: npm run pack
 
-      - name: Configure GitHub Pages (Full Playable Edition)
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-
       - name: Upload GitHub Pages Artifact
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/tags/')
         uses: actions/upload-pages-artifact@v3
         with:
           path: output/dist-full
 
-      - name: Deploy to GitHub Pages
-        if: github.event_name != 'pull_request'
-        id: deployment
-        uses: actions/deploy-pages@v4
-
-      - name: Push Tiers to itch.io via Butler (when ITCH_API_KEY & ITCH_USER are set)
+      - name: Push All 4 Tiers to itch.io via Butler (when ITCH_API_KEY & ITCH_USER are set)
         env:
           BUTLER_API_KEY: ${{ secrets.ITCH_API_KEY }}
           ITCH_USER: ${{ secrets.ITCH_USER }}
           ITCH_GAME: ${{ vars.ITCH_GAME || 'two-sided-suzhou' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$BUTLER_API_KEY" ] || [ -z "$ITCH_USER" ]; then
             echo "Skipping itch.io butler push (set ITCH_API_KEY and ITCH_USER secrets to enable)."
             exit 0
           fi
-          curl -L -o butler.zip https://broth.itch.ovh/butler/linux-amd64/LATEST/archive/default
+          curl -fSL -o butler.zip https://github.com/itchio/butler/releases/latest/download/butler-linux-amd64.zip
           unzip -q butler.zip && chmod +x butler
+          if [ ! -f output/two-sided-suzhou-collector-edition.zip ]; then
+            gh release download v1.0.0 -p "two-sided-suzhou-collector-edition.zip" -D output || true
+          fi
           ./butler push output/dist-demo "$ITCH_USER/$ITCH_GAME:html5-demo" --userversion "1.0.0"
           ./butler push output/two-sided-suzhou-itch-full.zip "$ITCH_USER/$ITCH_GAME:full-edition" --userversion "1.0.0"
+          if [ -f output/two-sided-suzhou-collector-edition.zip ]; then
+            ./butler push output/two-sided-suzhou-collector-edition.zip "$ITCH_USER/$ITCH_GAME:collector-edition" --userversion "1.0.0"
+          fi
           ./butler push output/two-sided-suzhou-clay-kit.zip "$ITCH_USER/$ITCH_GAME:clay-asset-kit" --userversion "1.0.0"
+
+  deploy-pages:
+    if: github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages (Full Playable Edition)
+        uses: actions/configure-pages@v5
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
