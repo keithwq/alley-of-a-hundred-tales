@@ -9,7 +9,7 @@ const URL_BASE = ['https:', '', 'itch.io'].join('/')
 
 const TITLE = 'Alley of a Hundred Tales · 水巷百事'
 const SLUG = 'alley-of-a-hundred-tales'
-const SHORT_TEXT = 'Immersive 3D Dual-Glaze Clay life drama packed with canal rumors, multi-day regulars & cross-city quests · 沉浸式双釉黏土姑苏水巷百态剧（EN/中）'
+const SHORT_TEXT = 'Immersive 3D Dual-Glaze Clay Suzhou drama: canal rumors, regulars & quests · 沉浸式水巷百事（EN/中）'
 
 const FILES = {
   cover: F('output/itch-kit/cover-630x500.png'),
