@@ -1,0 +1,172 @@
+{
+  "label": "denied",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "touch": true,
+  "fixture": {
+    "version": 1,
+    "birth": "gusu",
+    "city": "suzhou",
+    "choices": [
+      "shop"
+    ]
+  },
+  "clock": "Playwright fastForward",
+  "denied": true,
+  "operations": [
+    [
+      "tap",
+      "#places"
+    ],
+    [
+      "tap",
+      "[data-id=\"studio\"]"
+    ],
+    [
+      "tap",
+      "#act"
+    ],
+    [
+      "fastForward",
+      32
+    ],
+    [
+      "fastForward",
+      5500
+    ],
+    [
+      "reload"
+    ]
+  ],
+  "snapshots": [
+    {
+      "name": "open",
+      "x": -19,
+      "z": 0,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -19,
+        0.8,
+        0,
+        11.4,
+        14,
+        39
+      ],
+      "location": "我的位置 · 观前街",
+      "note": "观前街 · 面馆 端了半天焖肉面，老板娘把最后一块酥肉挑进了我的碗里。 去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 11:46",
+      "stats": "78 币 精力 58 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "save-error",
+      "x": -19,
+      "z": 0,
+      "travel": true,
+      "follow": true,
+      "view": [
+        -19,
+        0.8,
+        0,
+        11.4,
+        14,
+        39
+      ],
+      "location": "跟随中 · 前往平江路",
+      "note": "前往平江路 观前街 → 大儒巷 → 积庆桥 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": "本次进度未保存。请保持页面打开。",
+      "saveDelta": null
+    },
+    {
+      "name": "arrived",
+      "x": -1.6,
+      "z": 0,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -1.6,
+        0.8,
+        0,
+        11.4,
+        14,
+        39
+      ],
+      "location": "我的位置 · 平江路",
+      "note": "平江路 · 画铺 阿禾推来一块梨木版。“这次别又临阵逃了。” 桥印歪了，我们笑了半天。 带着画稿，去东方之门面试",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": "本次进度未保存。请保持页面打开。",
+      "saveDelta": null
+    },
+    {
+      "name": "reload",
+      "x": -19,
+      "z": 0,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -19,
+        0.8,
+        0,
+        11.4,
+        14,
+        39
+      ],
+      "location": "我的位置 · 观前街",
+      "note": "观前街 · 面馆 端了半天焖肉面，老板娘把最后一块酥肉挑进了我的碗里。 去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 11:46",
+      "stats": "78 币 精力 58 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    }
+  ],
+  "events": [],
+  "errors": [],
+  "network": []
+}

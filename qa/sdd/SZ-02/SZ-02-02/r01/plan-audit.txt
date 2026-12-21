@@ -1,0 +1,20 @@
+=== design/suzhou-scale.md 规划条款核对 ===
+[PASS] 姑苏低压缩与主街坊60-120+
+[PASS] 两巷间45-80栋
+[PASS] 园区/高新中压缩
+[PASS] 吴中高压缩
+[PASS] 24m限高与y<=7.8u
+[PASS] 全城1000-1600栋配额与1320基准
+[PASS] 西侧高新与南侧吴中扩展口
+[PASS] 步速与精力重标定公式
+[PASS] 阴影视锥跟随参数
+
+=== 交付与基线文件 SHA-256 ===
+00ed6b75d2d49747745344779e4aad71e7cab7200ae6ecb03460980b119246b3  design/suzhou-scale.md
+474955f72991e4307ac6607b912e08ba597068008bcbe775bc24f4b2c9c81548  src/ground.mjs
+63752278082b13dc1bfc46473a1b6a1d3e47a1c81e6519e45473cabd1e29d18e  src/walk.mjs
+e666e4a17123a2ee53d84dc9d14f3e80da09ae857cc8c3a40701b9dd9afa3214  clay/kit.mjs
+b9509b1ad7f181cc8c0cc9335120d17bd011b856832bedde2f928b3236b086cb  src/main.mjs
+b8433b0af9e4dadd35d2335e652543cb450db82ed1c47e0d870a530eae0a8376  tests/ground.test.mjs
+d840b9cd3432db2fb0f2043139cf227b243da657acd7326a8898b2a2953dd7d6  tests/walk.test.mjs
+71cbc75b5368c4f043fe1275510125ea7b25659e88cf3809b460b723ff98ca35  index.html

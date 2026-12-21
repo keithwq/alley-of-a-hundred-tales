@@ -1,0 +1,75 @@
+{
+  "html": "bedffa6dc859a968b22ef489c9508da42206ed9266c9541e7001634ea6c5aa94",
+  "browser": "159.0.8154.6",
+  "errors": [],
+  "external": [],
+  "screens": [
+    {
+      "width": 1280,
+      "height": 800,
+      "birth": "pingjiang",
+      "checks": {
+        "rightDrag": true,
+        "arrow": true,
+        "follow": true,
+        "zoom": true,
+        "turn": true,
+        "wide": true,
+        "menu": true,
+        "guide": true
+      },
+      "pictures": [
+        "1280-home.jpg",
+        "1280-guide.jpg",
+        "1280-menu.jpg",
+        "1280-confirm.jpg",
+        "1280-walking.jpg",
+        "1280-ending.jpg"
+      ],
+      "keyboardBrowse": true,
+      "keyboardEnding": [
+        "studio",
+        "gate",
+        "home",
+        "home",
+        "home"
+      ],
+      "retry": true,
+      "mouseBrowseAndCommit": true
+    },
+    {
+      "width": 1536,
+      "height": 1024,
+      "birth": "pingjiang",
+      "checks": {
+        "rightDrag": true,
+        "arrow": true,
+        "follow": true,
+        "zoom": true,
+        "turn": true,
+        "wide": true,
+        "menu": true,
+        "guide": true
+      },
+      "pictures": [
+        "1536-home.jpg",
+        "1536-guide.jpg",
+        "1536-menu.jpg",
+        "1536-confirm.jpg",
+        "1536-walking.jpg",
+        "1536-ending.jpg"
+      ],
+      "keyboardBrowse": true,
+      "keyboardEnding": [
+        "studio",
+        "gate",
+        "home",
+        "home",
+        "home"
+      ],
+      "retry": true,
+      "mouseBrowseAndCommit": true
+    }
+  ],
+  "pass": true
+}

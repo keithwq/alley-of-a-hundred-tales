@@ -1,0 +1,58 @@
+{
+  "entry": "index.html",
+  "htmlSha": "e4d6ee614c75505cac3f3b1fed6661c6729829e9976e255c3f3b56a592657b72",
+  "pingjiangSha": "4f0cad59b5e033309c2f5df8ce3242e38f5759eb0ee3d8de424d11aec2d3c957",
+  "errors": [],
+  "externalRequests": [],
+  "checks": {
+    "panfriedStats": {
+      "triangles": 19768,
+      "meshes": 148
+    },
+    "lifeAfterPan": {
+      "cash": 54,
+      "energy": 72,
+      "at": 540
+    },
+    "sweetsoupStats": {
+      "triangles": 15074,
+      "meshes": 127
+    },
+    "lifeAfterSoup": {
+      "cash": 36,
+      "energy": 100,
+      "at": 570
+    },
+    "suzhoufanStats": {
+      "triangles": 19256,
+      "meshes": 154
+    },
+    "lifeAfterFan": {
+      "cash": 56,
+      "energy": 88,
+      "art": 1,
+      "friends": 1,
+      "keepsakes": [
+        "suzhou_fan"
+      ],
+      "fanBytes": 466
+    },
+    "reloadVerified": true,
+    "curfewAndStorageGuardOk": true,
+    "mobileResponsiveOk": true
+  },
+  "shots": [
+    "01_street_shop_doors.jpg",
+    "02_interior_panfried.jpg",
+    "03_minigame_panfried.jpg",
+    "04_interior_sweetsoup.jpg",
+    "05_sweetsoup_tasting.jpg",
+    "06_interior_suzhoufan.jpg",
+    "07_fan_story_dialog.jpg",
+    "08_minigame_fan_paint.jpg",
+    "09_fan_displayed_3d.jpg",
+    "10_mobile_interior_shop.jpg",
+    "11_mobile_fan_game.jpg"
+  ],
+  "pass": true
+}

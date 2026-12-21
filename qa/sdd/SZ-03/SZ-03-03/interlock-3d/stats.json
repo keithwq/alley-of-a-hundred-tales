@@ -1,0 +1,47 @@
+{
+  "pipeline": "Headless Blender 4.5.9 LTS (95-volume irregular interlocking plan -> GLB)",
+  "sourcePlan": "d:\\games\\18city\\qa\\sdd\\SZ-03\\SZ-03-03\\interlock-plan\\dongbei_interlock_plan.json",
+  "scale": 0.5,
+  "planVolumeCount": 95,
+  "buildingVolumeCount": 70,
+  "clayVerts": 231777,
+  "clayPolys": 237617,
+  "waterPolys": 184,
+  "glowPolys": 4233,
+  "glbBytes": 13802192,
+  "buildSeconds": 36.67,
+  "threeViews": {
+    "overview": [
+      6.64,
+      -2.99
+    ],
+    "archwayCanyon": [
+      -3.32,
+      -22.76
+    ],
+    "westThinRow": [
+      -3.98,
+      -6.49
+    ],
+    "e5StreetPocket": [
+      1.08,
+      -4.71
+    ],
+    "e5Anatomy": [
+      6.98,
+      -5.82
+    ],
+    "e5WellTerraceZoom": [
+      8.23,
+      -4.94
+    ],
+    "gardenGuojielou": [
+      17.09,
+      -7.55
+    ],
+    "qilinPlaza": [
+      8.83,
+      18.92
+    ]
+  }
+}

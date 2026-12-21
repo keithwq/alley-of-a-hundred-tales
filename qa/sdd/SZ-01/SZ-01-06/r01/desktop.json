@@ -1,0 +1,1529 @@
+{
+  "label": "desktop",
+  "viewport": {
+    "width": 1536,
+    "height": 1024
+  },
+  "touch": false,
+  "fixture": {
+    "version": 1,
+    "birth": "gusu",
+    "city": "suzhou",
+    "choices": []
+  },
+  "clock": "Playwright fastForward",
+  "denied": false,
+  "operations": [
+    [
+      "click",
+      "#nav"
+    ],
+    [
+      "click",
+      "[data-target=\"wide\"]"
+    ],
+    [
+      "click",
+      "#nav"
+    ],
+    [
+      "click",
+      "[data-target=\"studio\"]"
+    ],
+    [
+      "click",
+      "#nav"
+    ],
+    [
+      "click",
+      "[data-target=\"birth\"]"
+    ],
+    [
+      "click",
+      "#nav"
+    ],
+    [
+      "click",
+      "[data-target=\"me\"]"
+    ],
+    [
+      "click",
+      "#places"
+    ],
+    [
+      "click",
+      "[data-id=\"shop\"]"
+    ],
+    [
+      "click",
+      "#act"
+    ],
+    [
+      "fastForward",
+      32
+    ],
+    [
+      "fastForward",
+      1200
+    ],
+    [
+      "fastForward",
+      1400
+    ],
+    [
+      "fastForward",
+      4000
+    ],
+    [
+      "click",
+      "#places"
+    ],
+    [
+      "click",
+      "[data-id=\"studio\"]"
+    ],
+    [
+      "click",
+      "#back"
+    ],
+    [
+      "click",
+      "#places"
+    ],
+    [
+      "click",
+      "[data-id=\"studio\"]"
+    ],
+    [
+      "double click on confirm",
+      "two mouse presses at same screen position"
+    ],
+    [
+      "fastForward",
+      32
+    ],
+    [
+      "fastForward",
+      800
+    ],
+    [
+      "mouse right-drag",
+      [
+        730,
+        410
+      ],
+      [
+        840,
+        460
+      ]
+    ],
+    [
+      "key",
+      "q"
+    ],
+    [
+      "fastForward",
+      600
+    ],
+    [
+      "key",
+      "f"
+    ],
+    [
+      "fastForward",
+      1000
+    ],
+    [
+      "fastForward",
+      1440
+    ],
+    [
+      "fastForward",
+      1000
+    ],
+    [
+      "fastForward",
+      2000
+    ],
+    [
+      "click",
+      "#diary"
+    ],
+    [
+      "click",
+      "#dismiss"
+    ],
+    [
+      "click",
+      "#places"
+    ],
+    [
+      "click",
+      "[data-id=\"home\"]"
+    ],
+    [
+      "click",
+      "#act"
+    ],
+    [
+      "fastForward",
+      32
+    ],
+    [
+      "fastForward",
+      7500
+    ],
+    [
+      "click",
+      "#places"
+    ],
+    [
+      "click",
+      "[data-id=\"gate\"]"
+    ],
+    [
+      "click",
+      "#act"
+    ],
+    [
+      "fastForward",
+      32
+    ],
+    [
+      "fastForward",
+      7500
+    ],
+    [
+      "click",
+      "#places"
+    ],
+    [
+      "click",
+      "[data-id=\"home\"]"
+    ],
+    [
+      "click",
+      "#act"
+    ],
+    [
+      "fastForward",
+      32
+    ],
+    [
+      "fastForward",
+      7500
+    ],
+    [
+      "click",
+      "#places"
+    ],
+    [
+      "click",
+      "[data-id=\"gate\"]"
+    ],
+    [
+      "click",
+      "#act"
+    ],
+    [
+      "fastForward",
+      32
+    ],
+    [
+      "fastForward",
+      7500
+    ],
+    [
+      "click",
+      "#places"
+    ],
+    [
+      "click",
+      "[data-id=\"home\"]"
+    ],
+    [
+      "click",
+      "#act"
+    ],
+    [
+      "fastForward",
+      32
+    ],
+    [
+      "fastForward",
+      7500
+    ],
+    [
+      "reload"
+    ]
+  ],
+  "snapshots": [
+    {
+      "name": "open",
+      "x": -18,
+      "z": -7.8,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -18,
+        0.8,
+        -7.8,
+        21.299999999999997,
+        8,
+        48
+      ],
+      "location": "出生地 · 老街坊",
+      "note": "重生18岁之我在苏州 那年我没去面试，也没回阿禾的信。重来一次，三天后要交 30 币房租。 去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 08:00",
+      "stats": "36 币 精力 90 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": []
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "nav-wide",
+      "x": -18,
+      "z": -7.8,
+      "travel": false,
+      "follow": false,
+      "view": [
+        0,
+        1,
+        0,
+        59,
+        14,
+        42
+      ],
+      "location": "苏州 · 全景",
+      "note": "重生18岁之我在苏州 那年我没去面试，也没回阿禾的信。重来一次，三天后要交 30 币房租。 去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 08:00",
+      "stats": "36 币 精力 90 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": []
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "nav-studio",
+      "x": -18,
+      "z": -7.8,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -4,
+        0.42,
+        0,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "平江路 · 积庆桥",
+      "note": "重生18岁之我在苏州 那年我没去面试，也没回阿禾的信。重来一次，三天后要交 30 币房租。 去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 08:00",
+      "stats": "36 币 精力 90 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": []
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "nav-birth",
+      "x": -18,
+      "z": -7.8,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -18,
+        0.8,
+        -7.8,
+        21.299999999999997,
+        8,
+        48
+      ],
+      "location": "出生地 · 老街坊",
+      "note": "重生18岁之我在苏州 那年我没去面试，也没回阿禾的信。重来一次，三天后要交 30 币房租。 去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 08:00",
+      "stats": "36 币 精力 90 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": []
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "nav-me",
+      "x": -18,
+      "z": -7.8,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -18,
+        0.8,
+        -7.8,
+        21.299999999999997,
+        8,
+        48
+      ],
+      "location": "我的位置 · 老街坊",
+      "note": "重生18岁之我在苏州 那年我没去面试，也没回阿禾的信。重来一次，三天后要交 30 币房租。 去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 08:00",
+      "stats": "36 币 精力 90 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": []
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "shop-preview",
+      "x": -18,
+      "z": -7.8,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -19,
+        0.8,
+        -2,
+        23,
+        14,
+        38
+      ],
+      "location": "我的位置 · 老街坊",
+      "note": "重生18岁之我在苏州那年我没去面试，也没回阿禾的信。重来一次，三天后要交 30 币房租。去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 08:00",
+      "stats": "36 币 精力 90 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": []
+      },
+      "detail": "× 观前街 · 面馆 老板娘说，忙完这班请你吃碗面。 16 分钟 · 老街坊 → 人民路 → 观前街 到达 08:16 结束 11:46 +42 币 精力 -32 帮厨半班",
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "home-exit",
+      "x": -18,
+      "z": -7.8,
+      "travel": true,
+      "follow": true,
+      "view": [
+        -18,
+        0.8,
+        -7.8,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "跟随中 · 前往观前街",
+      "note": "前往观前街 老街坊 → 人民路 → 观前街 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 11:46",
+      "stats": "78 币 精力 58 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": {
+        "before": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": []
+        },
+        "after": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop"
+          ]
+        }
+      }
+    },
+    {
+      "name": "west",
+      "x": -23.089285714285715,
+      "z": -7.8,
+      "travel": true,
+      "follow": true,
+      "view": [
+        -23.089285714285715,
+        0.8,
+        -7.8,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "跟随中 · 前往观前街",
+      "note": "前往观前街 老街坊 → 人民路 → 观前街 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 11:46",
+      "stats": "78 币 精力 58 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "turn",
+      "x": -26,
+      "z": -4.7732142857142845,
+      "travel": true,
+      "follow": true,
+      "view": [
+        -26,
+        0.8,
+        -4.7732142857142845,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "跟随中 · 前往观前街",
+      "note": "前往观前街 老街坊 → 人民路 → 观前街 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 11:46",
+      "stats": "78 币 精力 58 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "shop",
+      "x": -19,
+      "z": 0,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -19,
+        0.8,
+        0,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "我的位置 · 观前街",
+      "note": "观前街 · 面馆 端了半天焖肉面，老板娘把最后一块酥肉挑进了我的碗里。 去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 11:46",
+      "stats": "78 币 精力 58 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "print-preview",
+      "x": -19,
+      "z": 0,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -1.6,
+        0.8,
+        -2,
+        23,
+        14,
+        38
+      ],
+      "location": "我的位置 · 观前街",
+      "note": "观前街 · 面馆端了半天焖肉面，老板娘把最后一块酥肉挑进了我的碗里。去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 11:46",
+      "stats": "78 币 精力 58 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop"
+        ]
+      },
+      "detail": "× 平江路 · 画铺 阿禾正在装订手绘地图，桌边还留着你的那把椅子。 12 分钟 · 观前街 → 大儒巷 → 积庆桥 到达 11:58 结束 14:08 +12 币 精力 -21 画艺 +1 帮阿禾印画",
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "cancel",
+      "x": -19,
+      "z": 0,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -19,
+        0.8,
+        0,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "我的位置 · 观前街",
+      "note": "观前街 · 面馆 端了半天焖肉面，老板娘把最后一块酥肉挑进了我的碗里。 去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 11:46",
+      "stats": "78 币 精力 58 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "depart",
+      "x": -19,
+      "z": 0,
+      "travel": true,
+      "follow": true,
+      "view": [
+        -19,
+        0.8,
+        0,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "跟随中 · 前往平江路",
+      "note": "前往平江路 观前街 → 大儒巷 → 积庆桥 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": {
+        "before": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop"
+          ]
+        },
+        "after": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop",
+            "studio"
+          ]
+        }
+      }
+    },
+    {
+      "name": "before-orbit",
+      "x": -15.877523553162852,
+      "z": 0,
+      "travel": true,
+      "follow": true,
+      "view": [
+        -15.877523553162852,
+        0.8,
+        0,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "跟随中 · 前往平江路",
+      "note": "前往平江路 观前街 → 大儒巷 → 积庆桥 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "orbit",
+      "x": -15.877523553162852,
+      "z": 0,
+      "travel": true,
+      "follow": false,
+      "view": [
+        -15.877523553162852,
+        0.8,
+        0,
+        21.299999999999997,
+        47,
+        29
+      ],
+      "location": "",
+      "note": "前往平江路 观前街 → 大儒巷 → 积庆桥 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "keyboard",
+      "x": -15.877523553162852,
+      "z": 0,
+      "travel": true,
+      "follow": false,
+      "view": [
+        -15.877523553162852,
+        0.8,
+        0,
+        21.299999999999997,
+        347,
+        29
+      ],
+      "location": "",
+      "note": "前往平江路 观前街 → 大儒巷 → 积庆桥 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "free",
+      "x": -13.535666218034994,
+      "z": 0,
+      "travel": true,
+      "follow": false,
+      "view": [
+        -15.877523553162852,
+        0.8,
+        0,
+        21.299999999999997,
+        347,
+        29
+      ],
+      "location": "",
+      "note": "前往平江路 观前街 → 大儒巷 → 积庆桥 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "locate",
+      "x": -13.535666218034994,
+      "z": 0,
+      "travel": true,
+      "follow": true,
+      "view": [
+        -13.535666218034994,
+        0.8,
+        0,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "跟随中 · 前往平江路",
+      "note": "前往平江路 观前街 → 大儒巷 → 积庆桥 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "lane",
+      "x": -9.632570659488561,
+      "z": 0,
+      "travel": true,
+      "follow": true,
+      "view": [
+        -9.632570659488561,
+        0.8,
+        0,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "跟随中 · 前往平江路",
+      "note": "前往平江路 观前街 → 大儒巷 → 积庆桥 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "bridge",
+      "x": -4.012113055181696,
+      "z": 0,
+      "travel": true,
+      "follow": true,
+      "view": [
+        -4.012113055181696,
+        0.8,
+        0,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "跟随中 · 前往平江路",
+      "note": "前往平江路 观前街 → 大儒巷 → 积庆桥 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "studio",
+      "x": -1.6,
+      "z": 0,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -1.6,
+        0.8,
+        0,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "我的位置 · 平江路",
+      "note": "平江路 · 画铺 阿禾推来一块梨木版。“这次别又临阵逃了。” 桥印歪了，我们笑了半天。 带着画稿，去东方之门面试",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "rest",
+      "x": -1.6,
+      "z": 0,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -1.6,
+        0.8,
+        0,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "我的位置 · 平江路",
+      "note": "平江路 · 画铺 阿禾推来一块梨木版。“这次别又临阵逃了。” 桥印歪了，我们笑了半天。 带着画稿，去东方之门面试",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "journal",
+      "x": -1.6,
+      "z": 0,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -1.6,
+        0.8,
+        0,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "我的位置 · 平江路",
+      "note": "平江路 · 画铺 阿禾推来一块梨木版。“这次别又临阵逃了。” 桥印歪了，我们笑了半天。 带着画稿，去东方之门面试",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio"
+        ]
+      },
+      "detail": null,
+      "paper": "十八岁的手记 阿禾好感 1 画艺 1 第 3 天收租 30 币 第 1 天 14:08 平江路 阿禾推来一块梨木版。“这次别又临阵逃了。” 桥印歪了，我们笑了半天。 第 1 天 11:46 观前街 端了半天焖肉面，老板娘把最后一块酥肉挑进了我的碗里。",
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "preview-2",
+      "x": -1.6,
+      "z": 0,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -18,
+        0.8,
+        -9.8,
+        23,
+        14,
+        38
+      ],
+      "location": "我的位置 · 平江路",
+      "note": "平江路 · 画铺阿禾推来一块梨木版。“这次别又临阵逃了。” 桥印歪了，我们笑了半天。带着画稿，去东方之门面试",
+      "clock": "第 1 天 14:08",
+      "stats": "90 币 精力 37 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio"
+        ]
+      },
+      "detail": "× 老街坊 · 家 旧学前北边，晾衣绳上还挂着那件校服。 18 分钟 · 平江路 → 众安桥 → 悬桥巷 → 临顿路 → 旧学前 到达 14:26 次日 08:00 回家过夜",
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "step-3",
+      "x": -18,
+      "z": -7.8,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -18,
+        0.8,
+        -7.8,
+        21.299999999999997,
+        8,
+        48
+      ],
+      "location": "我的位置 · 老街坊",
+      "note": "老街坊 · 家 把今天夹进手账，定好明早八点的闹钟。 带着画稿，去东方之门面试",
+      "clock": "第 2 天 08:00",
+      "stats": "90 币 精力 100 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio",
+          "home"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": {
+        "before": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop",
+            "studio"
+          ]
+        },
+        "after": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop",
+            "studio",
+            "home"
+          ]
+        }
+      }
+    },
+    {
+      "name": "preview-3",
+      "x": -18,
+      "z": -7.8,
+      "travel": false,
+      "follow": false,
+      "view": [
+        20,
+        0.8,
+        -0.2999999999999998,
+        23,
+        14,
+        33
+      ],
+      "location": "我的位置 · 老街坊",
+      "note": "老街坊 · 家把今天夹进手账，定好明早八点的闹钟。带着画稿，去东方之门面试",
+      "clock": "第 2 天 08:00",
+      "stats": "90 币 精力 100 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio",
+          "home"
+        ]
+      },
+      "detail": "× 东方之门 · 面试 湖西的设计工作室收新人，带一张你画的苏州来就行。 61 分钟 · 旧学前 → 临顿路 → 悬桥巷 → 众安桥 → 平江路 → 干将东路 → 相门桥 → 园区接驳 → 湖西步道 到达 09:01 结束 10:31 -6 币 精力 -16 带作品面试",
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "step-4",
+      "x": 20,
+      "z": 6,
+      "travel": false,
+      "follow": false,
+      "view": [
+        20,
+        0.8,
+        6,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "我的位置 · 东方之门",
+      "note": "东方之门 · 面试 面试官喜欢我笔下的苏州，把试岗通知递给了我。那封没打开的信，这次我读完了。 回平江路，告诉阿禾这个好消息",
+      "clock": "第 2 天 10:31",
+      "stats": "84 币 精力 84 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio",
+          "home",
+          "gate"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": {
+        "before": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop",
+            "studio",
+            "home"
+          ]
+        },
+        "after": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop",
+            "studio",
+            "home",
+            "gate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "preview-4",
+      "x": 20,
+      "z": 6,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -18,
+        0.8,
+        -9.8,
+        23,
+        14,
+        38
+      ],
+      "location": "我的位置 · 东方之门",
+      "note": "东方之门 · 面试面试官喜欢我笔下的苏州，把试岗通知递给了我。那封没打开的信，这次我读完了。回平江路，告诉阿禾这个好消息",
+      "clock": "第 2 天 10:31",
+      "stats": "84 币 精力 84 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio",
+          "home",
+          "gate"
+        ]
+      },
+      "detail": "× 老街坊 · 家 旧学前北边，晾衣绳上还挂着那件校服。 61 分钟 · 湖西步道 → 园区接驳 → 相门桥 → 干将东路 → 平江路 → 众安桥 → 悬桥巷 → 临顿路 → 旧学前 到达 11:32 次日 08:00 回家过夜",
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "step-5",
+      "x": -18,
+      "z": -7.8,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -18,
+        0.8,
+        -7.8,
+        21.299999999999997,
+        8,
+        48
+      ],
+      "location": "我的位置 · 老街坊",
+      "note": "老街坊 · 家 把今天夹进手账，定好明早八点的闹钟。 回平江路，告诉阿禾这个好消息",
+      "clock": "第 3 天 08:00",
+      "stats": "84 币 精力 100 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio",
+          "home",
+          "gate",
+          "home"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": {
+        "before": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop",
+            "studio",
+            "home",
+            "gate"
+          ]
+        },
+        "after": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop",
+            "studio",
+            "home",
+            "gate",
+            "home"
+          ]
+        }
+      }
+    },
+    {
+      "name": "preview-5",
+      "x": -18,
+      "z": -7.8,
+      "travel": false,
+      "follow": false,
+      "view": [
+        20,
+        0.8,
+        -0.2999999999999998,
+        23,
+        14,
+        33
+      ],
+      "location": "我的位置 · 老街坊",
+      "note": "老街坊 · 家把今天夹进手账，定好明早八点的闹钟。回平江路，告诉阿禾这个好消息",
+      "clock": "第 3 天 08:00",
+      "stats": "84 币 精力 100 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio",
+          "home",
+          "gate",
+          "home"
+        ]
+      },
+      "detail": "× 东方之门 · 面试 湖西的设计工作室收新人，带一张你画的苏州来就行。 61 分钟 · 旧学前 → 临顿路 → 悬桥巷 → 众安桥 → 平江路 → 干将东路 → 相门桥 → 园区接驳 → 湖西步道 到达 09:01 结束 12:41 +68 币 精力 -40 去工作室试岗",
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "step-6",
+      "x": 20,
+      "z": 6,
+      "travel": false,
+      "follow": false,
+      "view": [
+        20,
+        0.8,
+        6,
+        21.299999999999997,
+        14,
+        39
+      ],
+      "location": "我的位置 · 东方之门",
+      "note": "东方之门 · 面试 第一份设计稿印上了湖西的店招。 回平江路，告诉阿禾这个好消息",
+      "clock": "第 3 天 12:41",
+      "stats": "152 币 精力 60 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio",
+          "home",
+          "gate",
+          "home",
+          "gate"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": {
+        "before": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop",
+            "studio",
+            "home",
+            "gate",
+            "home"
+          ]
+        },
+        "after": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop",
+            "studio",
+            "home",
+            "gate",
+            "home",
+            "gate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "preview-6",
+      "x": 20,
+      "z": 6,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -18,
+        0.8,
+        -9.8,
+        23,
+        14,
+        38
+      ],
+      "location": "我的位置 · 东方之门",
+      "note": "东方之门 · 面试第一份设计稿印上了湖西的店招。回平江路，告诉阿禾这个好消息",
+      "clock": "第 3 天 12:41",
+      "stats": "152 币 精力 60 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio",
+          "home",
+          "gate",
+          "home",
+          "gate"
+        ]
+      },
+      "detail": "× 老街坊 · 家 旧学前北边，晾衣绳上还挂着那件校服。 61 分钟 · 湖西步道 → 园区接驳 → 相门桥 → 干将东路 → 平江路 → 众安桥 → 悬桥巷 → 临顿路 → 旧学前 到达 13:42 结算房租 -30 币 收好这三天的信",
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "step-7",
+      "x": -18,
+      "z": -7.8,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -18,
+        0.8,
+        -7.8,
+        21.299999999999997,
+        8,
+        48
+      ],
+      "location": "我的位置 · 老街坊",
+      "note": "沿河的两份约定 三天过去了。房租交了，信也寄出去了。 三日手记",
+      "clock": "第 3 天 13:42",
+      "stats": "122 币 精力 60 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio",
+          "home",
+          "gate",
+          "home",
+          "gate",
+          "home"
+        ]
+      },
+      "detail": null,
+      "paper": "沿河的两份约定 阿禾好感 1 画艺 1 房租已结算 再回到十八岁 第 3 天 13:42 老街坊 三天过去了。房租交了，信也寄出去了。 第 3 天 12:41 东方之门 第一份设计稿印上了湖西的店招。 第 2 天 11:32 老街坊 把今天夹进手账，定好明早八点的闹钟。 第 2 天 10:31 东方之门 面试官喜欢我笔下的苏州，把试岗通知递给了我。那封没打开的信，这次我读完了。 第 1 天 14:26 老街坊 把今天夹进手账，定好明早八点的闹钟。 第 1 天 14:08 平江路 阿禾推来一块梨木版。“这次别又临阵逃了。” 桥印歪了，我们笑了半天。 第 1 天 11:46 观前街 端了半天焖肉面，老板娘把最后一块酥肉挑进了我的碗里。",
+      "error": null,
+      "saveDelta": {
+        "before": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop",
+            "studio",
+            "home",
+            "gate",
+            "home",
+            "gate"
+          ]
+        },
+        "after": {
+          "version": 1,
+          "birth": "gusu",
+          "city": "suzhou",
+          "choices": [
+            "shop",
+            "studio",
+            "home",
+            "gate",
+            "home",
+            "gate",
+            "home"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ending-reload",
+      "x": -18,
+      "z": -7.8,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -18,
+        0.8,
+        -7.8,
+        21.299999999999997,
+        8,
+        48
+      ],
+      "location": "我的位置 · 老街坊",
+      "note": "沿河的两份约定 三天过去了。房租交了，信也寄出去了。 三日手记",
+      "clock": "第 3 天 13:42",
+      "stats": "122 币 精力 60 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "gusu",
+        "city": "suzhou",
+        "choices": [
+          "shop",
+          "studio",
+          "home",
+          "gate",
+          "home",
+          "gate",
+          "home"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    }
+  ],
+  "events": [
+    [
+      "warning",
+      "[.WebGL-0x232400622400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    ],
+    [
+      "warning",
+      "[.WebGL-0x232400622400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    ],
+    [
+      "warning",
+      "[.WebGL-0x232400622400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    ],
+    [
+      "warning",
+      "[.WebGL-0x232400622400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ]
+  ],
+  "errors": [],
+  "network": []
+}

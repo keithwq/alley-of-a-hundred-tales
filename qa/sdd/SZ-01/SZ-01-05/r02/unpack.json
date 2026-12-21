@@ -1,0 +1,33 @@
+{
+  "zip": "output/sdd/SZ-01/SZ-01-05/r02/18city-suzhou.zip",
+  "sha256": "6a99779b85785e28e7405a6a35df631654d9d4a2f0ec572e43e072058c1df4f1",
+  "verifiedFiles": 418,
+  "builds": [
+    {
+      "city": "suzhou",
+      "instances": 8635,
+      "groups": 228,
+      "triangles": 1032824,
+      "max": 5.960464477539063e-8,
+      "glb": "5df7fdd7cbcd0448ba2ec2ebebb10853b3ea519e1a61efd04d655eebc666888a",
+      "html": "9b48e3505ddf339328efdbecce97df30570efd27c7ca3c548bab6d0827db6670",
+      "bytes": {
+        "glb": 1458120,
+        "html": 790196
+      }
+    },
+    {
+      "city": "suzhou",
+      "instances": 8635,
+      "groups": 228,
+      "triangles": 1032824,
+      "max": 5.960464477539063e-8,
+      "glb": "5df7fdd7cbcd0448ba2ec2ebebb10853b3ea519e1a61efd04d655eebc666888a",
+      "html": "9b48e3505ddf339328efdbecce97df30570efd27c7ca3c548bab6d0827db6670",
+      "bytes": {
+        "glb": 1458120,
+        "html": 790196
+      }
+    }
+  ]
+}

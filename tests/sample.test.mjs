@@ -3,8 +3,10 @@ import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {city,homes,hometown,landmarks,route} from '../maps/suzhou/city.mjs'
+import {model} from '../maps/suzhou/model.mjs'
 import {verify} from '../maps/suzhou/verify.mjs'
 import {wake,preview,choose,encode,restore} from '../src/life.mjs'
+import {walkingMap} from '../src/walk.mjs'
 import {viewFor} from '../src/camera.mjs'
 
 test('SZ-00.1 原图指纹',()=>{
@@ -30,12 +32,12 @@ test('SZ-00.2 各出生地往返、巷桥与跨区路径',()=>{
   assert.deepEqual(route('w2','e2').via,['钮家巷','寿安桥'])
 })
 test('SZ-00.2 反例须拒绝删桥、换桥、路河颠倒和节点落水',()=>{
-  for(const mutate of [c=>c.lanes.pop(),c=>c.lanes[0].bridge='积庆桥',c=>c.streets.lindun=3,c=>c.water.moat=[7,9]]){
+  for(const mutate of [c=>c.lanes.pop(),c=>c.lanes[0].bridge='积庆桥',c=>c.streets.lindun=city.water.pingjiang[0]+4,c=>c.water.moat=[city.water.moat[0],20]]){
     const c=structuredClone(city);mutate(c);assert.throws(()=>verify(c))
   }
 })
 test('SZ-00.3 出生 / 人物 / 地标 / 全景相互独立',()=>{
-  const anchors={gusu:[-18,-7.8],pingjiang:[-1.6,-5.25],huxi:[16,7.58]}
+  const anchors=Object.fromEntries(Object.entries(homes).map(([k,h])=>[k,[h.x,h.z]]))
   const aim=v=>[v.x,v.z]
   for(const ratio of [390/844,844/390,1536/1024])for(const [birth,expected] of Object.entries(anchors)){
     let s=wake(birth)
@@ -43,11 +45,11 @@ test('SZ-00.3 出生 / 人物 / 地标 / 全景相互独立',()=>{
     s=choose(s,preview(s,'shop'))
     const before=encode(s)
     assert.deepEqual(aim(viewFor('birth',s,ratio)),expected)
-    assert.deepEqual(aim(viewFor('me',s,ratio)),[-19,0])
+    assert.deepEqual(aim(viewFor('me',s,ratio)),[city.sites.shop.x,city.sites.shop.z])
     assert(viewFor('birth',s,ratio).span<viewFor('wide',s,ratio).span*.5)
-    assert.deepEqual(aim(viewFor('gate',s,ratio)),[20,1.65])
-    assert.deepEqual(aim(viewFor('studio',s,ratio)),[-4,0])
-    assert.deepEqual(aim(viewFor('wall',s,ratio)),[2.69,4.98])
+    assert.deepEqual(aim(viewFor('gate',s,ratio)),[landmarks.gate.x,landmarks.gate.z])
+    assert.deepEqual(aim(viewFor('studio',s,ratio)),[landmarks.studio.x,landmarks.studio.z])
+    assert.deepEqual(aim(viewFor('wall',s,ratio)),[landmarks.wall.x,landmarks.wall.z])
     for(const key of Object.keys(landmarks))viewFor(key,s,ratio)
     assert.equal(encode(s),before)
     assert.deepEqual(restore(before),s)
@@ -83,4 +85,33 @@ test('SZ-00.4 结局分化、三日房租一次、存档重载和旧档',()=>{
   assert.deepEqual(restore(encode(b)),b)
   assert.deepEqual(restore('{"city":"suzhou","version":1,"choices":[]}'),wake())
   for(const bad of ['{}','broken','{"version":1,"city":"suzhou","choices":["gate"]}','{"version":1,"city":"suzhou","birth":"x","choices":[]}'])assert.throws(()=>restore(bad))
+})
+
+test('SZ-02.E1 旧版无 walks 与旧坐标系 walks 存档安全兼容且严格校验越界',()=>{
+  // 1. 旧版无 walks 存档安全恢复，直接落位到新版行动点坐标且收支/精力/画艺不变
+  const noWalk=restore('{"version":1,"birth":"pingjiang","city":"suzhou","choices":["shop","studio"]}')
+  assert.equal(noWalk.place,'studio')
+  assert.equal(noWalk.cash,90)
+  assert.equal(noWalk.art,1)
+  assert.equal(noWalk.walk,undefined)
+
+  // 2. 旧版 55×40 坐标系含 walks 存档（即便旧坐标位于新建筑或河道内）不崩溃、保留精力账目并可从附近空地安全走回街区
+  const nav=walkingMap(model())
+  for(const [birth,oldPos] of [['gusu',[-17,0]],['gusu',[-19,-7.8]],['pingjiang',[-1.6,-5.25]],['huxi',[16,7.58]]]){
+    const raw=JSON.stringify({version:1,birth,city:'suzhou',choices:['shop'],walks:[null,{x:oldPos[0],z:oldPos[1],spent:4.5}]})
+    const state=restore(raw)
+    assert.deepEqual(state.walk,{x:oldPos[0],z:oldPos[1],spent:4.5})
+    assert.equal(state.energy,90-32-4.5)
+    assert.equal(encode(state),raw)
+    const escape=nav.path([state.walk.x,state.walk.z],[city.sites.shop.x,city.sites.shop.z])
+    assert.deepEqual(escape.at(-1),[city.sites.shop.x,city.sites.shop.z])
+  }
+
+  // 3. 越界、负消耗、超精力或损坏 walks 必须拒绝（由页面保持 locked 只读保护原存档）
+  for(const badWalk of [
+    {x:-300,z:0,spent:1},{x:320,z:0,spent:1},{x:0,z:-210,spent:1},{x:0,z:220,spent:1},
+    {x:0,z:0,spent:0},{x:0,z:0,spent:-2},{x:0,z:0,spent:999},{x:NaN,z:0,spent:1}
+  ]){
+    assert.throws(()=>restore(JSON.stringify({version:1,city:'suzhou',choices:[],walks:[badWalk]})))
+  }
 })

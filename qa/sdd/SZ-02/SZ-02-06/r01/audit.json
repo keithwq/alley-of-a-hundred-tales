@@ -1,0 +1,2838 @@
+{
+  "hashes": {
+    "pass": true,
+    "filesMatched": 19,
+    "filesTotal": 19,
+    "independentBuild": {
+      "html": "1334790b0d7dc890215d35cac5ebf30c041e3c15df1b556e8ccd490fbffbcefe",
+      "glb": "7154c3ebcc2cf78d0136b4fb3392274865c79ca0fc61a05146eff021cd4a166c",
+      "matchesRootHtml": true,
+      "matchesDeliverableGlb": true
+    }
+  },
+  "A": {
+    "mathOk": true,
+    "hasMiddleRightShift": true
+  },
+  "B": {
+    "docMissingKeywords": [],
+    "pavement": {
+      "tiles": 452,
+      "bruteTiles": 452,
+      "buckets": 1845,
+      "wide": 0,
+      "avgChecks": 3.75,
+      "maxPaveDiff": 0,
+      "fastBuildMs": 3.59,
+      "fastQueryMs": 5.9,
+      "bruteQueryMs": 3.63
+    },
+    "walkingMap": {
+      "bounds": {
+        "left": -90,
+        "right": 110,
+        "top": -70,
+        "bottom": 70,
+        "scale": 4,
+        "cols": 801,
+        "rows": 561
+      },
+      "cells": 449361,
+      "buildMs": 18.88,
+      "oobErrors": [
+        {
+          "bad": {
+            "left": 10,
+            "right": 10,
+            "top": -10,
+            "bottom": 10
+          },
+          "threw": true
+        },
+        {
+          "bad": {
+            "left": 20,
+            "right": 10,
+            "top": -10,
+            "bottom": 10
+          },
+          "threw": true
+        },
+        {
+          "bad": {
+            "left": -10,
+            "right": 10,
+            "top": 10,
+            "bottom": -10
+          },
+          "threw": true
+        },
+        {
+          "bad": {
+            "left": -10,
+            "right": 10,
+            "top": -10,
+            "bottom": 10,
+            "scale": 0
+          },
+          "threw": true
+        },
+        {
+          "bad": {
+            "left": -10,
+            "right": 10,
+            "top": -10,
+            "bottom": 10,
+            "scale": -4
+          },
+          "threw": true
+        }
+      ],
+      "routeChecks": [
+        {
+          "label": "gusu->gate",
+          "ms": 14.62,
+          "expanded": 35540,
+          "waypoints": 21,
+          "length": 177.34,
+          "distToGoal": 0,
+          "end": [
+            82,
+            18
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "garden->gate",
+          "ms": 4.41,
+          "expanded": 25383,
+          "waypoints": 22,
+          "length": 162.02,
+          "distToGoal": 0,
+          "end": [
+            82,
+            18
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "pingjiang->huxi",
+          "ms": 2.01,
+          "expanded": 12842,
+          "waypoints": 9,
+          "length": 103.71,
+          "distToGoal": 0,
+          "end": [
+            56,
+            26
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "huxi->shop",
+          "ms": 7.12,
+          "expanded": 27638,
+          "waypoints": 18,
+          "length": 122.6,
+          "distToGoal": 0,
+          "end": [
+            -43,
+            0
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "shop->studio",
+          "ms": 0.06,
+          "expanded": 27638,
+          "waypoints": 2,
+          "length": 45.5,
+          "distToGoal": 0,
+          "end": [
+            2.5,
+            0
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "gusu->wall",
+          "ms": 2.82,
+          "expanded": 16085,
+          "waypoints": 13,
+          "length": 101.18,
+          "distToGoal": 0,
+          "end": [
+            14,
+            31
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "gusu->westBridge_ganjiang",
+          "ms": 1.71,
+          "expanded": 9064,
+          "waypoints": 6,
+          "length": 88.07,
+          "distToGoal": 0,
+          "end": [
+            -78,
+            38
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "gusu->westBridge_guanqian",
+          "ms": 1.08,
+          "expanded": 4324,
+          "waypoints": 5,
+          "length": 51.41,
+          "distToGoal": 1,
+          "end": [
+            -77,
+            0
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "gusu->southBridge_renmin",
+          "ms": 0.63,
+          "expanded": 1603,
+          "waypoints": 3,
+          "length": 80.81,
+          "distToGoal": 18.25,
+          "end": [
+            -62,
+            40.75
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "huxi->southBridge_donghuan",
+          "ms": 0.75,
+          "expanded": 3705,
+          "waypoints": 8,
+          "length": 41.94,
+          "distToGoal": 0,
+          "end": [
+            36,
+            59
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "shop->garden",
+          "ms": 0.91,
+          "expanded": 5550,
+          "waypoints": 8,
+          "length": 56.6,
+          "distToGoal": 0,
+          "end": [
+            -13,
+            -36
+          ],
+          "waterHit": null
+        }
+      ]
+    },
+    "followShadow": [
+      {
+        "label": "near_gusu",
+        "updated": true,
+        "half": 28,
+        "far": 158.82546332150332,
+        "dist": 64.41,
+        "dirDot": 1,
+        "tinyMoveSkipped": true,
+        "target": [
+          -43,
+          0
+        ]
+      },
+      {
+        "label": "mid_pingjiang",
+        "updated": true,
+        "half": 33,
+        "far": 158.82546332150332,
+        "dist": 64.41,
+        "dirDot": 1,
+        "tinyMoveSkipped": true,
+        "target": [
+          2.52,
+          -15.99
+        ]
+      },
+      {
+        "label": "wide_city",
+        "updated": true,
+        "half": 134,
+        "far": 304.4,
+        "dist": 137.2,
+        "dirDot": 1,
+        "tinyMoveSkipped": true,
+        "target": [
+          10,
+          -2
+        ]
+      },
+      {
+        "label": "huxi_gate",
+        "updated": true,
+        "half": 29,
+        "far": 158.82546332150332,
+        "dist": 64.41,
+        "dirDot": 1,
+        "tinyMoveSkipped": true,
+        "target": [
+          81.99,
+          18
+        ]
+      }
+    ]
+  },
+  "C": {
+    "legacyHouseTris": 10436,
+    "prototypes": {
+      "courtyard_guanyin": {
+        "triangles": 564,
+        "batches": 7,
+        "reportedSize": [
+          2.88,
+          4,
+          3.54
+        ],
+        "actualBox0": {
+          "minX": -1.43,
+          "maxX": 1.43,
+          "minY": 0,
+          "maxY": 3.54,
+          "minZ": -2,
+          "maxZ": 1.99,
+          "w": 2.86,
+          "h": 3.54,
+          "d": 3.99
+        },
+        "overhangBeyondReported": [
+          -0.01,
+          0
+        ],
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "courtyard_hard": {
+        "triangles": 588,
+        "batches": 7,
+        "reportedSize": [
+          2.88,
+          4,
+          3.54
+        ],
+        "actualBox0": {
+          "minX": -1.43,
+          "maxX": 1.43,
+          "minY": 0,
+          "maxY": 3.54,
+          "minZ": -2,
+          "maxZ": 1.99,
+          "w": 2.86,
+          "h": 3.54,
+          "d": 3.99
+        },
+        "overhangBeyondReported": [
+          -0.01,
+          0
+        ],
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "shophouse": {
+        "triangles": 564,
+        "batches": 7,
+        "reportedSize": [
+          2.78,
+          3.82,
+          3.8
+        ],
+        "actualBox0": {
+          "minX": -1.38,
+          "maxX": 1.38,
+          "minY": 0,
+          "maxY": 3.8,
+          "minZ": -1.76,
+          "maxZ": 2.19,
+          "w": 2.76,
+          "h": 3.8,
+          "d": 3.95
+        },
+        "overhangBeyondReported": [
+          -0.01,
+          0.28
+        ],
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "waterside": {
+        "triangles": 508,
+        "batches": 7,
+        "reportedSize": [
+          2.88,
+          3.56,
+          3.5
+        ],
+        "actualBox0": {
+          "minX": -1.43,
+          "maxX": 1.42,
+          "minY": -0.34,
+          "maxY": 3.5,
+          "minZ": -1.78,
+          "maxZ": 2.08,
+          "w": 2.85,
+          "h": 3.84,
+          "d": 3.86
+        },
+        "overhangBeyondReported": [
+          -0.01,
+          0.3
+        ],
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "walkup_6f_flat": {
+        "triangles": 568,
+        "batches": 3,
+        "reportedSize": [
+          4.84,
+          3.08,
+          7.16
+        ],
+        "actualBox0": {
+          "minX": -2.36,
+          "maxX": 2.36,
+          "minY": 0,
+          "maxY": 7.16,
+          "minZ": -1.35,
+          "maxZ": 1.74,
+          "w": 4.72,
+          "h": 7.16,
+          "d": 3.09
+        },
+        "overhangBeyondReported": [
+          -0.06,
+          0.2
+        ],
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "walkup_6f_pitch": {
+        "triangles": 656,
+        "batches": 5,
+        "reportedSize": [
+          4.84,
+          3.08,
+          7.34
+        ],
+        "actualBox0": {
+          "minX": -2.43,
+          "maxX": 2.43,
+          "minY": 0,
+          "maxY": 7.274,
+          "minZ": -1.47,
+          "maxZ": 1.74,
+          "w": 4.86,
+          "h": 7.274,
+          "d": 3.21
+        },
+        "overhangBeyondReported": [
+          0.01,
+          0.2
+        ],
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "commercial_4f": {
+        "triangles": 356,
+        "batches": 5,
+        "reportedSize": [
+          4.74,
+          3.6,
+          6.21
+        ],
+        "actualBox0": {
+          "minX": -2.37,
+          "maxX": 2.37,
+          "minY": 0,
+          "maxY": 6.141,
+          "minZ": -1.79,
+          "maxZ": 1.93,
+          "w": 4.74,
+          "h": 6.141,
+          "d": 3.72
+        },
+        "overhangBeyondReported": [
+          0,
+          0.13
+        ],
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "complex_3t": {
+        "triangles": 1112,
+        "batches": 4,
+        "reportedSize": [
+          6.94,
+          6.12,
+          11.82
+        ],
+        "actualBox0": {
+          "minX": -3.44,
+          "maxX": 3.44,
+          "minY": 0,
+          "maxY": 11.82,
+          "minZ": -2.74,
+          "maxZ": 3.42,
+          "w": 6.88,
+          "h": 11.82,
+          "d": 6.16
+        },
+        "overhangBeyondReported": [
+          -0.03,
+          0.36
+        ],
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "office_chamfer": {
+        "triangles": 296,
+        "batches": 3,
+        "reportedSize": [
+          3.68,
+          4.02,
+          11.48
+        ],
+        "actualBox0": {
+          "minX": -1.82,
+          "maxX": 1.82,
+          "minY": 0,
+          "maxY": 11.48,
+          "minZ": -1.82,
+          "maxZ": 2.34,
+          "w": 3.64,
+          "h": 11.48,
+          "d": 4.16
+        },
+        "overhangBeyondReported": [
+          -0.02,
+          0.33
+        ],
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "office_stepped": {
+        "triangles": 256,
+        "batches": 3,
+        "reportedSize": [
+          3.68,
+          4.02,
+          12.72
+        ],
+        "actualBox0": {
+          "minX": -1.82,
+          "maxX": 1.82,
+          "minY": 0,
+          "maxY": 12.71,
+          "minZ": -1.82,
+          "maxZ": 2.34,
+          "w": 3.64,
+          "h": 12.71,
+          "d": 4.16
+        },
+        "overhangBeyondReported": [
+          -0.02,
+          0.33
+        ],
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "office_curved": {
+        "triangles": 496,
+        "batches": 3,
+        "reportedSize": [
+          3.68,
+          4.02,
+          11.48
+        ],
+        "actualBox0": {
+          "minX": -1.82,
+          "maxX": 1.82,
+          "minY": 0,
+          "maxY": 11.48,
+          "minZ": -1.82,
+          "maxZ": 2.34,
+          "w": 3.64,
+          "h": 11.48,
+          "d": 4.16
+        },
+        "overhangBeyondReported": [
+          -0.02,
+          0.33
+        ],
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "highrise_14f": {
+        "triangles": 236,
+        "batches": 2,
+        "reportedSize": [
+          4.38,
+          3.16,
+          14.71
+        ],
+        "actualBox0": {
+          "minX": -2.18,
+          "maxX": 2.18,
+          "minY": 0,
+          "maxY": 14.7,
+          "minZ": -1.48,
+          "maxZ": 1.6,
+          "w": 4.36,
+          "h": 14.7,
+          "d": 3.08
+        },
+        "overhangBeyondReported": [
+          -0.01,
+          0.02
+        ],
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      }
+    },
+    "badDirRejected": true,
+    "stress1200": {
+      "batches": 12,
+      "instances": 25787,
+      "triangles": 626564
+    }
+  },
+  "D": {
+    "modelBuildMs": 101.96,
+    "totalBuildings": 1084,
+    "byDistrict": {
+      "gusu": 830,
+      "huxi": 139,
+      "snd": 46,
+      "wuzhong": 69
+    },
+    "byBlock": {
+      "guanqian_north": 75,
+      "old_north": 139,
+      "pingjiang_east": 145,
+      "huxi_res": 76,
+      "garden_area": 84,
+      "lane_north": 52,
+      "lane_south": 55,
+      "lane_ganjiang": 30,
+      "gusu_south": 53,
+      "guanqian_south": 119,
+      "gusu_west": 78,
+      "huxi_west": 26,
+      "huxi_cbd": 37,
+      "snd_fringe": 46,
+      "wuzhong_fringe": 69
+    },
+    "byKind": {
+      "shophouse": 88,
+      "courtyard": 707,
+      "highrise": 115,
+      "waterside": 59,
+      "walkup": 35,
+      "commercial": 10,
+      "office": 62,
+      "complex": 8
+    },
+    "batches": 47,
+    "instances": 24173,
+    "triangles": 626296,
+    "gusuMaxReportedH": 7.16,
+    "gusuActualMaxY": 7.16,
+    "gusuTallest": {
+      "batch": "m_box",
+      "cx": -28.86,
+      "cz": 31.98,
+      "maxY": 7.16
+    },
+    "reportedOverlaps": 0,
+    "reportedOverlapSamples": [],
+    "xiangmenHits": [
+      {
+        "kind": "courtyard",
+        "x": 13.04840483187232,
+        "z": 26.350046560452306,
+        "w": 2.5130636678729203,
+        "d": 2.120458725532517,
+        "h": 3.3802298346394672,
+        "dir": 270,
+        "district": "gusu",
+        "block": "pingjiang_east"
+      }
+    ],
+    "gardenHitsCount": 8,
+    "gardenHits": [
+      {
+        "kind": "shophouse",
+        "x": -21.509028804982083,
+        "z": -43.84807645230088,
+        "w": 2.62,
+        "d": 2.08,
+        "h": 3.715092856413685,
+        "dir": 270,
+        "district": "gusu",
+        "block": "garden_area"
+      },
+      {
+        "kind": "shophouse",
+        "x": -21.447461008448155,
+        "z": -38.621550816926174,
+        "w": 2.62,
+        "d": 2.08,
+        "h": 3.612321680155583,
+        "dir": 270,
+        "district": "gusu",
+        "block": "garden_area"
+      },
+      {
+        "kind": "courtyard",
+        "x": -19.19517478136811,
+        "z": -31.621638887175365,
+        "w": 2.1173612509761006,
+        "d": 2.551844047196209,
+        "h": 3.582259601200931,
+        "dir": 0,
+        "district": "gusu",
+        "block": "garden_area"
+      },
+      {
+        "kind": "courtyard",
+        "x": -17.044485597801394,
+        "z": -31.651932418465158,
+        "w": 1.9924915459379553,
+        "d": 2.3914875667216258,
+        "h": 3.194391518002376,
+        "dir": 0,
+        "district": "gusu",
+        "block": "garden_area"
+      },
+      {
+        "kind": "courtyard",
+        "x": -14.878862116071396,
+        "z": -31.611639242302633,
+        "w": 2.0828132277261466,
+        "d": 2.4986039045732467,
+        "h": 3.5177153129922227,
+        "dir": 0,
+        "district": "gusu",
+        "block": "garden_area"
+      },
+      {
+        "kind": "courtyard",
+        "x": -11.922071244786492,
+        "z": -31.626256741306285,
+        "w": 2.0586546027474104,
+        "d": 2.4598369009001178,
+        "h": 3.502285734154284,
+        "dir": 0,
+        "district": "gusu",
+        "block": "garden_area"
+      },
+      {
+        "kind": "courtyard",
+        "x": -9.732117292997426,
+        "z": -31.575528513765903,
+        "w": 2.120385508136824,
+        "d": 2.498659545276314,
+        "h": 3.507127296864055,
+        "dir": 0,
+        "district": "gusu",
+        "block": "garden_area"
+      },
+      {
+        "kind": "courtyard",
+        "x": -7.502652940289116,
+        "z": -31.613807824288966,
+        "w": 2.0641485391557217,
+        "d": 2.453786949389614,
+        "h": 3.466972048962489,
+        "dir": 0,
+        "district": "gusu",
+        "block": "garden_area"
+      }
+    ],
+    "presetBlockedRoutes": [
+      {
+        "birth": "gusu",
+        "dest": "garden",
+        "blockedPts": 4,
+        "firstBlocked": [
+          -20.5,
+          -36
+        ],
+        "via": [
+          "旧学前",
+          "临顿路",
+          "园林支路"
+        ]
+      },
+      {
+        "birth": "gusu",
+        "dest": "gate",
+        "blockedPts": 26,
+        "firstBlocked": [
+          21.5,
+          38
+        ],
+        "via": [
+          "旧学前",
+          "临顿路",
+          "悬桥巷",
+          "众安桥",
+          "平江路",
+          "干将东路",
+          "相门桥",
+          "园区接驳",
+          "湖西步道"
+        ]
+      },
+      {
+        "birth": "pingjiang",
+        "dest": "garden",
+        "blockedPts": 4,
+        "firstBlocked": [
+          -20.5,
+          -36
+        ],
+        "via": [
+          "平江路",
+          "众安桥",
+          "悬桥巷",
+          "临顿路",
+          "园林支路"
+        ]
+      },
+      {
+        "birth": "pingjiang",
+        "dest": "gate",
+        "blockedPts": 26,
+        "firstBlocked": [
+          21.5,
+          38
+        ],
+        "via": [
+          "平江路",
+          "干将东路",
+          "相门桥",
+          "园区接驳",
+          "湖西步道"
+        ]
+      },
+      {
+        "birth": "huxi",
+        "dest": "shop",
+        "blockedPts": 26,
+        "firstBlocked": [
+          49.5,
+          38
+        ],
+        "via": [
+          "公寓步道",
+          "园区接驳",
+          "相门桥",
+          "干将东路",
+          "平江路",
+          "积庆桥",
+          "大儒巷",
+          "观前街"
+        ]
+      },
+      {
+        "birth": "huxi",
+        "dest": "garden",
+        "blockedPts": 30,
+        "firstBlocked": [
+          49.5,
+          38
+        ],
+        "via": [
+          "公寓步道",
+          "园区接驳",
+          "相门桥",
+          "干将东路",
+          "平江路",
+          "众安桥",
+          "悬桥巷",
+          "临顿路",
+          "园林支路"
+        ]
+      },
+      {
+        "birth": "huxi",
+        "dest": "studio",
+        "blockedPts": 26,
+        "firstBlocked": [
+          49.5,
+          38
+        ],
+        "via": [
+          "公寓步道",
+          "园区接驳",
+          "相门桥",
+          "干将东路",
+          "平江路"
+        ]
+      },
+      {
+        "birth": "huxi",
+        "dest": "wall",
+        "blockedPts": 26,
+        "firstBlocked": [
+          49.5,
+          38
+        ],
+        "via": [
+          "公寓步道",
+          "园区接驳",
+          "相门桥",
+          "相门城墙"
+        ]
+      }
+    ],
+    "overhangOverlaps": 21,
+    "overhangSamples": [
+      {
+        "a": "shophouse@guanqian_north(90)",
+        "b": "courtyard@guanqian_north(270)",
+        "ox": 0.15,
+        "oz": 2.04
+      },
+      {
+        "a": "shophouse@guanqian_north(90)",
+        "b": "courtyard@guanqian_north(0)",
+        "ox": 0.13,
+        "oz": 2.1
+      },
+      {
+        "a": "shophouse@guanqian_north(90)",
+        "b": "courtyard@guanqian_north(180)",
+        "ox": 0.17,
+        "oz": 2.1
+      },
+      {
+        "a": "shophouse@old_north(90)",
+        "b": "courtyard@old_north(90)",
+        "ox": 0.2,
+        "oz": 2.1
+      },
+      {
+        "a": "shophouse@old_north(90)",
+        "b": "courtyard@old_north(270)",
+        "ox": 0.2,
+        "oz": 1.99
+      },
+      {
+        "a": "shophouse@old_north(90)",
+        "b": "courtyard@old_north(0)",
+        "ox": 0.08,
+        "oz": 2.07
+      },
+      {
+        "a": "walkup@old_north(0)",
+        "b": "courtyard@old_north(180)",
+        "ox": 1.85,
+        "oz": 0.05
+      },
+      {
+        "a": "shophouse@old_north(90)",
+        "b": "courtyard@old_north(180)",
+        "ox": 0.17,
+        "oz": 2.1
+      }
+    ],
+    "wallMerlonsAt182": 0,
+    "eastMoatWaterside": 0,
+    "roadTreeIntrusionCount": 6,
+    "roadTreeIntrusions": [
+      {
+        "road": "pingjiang",
+        "x": 1.75,
+        "z": -39.5
+      },
+      {
+        "road": "pingjiang",
+        "x": 1.9,
+        "z": -34
+      },
+      {
+        "road": "pingjiang",
+        "x": 1.69,
+        "z": -28.5
+      },
+      {
+        "road": "pingjiang",
+        "x": 1.62,
+        "z": 4.5
+      },
+      {
+        "road": "pingjiang",
+        "x": 1.89,
+        "z": 10
+      },
+      {
+        "road": "pingjiang",
+        "x": 1.81,
+        "z": 15.5
+      }
+    ],
+    "waterIntrudingBuildingsCount": 0,
+    "waterIntrudingBuildings": [],
+    "curveSpans": {
+      "pingjiang": 1.297,
+      "moat": 2.299,
+      "lakeWest": 7.049
+    },
+    "bridgeOffsets": {
+      "zhongan": 0,
+      "jiqing": 0,
+      "shouan": 0,
+      "xiangmen": 0,
+      "westGanjiang": 0,
+      "westGuanqian": 0,
+      "southRenmin": 0,
+      "southDonghuan": -0.584305
+    },
+    "allowedKeyPts": {
+      "gusu": true,
+      "pingjiang": true,
+      "huxi": true,
+      "shop": true,
+      "garden": true,
+      "studio": true,
+      "wall": true,
+      "gate": true
+    },
+    "counterResults": [
+      {
+        "name": "oob_west",
+        "pt": [
+          -150,
+          0
+        ],
+        "allowed": false,
+        "end": [
+          -90,
+          0
+        ],
+        "distFromTarget": 60
+      },
+      {
+        "name": "oob_east",
+        "pt": [
+          200,
+          90
+        ],
+        "allowed": false,
+        "end": [
+          97.75,
+          69.75
+        ],
+        "distFromTarget": 104.236
+      },
+      {
+        "name": "oob_north",
+        "pt": [
+          0,
+          -100
+        ],
+        "allowed": false,
+        "end": [
+          1,
+          -69.75
+        ],
+        "distFromTarget": 30.267
+      },
+      {
+        "name": "oob_south",
+        "pt": [
+          0,
+          120
+        ],
+        "allowed": false,
+        "end": [
+          26.75,
+          69.75
+        ],
+        "distFromTarget": 56.926
+      },
+      {
+        "name": "pingjiang_north",
+        "pt": [
+          -1.65,
+          -11.5
+        ],
+        "allowed": false,
+        "end": [
+          0.25,
+          -11.5
+        ],
+        "distFromTarget": 1.9
+      },
+      {
+        "name": "pingjiang_south",
+        "pt": [
+          -0.35,
+          11.5
+        ],
+        "allowed": false,
+        "end": [
+          1.5,
+          11.5
+        ],
+        "distFromTarget": 1.85
+      },
+      {
+        "name": "moat_mid",
+        "pt": [
+          22.2844314113828,
+          0
+        ],
+        "allowed": false,
+        "end": [
+          24.75,
+          0.5
+        ],
+        "distFromTarget": 2.516
+      },
+      {
+        "name": "moat_north",
+        "pt": [
+          24.101191708566663,
+          -30
+        ],
+        "allowed": false,
+        "end": [
+          21.5,
+          -30
+        ],
+        "distFromTarget": 2.601
+      },
+      {
+        "name": "ganjiang_mid",
+        "pt": [
+          -20,
+          41.629937900266285
+        ],
+        "allowed": false,
+        "end": [
+          -20,
+          40
+        ],
+        "distFromTarget": 1.63
+      },
+      {
+        "name": "lake_east",
+        "pt": [
+          101.5,
+          0
+        ],
+        "allowed": false,
+        "end": [
+          97.25,
+          -1.25
+        ],
+        "distFromTarget": 4.43
+      },
+      {
+        "name": "westCanal_mid",
+        "pt": [
+          -74.84709681905566,
+          -18
+        ],
+        "allowed": false,
+        "end": [
+          -72.5,
+          -18
+        ],
+        "distFromTarget": 2.347
+      },
+      {
+        "name": "southMoat_mid",
+        "pt": [
+          -20,
+          54.55425395854461
+        ],
+        "allowed": false,
+        "end": [
+          -21.25,
+          40.25
+        ],
+        "distFromTarget": 14.359
+      },
+      {
+        "name": "garden_pond_west",
+        "pt": [
+          -16.5,
+          -39.8
+        ],
+        "allowed": true,
+        "end": [
+          -16.5,
+          -39.8
+        ],
+        "distFromTarget": 0
+      },
+      {
+        "name": "garden_pond_east",
+        "pt": [
+          -9.5,
+          -39.8
+        ],
+        "allowed": true,
+        "end": [
+          -9.5,
+          -39.8
+        ],
+        "distFromTarget": 0
+      },
+      {
+        "name": "garden_pond_north",
+        "pt": [
+          -13,
+          -42.5
+        ],
+        "allowed": true,
+        "end": [
+          -13,
+          -42.5
+        ],
+        "distFromTarget": 0
+      },
+      {
+        "name": "garden_pond_south",
+        "pt": [
+          -15.5,
+          -37.5
+        ],
+        "allowed": true,
+        "end": [
+          -15.5,
+          -37.5
+        ],
+        "distFromTarget": 0
+      }
+    ],
+    "bldCounter": [
+      {
+        "block": "guanqian_north",
+        "kind": "shophouse",
+        "pt": [
+          -43,
+          -3.8
+        ],
+        "allowed": false
+      },
+      {
+        "block": "lane_north",
+        "kind": "waterside",
+        "pt": [
+          -4.150173857811332,
+          -20.34999999999997
+        ],
+        "allowed": false
+      },
+      {
+        "block": "pingjiang_east",
+        "kind": "courtyard",
+        "pt": [
+          5.6,
+          -16
+        ],
+        "allowed": false
+      },
+      {
+        "block": "huxi_res",
+        "kind": "highrise",
+        "pt": [
+          56,
+          21.5
+        ],
+        "allowed": false
+      },
+      {
+        "block": "huxi_cbd",
+        "kind": "complex",
+        "pt": [
+          73.73515290668234,
+          -47.11439777691383
+        ],
+        "allowed": false
+      }
+    ]
+  },
+  "E": {
+    "shoeAuditSummary": {
+      "totalSamples": 36,
+      "maxPaveGap": 0,
+      "minTrueGap": -0.03,
+      "nonRollSinks": [
+        {
+          "name": "湖西绿地草坪",
+          "minTrueGap": -0.03,
+          "batch": "e_box"
+        },
+        {
+          "name": "东方之门广场草坪",
+          "minTrueGap": -0.03,
+          "batch": "e_box"
+        }
+      ]
+    },
+    "shoeAudit": [
+      {
+        "name": "众安桥中",
+        "x": -1,
+        "z": -23,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "众安桥西坡",
+        "x": -3.1,
+        "z": -23,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "众安桥东坡",
+        "x": 1.1,
+        "z": -23,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "积庆桥中",
+        "x": -1,
+        "z": 0,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "积庆桥西坡",
+        "x": -3.1,
+        "z": 0,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "积庆桥东坡",
+        "x": 1.1,
+        "z": 0,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "寿安桥中",
+        "x": -1,
+        "z": 23,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "寿安桥西坡",
+        "x": -3.1,
+        "z": 23,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "寿安桥东坡",
+        "x": 1.1,
+        "z": 23,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.125,
+            "paveY": 0.125,
+            "trueY": 0.125,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "相门桥中",
+        "x": 23,
+        "z": 38,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.145,
+            "paveY": 0.145,
+            "trueY": 0.145,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.145,
+            "paveY": 0.145,
+            "trueY": 0.145,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "相门桥西坡",
+        "x": 20,
+        "z": 38,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.08,
+            "paveY": 0.08,
+            "trueY": 0.08,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.145,
+            "paveY": 0.145,
+            "trueY": 0.145,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "相门桥东坡",
+        "x": 26,
+        "z": 38,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.145,
+            "paveY": 0.145,
+            "trueY": 0.145,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.08,
+            "paveY": 0.08,
+            "trueY": 0.08,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "平江路北",
+        "x": 2.5,
+        "z": -20,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.045,
+            "paveY": 0.045,
+            "trueY": 0.045,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.045,
+            "paveY": 0.045,
+            "trueY": 0.045,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "平江路中",
+        "x": 2.5,
+        "z": 0,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.045,
+            "paveY": 0.045,
+            "trueY": 0.045,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.045,
+            "paveY": 0.045,
+            "trueY": 0.045,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "平江路南",
+        "x": 2.5,
+        "z": 20,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.045,
+            "paveY": 0.045,
+            "trueY": 0.045,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.045,
+            "paveY": 0.045,
+            "trueY": 0.045,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "观前街西",
+        "x": -52,
+        "z": 0,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.061,
+            "paveY": 0.061,
+            "trueY": 0.061,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.061,
+            "paveY": 0.061,
+            "trueY": 0.061,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "观前街中",
+        "x": -43,
+        "z": 0,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.061,
+            "paveY": 0.061,
+            "trueY": 0.061,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.061,
+            "paveY": 0.061,
+            "trueY": 0.061,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "观前街东",
+        "x": -30,
+        "z": 0,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.061,
+            "paveY": 0.061,
+            "trueY": 0.061,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.061,
+            "paveY": 0.061,
+            "trueY": 0.061,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "老街坊支巷",
+        "x": -43,
+        "z": -24,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.045,
+            "paveY": 0.045,
+            "trueY": 0.045,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.045,
+            "paveY": 0.045,
+            "trueY": 0.045,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "人民路中",
+        "x": -62,
+        "z": 10,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.04,
+            "paveY": 0.04,
+            "trueY": 0.04,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.04,
+            "paveY": 0.04,
+            "trueY": 0.04,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "临顿路中",
+        "x": -25,
+        "z": -10,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.04,
+            "paveY": 0.04,
+            "trueY": 0.04,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.04,
+            "paveY": 0.04,
+            "trueY": 0.04,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "悬桥巷",
+        "x": -14,
+        "z": -23,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.061,
+            "paveY": 0.061,
+            "trueY": 0.061,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.061,
+            "paveY": 0.061,
+            "trueY": 0.061,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "大儒巷",
+        "x": -14,
+        "z": 0,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.061,
+            "paveY": 0.061,
+            "trueY": 0.061,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.061,
+            "paveY": 0.061,
+            "trueY": 0.061,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "钮家巷",
+        "x": -14,
+        "z": 23,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.061,
+            "paveY": 0.061,
+            "trueY": 0.061,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.061,
+            "paveY": 0.061,
+            "trueY": 0.061,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "园林入口",
+        "x": -13,
+        "z": -36,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.045,
+            "paveY": 0.045,
+            "trueY": 0.045,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.045,
+            "paveY": 0.045,
+            "trueY": 0.045,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "相门城墙下",
+        "x": 14,
+        "z": 31,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.05,
+            "paveY": 0.05,
+            "trueY": 0.05,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.05,
+            "paveY": 0.05,
+            "trueY": 0.05,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "干将东路中",
+        "x": -10,
+        "z": 38,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.08,
+            "paveY": 0.08,
+            "trueY": 0.08,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.08,
+            "paveY": 0.08,
+            "trueY": 0.08,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "东环路",
+        "x": 36,
+        "z": 0,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.05,
+            "paveY": 0.05,
+            "trueY": 0.05,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.05,
+            "paveY": 0.05,
+            "trueY": 0.05,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "湖西公寓步道",
+        "x": 56,
+        "z": 26,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.05,
+            "paveY": 0.05,
+            "trueY": 0.05,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.05,
+            "paveY": 0.05,
+            "trueY": 0.05,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "湖西绿地草坪",
+        "x": 52,
+        "z": 24,
+        "maxPaveGap": 0,
+        "minTrueGap": -0.03,
+        "feet": [
+          {
+            "shoeMinY": 0,
+            "paveY": 0,
+            "trueY": 0.03,
+            "trueBatch": "e_box",
+            "gapPave": 0,
+            "gapTrue": -0.03
+          },
+          {
+            "shoeMinY": 0,
+            "paveY": 0,
+            "trueY": 0.03,
+            "trueBatch": "e_box",
+            "gapPave": 0,
+            "gapTrue": -0.03
+          }
+        ]
+      },
+      {
+        "name": "东方之门步道",
+        "x": 82,
+        "z": 18,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.055,
+            "paveY": 0.055,
+            "trueY": 0.055,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.055,
+            "paveY": 0.055,
+            "trueY": 0.055,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "东方之门广场草坪",
+        "x": 82,
+        "z": 15,
+        "maxPaveGap": 0,
+        "minTrueGap": -0.03,
+        "feet": [
+          {
+            "shoeMinY": 0,
+            "paveY": 0,
+            "trueY": 0.03,
+            "trueBatch": "e_box",
+            "gapPave": 0,
+            "gapTrue": -0.03
+          },
+          {
+            "shoeMinY": 0,
+            "paveY": 0,
+            "trueY": 0.03,
+            "trueBatch": "e_box",
+            "gapPave": 0,
+            "gapTrue": -0.03
+          }
+        ]
+      },
+      {
+        "name": "西运河干将桥",
+        "x": -74,
+        "z": 38,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.14,
+            "paveY": 0.14,
+            "trueY": 0.14,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.14,
+            "paveY": 0.14,
+            "trueY": 0.14,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "西运河景德桥",
+        "x": -74,
+        "z": 0,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.13,
+            "paveY": 0.13,
+            "trueY": 0.13,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.13,
+            "paveY": 0.13,
+            "trueY": 0.13,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "南护城河人民桥",
+        "x": -62,
+        "z": 54,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.14,
+            "paveY": 0.14,
+            "trueY": 0.14,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.14,
+            "paveY": 0.14,
+            "trueY": 0.14,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      {
+        "name": "南护城河东环桥",
+        "x": 36,
+        "z": 54,
+        "maxPaveGap": 0,
+        "minTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.14,
+            "paveY": 0.14,
+            "trueY": 0.14,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.14,
+            "paveY": 0.14,
+            "trueY": 0.14,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      }
+    ],
+    "saveTests": {
+      "oldNoWalks": [
+        {
+          "birth": "gusu",
+          "ok": true
+        },
+        {
+          "birth": "pingjiang",
+          "ok": true
+        },
+        {
+          "birth": "huxi",
+          "ok": true
+        }
+      ],
+      "legacyWalks": [
+        {
+          "label": "legacy_old_shop",
+          "lx": -19,
+          "lz": 0,
+          "allowedAtStart": true,
+          "energy": 53.5,
+          "walkoutWaypoints": 2,
+          "walkoutOk": true
+        },
+        {
+          "label": "legacy_old_gate",
+          "lx": 20,
+          "lz": 6,
+          "allowedAtStart": false,
+          "energy": 53.5,
+          "walkoutWaypoints": 4,
+          "walkoutOk": true
+        },
+        {
+          "label": "legacy_in_river",
+          "lx": -0.59,
+          "lz": 5,
+          "allowedAtStart": false,
+          "energy": 53.5,
+          "walkoutWaypoints": 4,
+          "walkoutOk": true
+        },
+        {
+          "label": "legacy_in_building",
+          "lx": 5.6,
+          "lz": -16,
+          "allowedAtStart": false,
+          "energy": 53.5,
+          "walkoutWaypoints": 4,
+          "walkoutOk": true
+        }
+      ],
+      "badSaves": [
+        {
+          "label": "invalid_json",
+          "rejected": true
+        },
+        {
+          "label": "wrong_version",
+          "rejected": true
+        },
+        {
+          "label": "wrong_city",
+          "rejected": true
+        },
+        {
+          "label": "unknown_birth",
+          "rejected": true
+        },
+        {
+          "label": "walks_len_mismatch",
+          "rejected": true
+        },
+        {
+          "label": "oob_x_low",
+          "rejected": true
+        },
+        {
+          "label": "oob_x_high",
+          "rejected": true
+        },
+        {
+          "label": "oob_z_high",
+          "rejected": true
+        },
+        {
+          "label": "spent_zero",
+          "rejected": true
+        },
+        {
+          "label": "spent_negative",
+          "rejected": true
+        },
+        {
+          "label": "spent_over_energy",
+          "rejected": true
+        },
+        {
+          "label": "walk_after_ending",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "area": "D",
+      "severity": "FAIL",
+      "msg": "Route gusu->westBridge_guanqian did not reach target",
+      "data": {
+        "label": "gusu->westBridge_guanqian",
+        "ms": 1.08,
+        "expanded": 4324,
+        "waypoints": 5,
+        "length": 51.41,
+        "distToGoal": 1,
+        "end": [
+          -77,
+          0
+        ],
+        "waterHit": null
+      }
+    },
+    {
+      "area": "D",
+      "severity": "FAIL",
+      "msg": "Route gusu->southBridge_renmin did not reach target",
+      "data": {
+        "label": "gusu->southBridge_renmin",
+        "ms": 0.63,
+        "expanded": 1603,
+        "waypoints": 3,
+        "length": 80.81,
+        "distToGoal": 18.25,
+        "end": [
+          -62,
+          40.75
+        ],
+        "waterHit": null
+      }
+    },
+    {
+      "area": "D",
+      "severity": "FAIL",
+      "msg": "Water/OOB counterexample \"garden_pond_west\" IS WALKABLE!",
+      "data": {
+        "pt": [
+          -16.5,
+          -39.8
+        ]
+      }
+    },
+    {
+      "area": "D",
+      "severity": "FAIL",
+      "msg": "Water/OOB counterexample \"garden_pond_east\" IS WALKABLE!",
+      "data": {
+        "pt": [
+          -9.5,
+          -39.8
+        ]
+      }
+    },
+    {
+      "area": "D",
+      "severity": "FAIL",
+      "msg": "Water/OOB counterexample \"garden_pond_north\" IS WALKABLE!",
+      "data": {
+        "pt": [
+          -13,
+          -42.5
+        ]
+      }
+    },
+    {
+      "area": "D",
+      "severity": "FAIL",
+      "msg": "Water/OOB counterexample \"garden_pond_south\" IS WALKABLE!",
+      "data": {
+        "pt": [
+          -15.5,
+          -37.5
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "severity": "WARN",
+      "msg": "Prototype shophouse actual mesh extends past reported symmetric w/d box",
+      "data": {
+        "overX": -0.01,
+        "overZ": 0.28,
+        "actual": {
+          "minX": -1.38,
+          "maxX": 1.38,
+          "minY": 0,
+          "maxY": 3.8,
+          "minZ": -1.76,
+          "maxZ": 2.19,
+          "w": 2.76,
+          "h": 3.8,
+          "d": 3.95
+        },
+        "reported": [
+          2.7800000000000002,
+          3.8200000000000003
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "severity": "WARN",
+      "msg": "Prototype waterside actual mesh extends past reported symmetric w/d box",
+      "data": {
+        "overX": -0.01,
+        "overZ": 0.3,
+        "actual": {
+          "minX": -1.43,
+          "maxX": 1.42,
+          "minY": -0.34,
+          "maxY": 3.5,
+          "minZ": -1.78,
+          "maxZ": 2.08,
+          "w": 2.85,
+          "h": 3.84,
+          "d": 3.86
+        },
+        "reported": [
+          2.88,
+          3.56
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "severity": "WARN",
+      "msg": "Prototype walkup_6f_flat actual mesh extends past reported symmetric w/d box",
+      "data": {
+        "overX": -0.06,
+        "overZ": 0.2,
+        "actual": {
+          "minX": -2.36,
+          "maxX": 2.36,
+          "minY": 0,
+          "maxY": 7.16,
+          "minZ": -1.35,
+          "maxZ": 1.74,
+          "w": 4.72,
+          "h": 7.16,
+          "d": 3.09
+        },
+        "reported": [
+          4.84,
+          3.08
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "severity": "WARN",
+      "msg": "Prototype walkup_6f_pitch actual mesh extends past reported symmetric w/d box",
+      "data": {
+        "overX": 0.01,
+        "overZ": 0.2,
+        "actual": {
+          "minX": -2.43,
+          "maxX": 2.43,
+          "minY": 0,
+          "maxY": 7.274,
+          "minZ": -1.47,
+          "maxZ": 1.74,
+          "w": 4.86,
+          "h": 7.274,
+          "d": 3.21
+        },
+        "reported": [
+          4.84,
+          3.08
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "severity": "WARN",
+      "msg": "Prototype commercial_4f actual mesh extends past reported symmetric w/d box",
+      "data": {
+        "overX": 0,
+        "overZ": 0.13,
+        "actual": {
+          "minX": -2.37,
+          "maxX": 2.37,
+          "minY": 0,
+          "maxY": 6.141,
+          "minZ": -1.79,
+          "maxZ": 1.93,
+          "w": 4.74,
+          "h": 6.141,
+          "d": 3.72
+        },
+        "reported": [
+          4.74,
+          3.6
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "severity": "WARN",
+      "msg": "Prototype complex_3t actual mesh extends past reported symmetric w/d box",
+      "data": {
+        "overX": -0.03,
+        "overZ": 0.36,
+        "actual": {
+          "minX": -3.44,
+          "maxX": 3.44,
+          "minY": 0,
+          "maxY": 11.82,
+          "minZ": -2.74,
+          "maxZ": 3.42,
+          "w": 6.88,
+          "h": 11.82,
+          "d": 6.16
+        },
+        "reported": [
+          6.9399999999999995,
+          6.12
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "severity": "WARN",
+      "msg": "Prototype office_chamfer actual mesh extends past reported symmetric w/d box",
+      "data": {
+        "overX": -0.02,
+        "overZ": 0.33,
+        "actual": {
+          "minX": -1.82,
+          "maxX": 1.82,
+          "minY": 0,
+          "maxY": 11.48,
+          "minZ": -1.82,
+          "maxZ": 2.34,
+          "w": 3.64,
+          "h": 11.48,
+          "d": 4.16
+        },
+        "reported": [
+          3.6799999999999997,
+          4.02
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "severity": "WARN",
+      "msg": "Prototype office_stepped actual mesh extends past reported symmetric w/d box",
+      "data": {
+        "overX": -0.02,
+        "overZ": 0.33,
+        "actual": {
+          "minX": -1.82,
+          "maxX": 1.82,
+          "minY": 0,
+          "maxY": 12.71,
+          "minZ": -1.82,
+          "maxZ": 2.34,
+          "w": 3.64,
+          "h": 12.71,
+          "d": 4.16
+        },
+        "reported": [
+          3.6799999999999997,
+          4.02
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "severity": "WARN",
+      "msg": "Prototype office_curved actual mesh extends past reported symmetric w/d box",
+      "data": {
+        "overX": -0.02,
+        "overZ": 0.33,
+        "actual": {
+          "minX": -1.82,
+          "maxX": 1.82,
+          "minY": 0,
+          "maxY": 11.48,
+          "minZ": -1.82,
+          "maxZ": 2.34,
+          "w": 3.64,
+          "h": 11.48,
+          "d": 4.16
+        },
+        "reported": [
+          3.6799999999999997,
+          4.02
+        ]
+      }
+    },
+    {
+      "area": "D",
+      "severity": "WARN",
+      "msg": "cityWall(18.2, 27.5) drew ZERO north-south wall/battlement segments because buildings.mjs line 262 has hardcoded legacy `if(zz>8.4)break`!",
+      "data": {
+        "wallMerlonsAt182": 0,
+        "xiangmenZ": 27.5
+      }
+    },
+    {
+      "area": "D",
+      "severity": "FAIL",
+      "msg": "1 building(s) clip into Xiangmen gatehouse actual 3D box",
+      "data": {
+        "xmMinX": 13.95,
+        "hits": [
+          {
+            "kind": "courtyard",
+            "x": 13.05,
+            "z": 26.35,
+            "maxX": 14.3
+          }
+        ]
+      }
+    },
+    {
+      "area": "D",
+      "severity": "FAIL",
+      "msg": "8 building(s) clip into Garden enclosure walls",
+      "data": [
+        {
+          "kind": "shophouse",
+          "x": -21.51,
+          "z": -43.85,
+          "dir": 270
+        },
+        {
+          "kind": "shophouse",
+          "x": -21.45,
+          "z": -38.62,
+          "dir": 270
+        },
+        {
+          "kind": "courtyard",
+          "x": -19.2,
+          "z": -31.62,
+          "dir": 0
+        },
+        {
+          "kind": "courtyard",
+          "x": -17.04,
+          "z": -31.65,
+          "dir": 0
+        },
+        {
+          "kind": "courtyard",
+          "x": -14.88,
+          "z": -31.61,
+          "dir": 0
+        },
+        {
+          "kind": "courtyard",
+          "x": -11.92,
+          "z": -31.63,
+          "dir": 0
+        },
+        {
+          "kind": "courtyard",
+          "x": -9.73,
+          "z": -31.58,
+          "dir": 0
+        },
+        {
+          "kind": "courtyard",
+          "x": -7.5,
+          "z": -31.61,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "area": "D",
+      "severity": "FAIL",
+      "msg": "Preset travel route to Garden walks straight through solid west Garden wall (x=-20.1)",
+      "data": [
+        {
+          "birth": "gusu",
+          "dest": "garden",
+          "blockedPts": 4,
+          "firstBlocked": [
+            -20.5,
+            -36
+          ],
+          "via": [
+            "旧学前",
+            "临顿路",
+            "园林支路"
+          ]
+        },
+        {
+          "birth": "pingjiang",
+          "dest": "garden",
+          "blockedPts": 4,
+          "firstBlocked": [
+            -20.5,
+            -36
+          ],
+          "via": [
+            "平江路",
+            "众安桥",
+            "悬桥巷",
+            "临顿路",
+            "园林支路"
+          ]
+        }
+      ]
+    },
+    {
+      "area": "D",
+      "severity": "FAIL",
+      "msg": "21 building pairs overlap in 3D via asymmetric front overhangs",
+      "data": [
+        {
+          "a": "shophouse@guanqian_north(90)",
+          "b": "courtyard@guanqian_north(270)",
+          "ox": 0.15,
+          "oz": 2.04
+        },
+        {
+          "a": "shophouse@guanqian_north(90)",
+          "b": "courtyard@guanqian_north(0)",
+          "ox": 0.13,
+          "oz": 2.1
+        },
+        {
+          "a": "shophouse@guanqian_north(90)",
+          "b": "courtyard@guanqian_north(180)",
+          "ox": 0.17,
+          "oz": 2.1
+        },
+        {
+          "a": "shophouse@old_north(90)",
+          "b": "courtyard@old_north(90)",
+          "ox": 0.2,
+          "oz": 2.1
+        },
+        {
+          "a": "shophouse@old_north(90)",
+          "b": "courtyard@old_north(270)",
+          "ox": 0.2,
+          "oz": 1.99
+        }
+      ]
+    },
+    {
+      "area": "D",
+      "severity": "WARN",
+      "msg": "6 tree trunks sit on road surface (Pingjiang willows)",
+      "data": [
+        {
+          "road": "pingjiang",
+          "x": 1.75,
+          "z": -39.5
+        },
+        {
+          "road": "pingjiang",
+          "x": 1.9,
+          "z": -34
+        },
+        {
+          "road": "pingjiang",
+          "x": 1.69,
+          "z": -28.5
+        },
+        {
+          "road": "pingjiang",
+          "x": 1.62,
+          "z": 4.5
+        },
+        {
+          "road": "pingjiang",
+          "x": 1.89,
+          "z": 10
+        }
+      ]
+    },
+    {
+      "area": "E",
+      "severity": "WARN",
+      "msg": "3D shoe sinks into non-roll_ surface at 湖西绿地草坪",
+      "data": {
+        "minTrueGap": -0.03,
+        "feet": [
+          {
+            "shoeMinY": 0,
+            "paveY": 0,
+            "trueY": 0.03,
+            "trueBatch": "e_box",
+            "gapPave": 0,
+            "gapTrue": -0.03
+          },
+          {
+            "shoeMinY": 0,
+            "paveY": 0,
+            "trueY": 0.03,
+            "trueBatch": "e_box",
+            "gapPave": 0,
+            "gapTrue": -0.03
+          }
+        ]
+      }
+    },
+    {
+      "area": "E",
+      "severity": "WARN",
+      "msg": "3D shoe sinks into non-roll_ surface at 东方之门广场草坪",
+      "data": {
+        "minTrueGap": -0.03,
+        "feet": [
+          {
+            "shoeMinY": 0,
+            "paveY": 0,
+            "trueY": 0.03,
+            "trueBatch": "e_box",
+            "gapPave": 0,
+            "gapTrue": -0.03
+          },
+          {
+            "shoeMinY": 0,
+            "paveY": 0,
+            "trueY": 0.03,
+            "trueBatch": "e_box",
+            "gapPave": 0,
+            "gapTrue": -0.03
+          }
+        ]
+      }
+    }
+  ]
+}

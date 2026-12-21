@@ -2,40 +2,73 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff2cd">
-<title>重生18岁之我在苏州 · 18city</title>
+<meta name="theme-color" content="#f5efe2">
+<title>双面苏州 · Two-Sided Suzhou</title>
 <!--license-->
 <style>/*style*/</style>
 <body>
-<main>
-  <canvas aria-label="苏州三维地图，单指或左键平移，右键拖动换视角，双指扭转或上下滑调整视角，双指张合或滚轮缩放，按问号键查看键鼠操作"></canvas>
-  <div id="pins" aria-label="选择去处"></div>
-  <div id="atlas-pins" aria-label="选择地标查看周边" hidden><span id="you" aria-label="我的位置"></span></div>
-  <header>
-    <div class="seal" title="重生18岁之我在苏州"><b>苏州</b><i>18</i></div>
-    <div id="clock"></div>
-    <div id="stats"></div>
-    <button id="nav" title="一键导航 (M)" aria-keyshortcuts="M">一键导航<kbd>M</kbd></button>
-    <button id="diary" title="手记 (J)" aria-keyshortcuts="J">手记<kbd>J</kbd></button>
-    <button id="controls" title="查看地图操作 (?)" aria-keyshortcuts="Shift+/ /"><span>键鼠</span>操作<kbd>?</kbd></button>
+<main id="app-shell">
+  <canvas id="stage-canvas" aria-label="双面苏州 3D 实景舞台 · Two-Sided Suzhou"></canvas>
+
+  <header class="hud-top">
+    <div class="hud-brand">
+      <div class="seal-stamp" id="hud-seal"><b id="seal-main">双面</b><i id="seal-sub">姑苏</i></div>
+      <div class="hud-status-card">
+        <div class="hud-place-row">
+          <strong id="hud-stage-title">平江路 · 千年水巷</strong>
+          <span class="tier-pill" id="hud-tier-pill" hidden>Demo</span>
+        </div>
+        <div class="hud-clock-row" id="hud-clock-line">第 1 日 08:15 · 晨市烟火</div>
+        <div class="hud-stats-row" id="hud-stats-line">180 文银钱 · 气力 92 · 平江新邻</div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button type="button" class="hud-btn" id="btn-exit-room" hidden>← 推门出屋</button>
+      <button type="button" class="hud-btn" id="btn-directory" aria-expanded="false">街巷导览</button>
+      <button type="button" class="hud-btn accent" id="btn-transit">乘地铁去东面新城</button>
+      <button type="button" class="hud-btn" id="btn-skyline">相门东望·古今同框</button>
+      <button type="button" class="hud-btn" id="btn-time">闲步小憩 (+2h)</button>
+      <button type="button" class="hud-btn" id="btn-almanac">姑苏履历</button>
+      <button type="button" class="hud-btn" id="btn-audio">声景 开</button>
+      <button type="button" class="hud-btn lang-btn" id="btn-lang">EN</button>
+    </div>
   </header>
-  <div id="error" role="alert" hidden></div>
-  <nav aria-label="镜头工具">
-    <button id="locate" aria-label="回到我" title="回到我 (F)" aria-keyshortcuts="F">定位</button>
-    <button id="spin" aria-label="转向" title="向左 Q · 向右 E" aria-keyshortcuts="E">↻</button>
-    <button id="plus" aria-label="放大" title="放大 (+)">＋</button>
-    <button id="minus" aria-label="缩小" title="缩小 (−)">−</button>
-    <button id="clean" aria-label="切换纯景" title="切换纯景 (V)" aria-keyshortcuts="V">纯景</button>
-  </nav>
-  <div id="mouseTip"><span>左键平移</span><b>右键拖动换视角</b><span>滚轮缩放</span></div>
-  <div id="angles"></div>
-  <div id="viewpoint" role="status" hidden></div>
-  <div id="compass" aria-label="指北针"><span>北</span><i></i></div>
-  <div id="note" aria-live="polite"></div>
-  <article id="detail" hidden></article>
-  <button id="places" title="去哪儿 (G)" aria-keyshortcuts="G">去哪儿</button>
-  <dialog id="paper"><div id="inside"></div><form method="dialog"><button id="dismiss">回到苏州</button></form></dialog>
-  <noscript>请用支持 JavaScript 和 WebGL 2 的浏览器打开。</noscript>
+
+  <div class="dilemma-banner" id="dilemma-banner" hidden role="status">
+    <strong id="dilemma-title"></strong>
+    <span id="dilemma-desc"></span>
+  </div>
+
+  <nav class="space-strip" id="space-strip" aria-label="街区折页导览" hidden></nav>
+
+  <div class="hud-toast" id="hud-toast" role="status"></div>
+
+  <div class="door-prompt" id="door-prompt" hidden>
+    <div class="door-meta">
+      <strong id="door-title"></strong>
+      <small id="door-sub"></small>
+    </div>
+    <button type="button" id="door-btn">推门入内</button>
+  </div>
+
+  <div class="tasting-bubble" id="tasting-bubble" hidden>
+    <p id="tasting-text"></p>
+  </div>
+
+  <footer class="hud-bottom">
+    <span id="hud-controls-tip">点击地面寻路 · 右键/Shift+左键转视角 · 滚轮缩放 · WASD 行走 · E 推门/搭话</span>
+  </footer>
+
+  <div class="tssz-modal" id="tssz-modal" hidden></div>
+  <div class="stage-curtain" id="stage-curtain"></div>
+  <div class="boot-splash" id="boot-splash">
+    <div class="boot-card">
+      <strong id="boot-title">双面苏州 · Two-Sided Suzhou</strong>
+      <p id="boot-sub">正在推开平江路桂花小院的木窗…</p>
+    </div>
+  </div>
+  <div id="error-banner" role="alert" hidden></div>
 </main>
 <script>/*app*/</script>
 </body>

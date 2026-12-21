@@ -1,0 +1,18 @@
+
+> 18city@0.1.0 pack
+> node tools/pack.mjs
+
+[
+  {
+    path: 'output/18city-clay.zip',
+    verifiedFiles: 8,
+    size: 5343037,
+    sha256: '842a3e6094d6115b6088e01173e5592f197ed8310eb79f78a8d56472a89d0994'
+  },
+  {
+    path: 'output/18city-suzhou.zip',
+    verifiedFiles: 418,
+    size: 58157235,
+    sha256: '6a99779b85785e28e7405a6a35df631654d9d4a2f0ec572e43e072058c1df4f1'
+  }
+]

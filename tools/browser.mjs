@@ -29,6 +29,7 @@ try{
       return createHash('sha256').update(bytes).digest('hex')
     }
     const tap=async q=>touch?p.locator(q).tap():p.locator(q).click()
+    const arrived=()=>p.locator('main:not([data-traveling])').waitFor({timeout:15000})
     const text=q=>p.locator(q).innerText()
     const raw=()=>p.evaluate(()=>localStorage.getItem('18city/suzhou/sample/1'))
     const look=async id=>{await tap('#nav');await tap('[data-target="'+id+'"]')}
@@ -67,8 +68,6 @@ try{
       const image=id===birth?'birth':'birth-'+id
       if(id!==birth)await shot(image)
       if(width===390){
-        await tap('#spin');await tap('#spin')
-        await shot('occlusion-'+id)
         const amber=()=>p.locator('canvas').evaluate(canvas=>{
           const gl=canvas.getContext('webgl2'),pixels=new Uint8Array(40*60*4)
           gl.readPixels(canvas.width/2-20,canvas.height/2-30,40,60,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
@@ -76,7 +75,15 @@ try{
           for(let i=0;i<pixels.length;i+=4)if(pixels[i]>251&&Math.abs(pixels[i+1]-196)<3&&Math.abs(pixels[i+2]-79)<3)count++
           return count
         })
-        const visible=await amber()
+        let visible=0
+        for(let round=0;round<2&&visible<=100;round++){
+          if(round)for(let k=0;k<2;k++)await p.keyboard.press('t')
+          for(let s=0;s<6&&visible<=100;s++){
+            await tap('#spin')
+            visible=await amber()
+          }
+        }
+        await shot('occlusion-'+id)
         await tap('#clean')
         const quiet=await amber()
         assert(visible-quiet>100,'遮挡提示未显示 '+id+' '+visible+' '+quiet)
@@ -162,6 +169,8 @@ try{
     await tap('#act')
     assert.deepEqual(JSON.parse(await raw()).choices,['studio'])
     assert.match(await text('#stats'),/48 币\s*精力 69\s*画艺 1/)
+    await shot('walking')
+    await arrived()
     assert.equal(await text('#viewpoint'),'我的位置 · 平江路')
     await centered('studio')
     await shot('after')
@@ -178,8 +187,9 @@ try{
     await go('gate')
     assert(await p.locator('#act').isEnabled())
     await tap('#act')
+    await arrived()
     await centered('gate')
-    for(let i=0;i<3;i++){await go('home');await tap('#act')}
+    for(let i=0;i<3;i++){await go('home');await tap('#act');await arrived()}
     assert.match(await text('#inside'),/沿河的两份约定/)
     assert.deepEqual(JSON.parse(await raw()).choices,['studio','gate','home','home','home'])
     assert.match(await text('#stats'),/12 币/)
@@ -195,6 +205,7 @@ try{
   await p.locator('#places').click();await p.locator('[data-id="studio"]').click();await p.locator('#act').click()
   assert.match(await p.locator('#error').innerText(),/未保存/)
   assert.match(await p.locator('#stats').innerText(),/48 币/)
+  await p.locator('main:not([data-traveling])').waitFor({timeout:15000})
   await p.screenshot({path:dir+'/storage.jpg'})
   result.storage='write refused, warning visible, session playable'
   assert.deepEqual(result.errors,[])

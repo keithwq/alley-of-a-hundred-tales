@@ -1,0 +1,182 @@
+
+> 18city@0.1.0 check
+> npm test && npm run build && node tools/view-regression.mjs && node tools/orbit.mjs && node tools/desktop.mjs && node tools/browser.mjs && node tools/travel.mjs output/travel index.html && node tools/follow.mjs output/follow index.html
+
+
+> 18city@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ SZ-00.3 旋转后滚轮或两指同时拖动缩放，地面锚点保持在指下 (5.5659ms)
+✔ SZ-00.3 旋转、平移和倍率跨屏并回到原屏，全景单独适配 (0.5582ms)
+✔ SZ-00.3 主动缩至全景，手动移动限制在片区内，普通加减不改变中心 (0.1245ms)
+✔ SDD 当前队列中每张卡都可单独组装且不超预算 (11.5347ms)
+✔ SDD 草案不会续跑，允许续接原卡，拒绝越过前置或并发写入 (1.2936ms)
+✔ SDD 续接只带本行、直接前置、指定的源码片段 (0.5331ms)
+✔ SDD 拒绝卡片、片段和总量超限以及失效锚点 (1.2121ms)
+✔ SZ-00.3 键盘同向不叠速，反向抵消，浏览器组合键与输入法保留 (1.0156ms)
+✔ SZ-00.3 双指跨角度零点、轻微抖动和并行滑动有独立结果 (0.4551ms)
+✔ SZ-00.2 普通房屋按含瓦垄外缘的屋檐或楼座检查，避免挤排 (147.5778ms)
+✔ D1 三种屏幕跟随途中坐标，转屏仍是局部视野 (2.3961ms)
+✔ D2 自由镜头下一帧和抵达都不应被抢回，反例强制跟随 (1.12ms)
+✔ D3 重新定位追随当前点，不能提前抵达 (0.1138ms)
+[ '观前街', '大儒巷', '积庆桥' ] { x: -3.999999999999999, z: 0, yaw: 1.5707963267948966, distance: 15 }
+[ '积庆桥', '大儒巷', '观前街' ] { x: -16.6, z: 0, yaw: -1.5707963267948966, distance: 15 }
+gusu [
+  [ -18, -7.8 ],
+  [ -12, -7.8 ],
+  [ -12, -6 ],
+  [ -5.6000000000000005, -6 ],
+  [ -1.6, -6 ],
+  [ -1.6, 0 ]
+] [ '众安桥' ]
+pingjiang [ [ -1.6, -5.25 ], [ -1.6, 0 ] ] []
+huxi [
+  [ 16, 7.58 ],
+  [ 16, 10 ],
+  [ 12, 10 ],
+  [ 3, 10 ],
+  [ -1.6, 10 ],
+  [ -1.6, 5.5 ],
+  [ -1.6, 0 ]
+] [ '相门桥' ]
+反例 {
+  x: -4,
+  z: -1.1414634146341456,
+  yaw: 1.1268506017068993,
+  distance: 15.502777475622088
+}
+✔ A1 观前街经大儒巷、积庆桥往返，返程反向 (5.6668ms)
+✔ A2 三处出生地到画铺逐段取点，检查整段水面 (2.4172ms)
+✔ A3 端点、重复点、转向、原地和越界 (0.2109ms)
+✔ A4 老街坊直连画铺，端点相同也必须拒绝落水 (1.172ms)
+✔ SZ-00.1 原图指纹 (4.954ms)
+✔ SZ-00.2 各出生地往返、巷桥与跨区路径 (15.1666ms)
+✔ SZ-00.2 反例须拒绝删桥、换桥、路河颠倒和节点落水 (0.5184ms)
+✔ SZ-00.3 出生 / 人物 / 地标 / 全景相互独立 (2.8307ms)
+✔ SZ-00.4 预览不扣费，画铺解锁面试，旧确认不重复执行 (0.5254ms)
+✔ SZ-00.4 过晚、缺精力、缺钱均可回家，面试有截止时间 (0.5845ms)
+✔ SZ-00.4 结局分化、三日房租一次、存档重载和旧档 (0.9862ms)
+✔ C1 拒绝、旧确认和途中新提案均不能再结算 (2.1436ms)
+✔ C2 播放只读，角色、轮廓及脚圈沿途一致，原地不播放 (9.2197ms)
+✔ C3 确认时保存的行动序列直接恢复终点 (0.419ms)
+✔ B1 半周期换脚，手臂随对侧脚 (9.2791ms)
+✔ B2 转身、触地、重复停步不漂移 (5.8999ms)
+✔ B3 遮挡轮廓同姿，冻结单侧腿会被识别 (2.9297ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 361.1596
+
+> 18city@0.1.0 build
+> node tools/build.mjs
+
+{
+  city: 'suzhou',
+  instances: 8635,
+  groups: 228,
+  triangles: 1032824,
+  max: 5.960464477539063e-8,
+  glb: '5df7fdd7cbcd0448ba2ec2ebebb10853b3ea519e1a61efd04d655eebc666888a',
+  html: 'bedffa6dc859a968b22ef489c9508da42206ed9266c9541e7001634ea6c5aa94',
+  bytes: { glb: 1458120, html: 788191 }
+}
+{
+  html: 'bedffa6dc859a968b22ef489c9508da42206ed9266c9541e7001634ea6c5aa94',
+  errors: [],
+  measurements: [
+    {
+      test: 'off-centre wheel',
+      actual: 675.011,
+      expected: 675.0106647800258,
+      error: 0.00033521997420393745,
+      pass: true
+    },
+    { test: 'pan', actual: 864, expected: 864, error: 0, pass: true },
+    {
+      test: 'pan after resize',
+      actual: 864,
+      expected: 864,
+      error: 0,
+      pass: true
+    },
+    {
+      test: 'cancel after rotation',
+      actual: 864,
+      expected: 864,
+      error: 0,
+      pass: true
+    },
+    {
+      test: 'off-centre pinch with pan',
+      actual: 150,
+      expected: 150,
+      error: 0,
+      pass: true
+    },
+    {
+      test: 'drag from label',
+      actual: 245,
+      expected: 245,
+      error: 0,
+      pass: true
+    },
+    {
+      test: 'pinch from label',
+      actual: 180,
+      expected: 180,
+      error: 0,
+      pass: true
+    }
+  ],
+  saveUnchanged: true,
+  pass: true
+}
+390 twist { x: 195, y: 379.993, streetX: 77.4764, north: 53.97238868199004 } true
+390 tilt { x: 195, y: 393.429, streetX: 182.471, north: 4.709132255109776 } true
+844 twist { x: 422, y: 155.141, streetX: 310.485, north: 53.97238868199004 } true
+844 tilt { x: 422, y: 167.889, streetX: 410.112, north: 4.709132255109776 } true
+1280 right { x: 640, y: 330.823, streetX: 449.88, north: 53.13029168091285 } true
+1280 pitch { x: 640, y: 354.154, streetX: 619.368, north: 4.66380200573203 } true
+1280 shift { x: 640, y: 330.823, streetX: 449.88, north: 53.13029168091285 } true
+1280 {
+  rightDrag: true,
+  arrow: true,
+  follow: true,
+  zoom: true,
+  turn: true,
+  wide: true,
+  menu: true,
+  guide: true
+}
+1280 keyboard ending, retry, mouse input OK
+1536 {
+  rightDrag: true,
+  arrow: true,
+  follow: true,
+  zoom: true,
+  turn: true,
+  wide: true,
+  menu: true,
+  guide: true
+}
+1536 keyboard ending, retry, mouse input OK
+OK 390 第 1 天
+10:13 48 币
+精力 69　画艺 1 沿河的两份约定
+OK 844 第 1 天
+10:43 48 币
+精力 69　画艺 1 沿河的两份约定
+OK 1536 第 1 天
+10:28 48 币
+精力 69　画艺 1 沿河的两份约定
+OK offline, no page errors, storage failure visible
+OK offline travel [ -19, 0 ] [ -3.999999999999999, 0 ] [ -1.6, 0 ] [ 'shop', 'studio' ] 本次进度未保存。请保持页面打开。
+OK mouse
+OK keyboard
+OK touch
+OK landmark
+OK locate

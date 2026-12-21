@@ -1,0 +1,171 @@
+{
+  "legacyHouse": {
+    "batches": 20,
+    "instances": 123,
+    "triangles": 10436
+  },
+  "perType": {
+    "courtyard": {
+      "batches": 7,
+      "instances": 21,
+      "triangles": 564,
+      "info": {
+        "kind": "courtyard",
+        "x": 0,
+        "z": 0,
+        "w": 2.88,
+        "d": 4,
+        "h": 3.5400000000000005,
+        "dir": 0
+      }
+    },
+    "shophouse": {
+      "batches": 7,
+      "instances": 21,
+      "triangles": 564,
+      "info": {
+        "kind": "shophouse",
+        "x": 0,
+        "z": 0,
+        "w": 2.7800000000000002,
+        "d": 3.8200000000000003,
+        "h": 3.8000000000000007,
+        "dir": 0
+      }
+    },
+    "waterside": {
+      "batches": 7,
+      "instances": 18,
+      "triangles": 508,
+      "info": {
+        "kind": "waterside",
+        "x": 0,
+        "z": 0,
+        "w": 2.88,
+        "d": 3.56,
+        "h": 3.5000000000000004,
+        "dir": 0
+      }
+    },
+    "walkup": {
+      "batches": 3,
+      "instances": 38,
+      "triangles": 496,
+      "info": {
+        "kind": "walkup",
+        "x": 0,
+        "z": 0,
+        "w": 4.84,
+        "d": 3.08,
+        "h": 6.14,
+        "dir": 0
+      }
+    },
+    "commercial": {
+      "batches": 5,
+      "instances": 17,
+      "triangles": 332,
+      "info": {
+        "kind": "commercial",
+        "x": 0,
+        "z": 0,
+        "w": 4.74,
+        "d": 3.6,
+        "h": 4.99,
+        "dir": 0
+      }
+    },
+    "complex": {
+      "batches": 4,
+      "instances": 19,
+      "triangles": 812,
+      "info": {
+        "kind": "complex",
+        "x": 0,
+        "z": 0,
+        "w": 6.9399999999999995,
+        "d": 6.12,
+        "h": 11.82,
+        "dir": 0
+      }
+    },
+    "office": {
+      "batches": 3,
+      "instances": 14,
+      "triangles": 296,
+      "info": {
+        "kind": "office",
+        "variant": "chamfer",
+        "x": 0,
+        "z": 0,
+        "w": 3.6799999999999997,
+        "d": 4.02,
+        "h": 11.48,
+        "dir": 0
+      }
+    },
+    "highrise": {
+      "batches": 2,
+      "instances": 16,
+      "triangles": 224,
+      "info": {
+        "kind": "highrise",
+        "x": 0,
+        "z": 0,
+        "w": 4.38,
+        "d": 3.1599999999999997,
+        "h": 11.030000000000001,
+        "dir": 0
+      }
+    },
+    "office_stepped": {
+      "batches": 3,
+      "instances": 14,
+      "triangles": 256,
+      "info": {
+        "kind": "office",
+        "variant": "stepped",
+        "x": 0,
+        "z": 0,
+        "w": 3.6799999999999997,
+        "d": 4.02,
+        "h": 12.719999999999999,
+        "dir": 0
+      }
+    },
+    "office_curved": {
+      "batches": 3,
+      "instances": 12,
+      "triangles": 496,
+      "info": {
+        "kind": "office",
+        "variant": "curved",
+        "x": 0,
+        "z": 0,
+        "w": 3.6799999999999997,
+        "d": 4.02,
+        "h": 11.48,
+        "dir": 0
+      }
+    },
+    "walkup_6f_pitch": {
+      "batches": 5,
+      "instances": 44,
+      "triangles": 656,
+      "info": {
+        "kind": "walkup",
+        "x": 0,
+        "z": 0,
+        "w": 4.84,
+        "d": 3.08,
+        "h": 7.34,
+        "dir": 0
+      }
+    }
+  },
+  "stress1200": {
+    "batches": 12,
+    "instances": 25488,
+    "triangles": 598752
+  }
+}

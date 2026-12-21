@@ -1,0 +1,47 @@
+{
+  "pipeline": "Headless Blender 4.5.9 LTS (Plan A: bmesh 多进合院 + 16-ray BVHTree AO -> GLB)",
+  "segment": "360m × 220m 平江路北段方案A（白塔东路游船水湾 → 胡厢使双桥 → 丁香巷 → 菉葭巷/通利桥）",
+  "scale": 0.4,
+  "compoundCount": 59,
+  "buildingCount": 185,
+  "clayVerts": 674321,
+  "clayPolys": 681730,
+  "waterPolys": 550,
+  "glowPolys": 4919,
+  "glbBytes": 38926876,
+  "buildSeconds": 150.11,
+  "threeViews": {
+    "overview": [
+      0.39,
+      -2.12
+    ],
+    "boatCove": [
+      -14.89,
+      -54.13
+    ],
+    "pingjiangSetbacks": [
+      0.16,
+      -19.61
+    ],
+    "huxiangshiDual": [
+      2.59,
+      2.75
+    ],
+    "westSingleSide": [
+      -6.43,
+      -7.69
+    ],
+    "deepFabrics": [
+      18.68,
+      -29.02
+    ],
+    "hero4jin": [
+      21.8,
+      23.38
+    ],
+    "wellZoom": [
+      20.45,
+      21.7
+    ]
+  }
+}

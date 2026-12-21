@@ -1,0 +1,90 @@
+{
+  "inputsCount": 13,
+  "allInputsMatch": true,
+  "tempBuild": {
+    "html": "6b3b1968bdc1e2bf2f28c8d1f90db8635efe71aa8c701b6d8ebf0612eabdf845",
+    "glb": "5df7fdd7cbcd0448ba2ec2ebebb10853b3ea519e1a61efd04d655eebc666888a",
+    "matchesRootHtml": true,
+    "matchesDeliveredGlb": true
+  },
+  "inputs": [
+    {
+      "file": "docs/SPEC.md",
+      "expected": "c2ef489338f7bdf27e5a5eb4b740ae587bac3a82c1bc9e02ec1e3a9b1d0734f5",
+      "actual": "c2ef489338f7bdf27e5a5eb4b740ae587bac3a82c1bc9e02ec1e3a9b1d0734f5",
+      "match": true
+    },
+    {
+      "file": "docs/sdd/SZ-01/spec.md",
+      "expected": "bf4cba4931b34b2030be345e7078dd53c5b559a1799bd63407b0e35e6c74f5be",
+      "actual": "bf4cba4931b34b2030be345e7078dd53c5b559a1799bd63407b0e35e6c74f5be",
+      "match": true
+    },
+    {
+      "file": "docs/sdd/SZ-01/cards/SZ-01-08.md",
+      "expected": "e3f47ad469cd278a2347c67a6812d689b7db80f9445fc799415f148de57ee98a",
+      "actual": "e3f47ad469cd278a2347c67a6812d689b7db80f9445fc799415f148de57ee98a",
+      "match": true
+    },
+    {
+      "file": "src/main.mjs",
+      "expected": "aa2660f3058c10244de5d2e4823a55e1090b5c7638cab3095828762304dae82c",
+      "actual": "aa2660f3058c10244de5d2e4823a55e1090b5c7638cab3095828762304dae82c",
+      "match": true
+    },
+    {
+      "file": "src/walk.mjs",
+      "expected": "252e5b453559a35fd745e67adb3dcadbb6d91bb73fee94a988da157fcf54a34f",
+      "actual": "252e5b453559a35fd745e67adb3dcadbb6d91bb73fee94a988da157fcf54a34f",
+      "match": true
+    },
+    {
+      "file": "src/life.mjs",
+      "expected": "e80eafb9845ec4eb4550b285bf691b9aebba0c578dfdc4eb52f9db263674df02",
+      "actual": "e80eafb9845ec4eb4550b285bf691b9aebba0c578dfdc4eb52f9db263674df02",
+      "match": true
+    },
+    {
+      "file": "src/travel.mjs",
+      "expected": "76c48feef5eeaf3ec835fa2689e5a49e60140479b67398f28e04affd9e28ee9a",
+      "actual": "76c48feef5eeaf3ec835fa2689e5a49e60140479b67398f28e04affd9e28ee9a",
+      "match": true
+    },
+    {
+      "file": "src/page.html",
+      "expected": "a393cb27f955336827885e12c5ed59996765c625560a8f4d9b73a097717d5533",
+      "actual": "a393cb27f955336827885e12c5ed59996765c625560a8f4d9b73a097717d5533",
+      "match": true
+    },
+    {
+      "file": "src/desktop.mjs",
+      "expected": "d2e59777b0028f7008c95cc297e553a620e3cfc7663318dba5bf815f403292ba",
+      "actual": "d2e59777b0028f7008c95cc297e553a620e3cfc7663318dba5bf815f403292ba",
+      "match": true
+    },
+    {
+      "file": "tools/walk.mjs",
+      "expected": "5d4a91d2891b5fffb7d496a450de58b9eae7a75f1b31b2f59bf039edf70e3f81",
+      "actual": "5d4a91d2891b5fffb7d496a450de58b9eae7a75f1b31b2f59bf039edf70e3f81",
+      "match": true
+    },
+    {
+      "file": "tests/walk.test.mjs",
+      "expected": "5ff2defd52b7d23198489397986aa168b5c6f915e8ec6010cee32abb4c5f29e2",
+      "actual": "5ff2defd52b7d23198489397986aa168b5c6f915e8ec6010cee32abb4c5f29e2",
+      "match": true
+    },
+    {
+      "file": "README.md",
+      "expected": "6dddc82c6190b3d945b560f231e9da542af126d44d290162d695a2d472807ac9",
+      "actual": "6dddc82c6190b3d945b560f231e9da542af126d44d290162d695a2d472807ac9",
+      "match": true
+    },
+    {
+      "file": "index.html",
+      "expected": "6b3b1968bdc1e2bf2f28c8d1f90db8635efe71aa8c701b6d8ebf0612eabdf845",
+      "actual": "6b3b1968bdc1e2bf2f28c8d1f90db8635efe71aa8c701b6d8ebf0612eabdf845",
+      "match": true
+    }
+  ]
+}

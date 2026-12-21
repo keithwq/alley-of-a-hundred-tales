@@ -1,0 +1,47 @@
+{
+  "pipeline": "Headless Blender 4.5.9 LTS (东北街南135m入口拱门+极窄夹道实景 1:1 复刻 -> GLB)",
+  "segment": "250m × 194m 东北街南→东潘儒巷桥→北入口拱门→88m极窄双侧夹道(西排沿河)→东麒麟横河缩进广场→传芳桥",
+  "scale": 0.45,
+  "compoundCount": 21,
+  "buildingCount": 75,
+  "clayVerts": 422443,
+  "clayPolys": 415312,
+  "waterPolys": 82,
+  "glowPolys": 3660,
+  "glbBytes": 24225552,
+  "buildSeconds": 70.58,
+  "threeViews": {
+    "overview": [
+      2.54,
+      -1.28
+    ],
+    "archwayCanyon": [
+      -2.86,
+      -19.59
+    ],
+    "westThinRow": [
+      -3.04,
+      -6.83
+    ],
+    "eastShopsCanyon": [
+      1.0,
+      -5.6
+    ],
+    "qilinOpenPlaza": [
+      5.92,
+      21.87
+    ],
+    "deepGardenRed": [
+      13.34,
+      -8.31
+    ],
+    "hero3jin": [
+      18.58,
+      40.04
+    ],
+    "wellZoom": [
+      17.83,
+      36.28
+    ]
+  }
+}

@@ -4,10 +4,10 @@ import {recipe} from '../clay/kit.mjs'
 // 不读取地图包围盒来决定人物镜头。仅主动全景按城市片区调整。
 export function viewFor(key,state,aspect){
   const portrait=aspect<.86,angle=recipe.suzhou.camera.yaw
-  const street=Math.max(11.4,Math.min(26,aspect*14.2))
+  const street=Math.max(15,Math.min(34,aspect*18.5))
   const normal={key,yaw:angle,elevation:39,y:.8,span:street}
-  if(key==='wide')return {key,x:0,z:0,y:1,yaw:portrait?82:aspect>2?6:angle,elevation:portrait?55:42,
-    span:portrait?Math.max(35,aspect*66):Math.max(59,aspect*29),label:'苏州 · 全景'}
+  if(key==='wide')return {key,x:52,z:-34,y:1,yaw:portrait?82:aspect>2?6:angle,elevation:portrait?55:42,
+    span:portrait?Math.max(122,aspect*210):Math.max(205,aspect*118),label:'苏州 · 全景'}
   if(key==='birth'||key==='me'){
     const site=key==='birth'?homes[state.birth]:hometown(state.birth).sites[state.place]
     const oldHouse=site===homes.gusu
@@ -16,12 +16,29 @@ export function viewFor(key,state,aspect){
   }
   if(!Object.hasOwn(landmarks,key))throw Error('未知地标')
   const mark=landmarks[key]
-  return {...normal,x:mark.x,y:mark.y,z:mark.z,span:key==='gate'?Math.max(12,aspect*18):street,
+  return {...normal,x:mark.x,y:mark.y,z:mark.z,span:key==='gate'?Math.max(20,aspect*26):street,
     label:mark.district+' · '+mark.name}
 }
 
 const limit=(v,min,max)=>Math.max(min,Math.min(v,max))
 const rad=Math.PI/180
+
+// 账本已在终点。只有跟随镜头读取行走中的坐标，手动看城后不再覆盖玩家取景。
+export function followView(view,position){
+  return view.following?{...view,x:position.x,z:position.z}:view
+}
+export function freeView(view){
+  return view.following?{...view,following:false,label:''}:view
+}
+export function followWalkView(view){
+  return {...view,key:'me',y:.8,label:'跟随中 · 散步',following:true}
+}
+export function zoomFollowView(view,ratio,wide){
+  const next={...view,span:limit(view.span*ratio,7.2,wide.span)}
+  delete next.scale
+  return next
+}
+
 // 视线瞄准高度固定。反投影时同一高度的常量会在两个手势位置间抵消。
 export function moveView(start,from,to,ratio,width,height,wide){
   const span=limit(start.span*ratio,7.2,wide.span)
@@ -29,8 +46,8 @@ export function moveView(start,from,to,ratio,width,height,wide){
   const dx=((from.x-width/2)*start.span-(to.x-width/2)*span)/width
   const dz=((from.y-height/2)*start.span-(to.y-height/2)*span)/(width*Math.sin(start.elevation*rad))
   const a=start.yaw*rad
-  const x=limit(start.x+dx*Math.cos(a)+dz*Math.sin(a),-26,24)
-  const z=limit(start.z-dx*Math.sin(a)+dz*Math.cos(a),-15,13)
+  const x=limit(start.x+dx*Math.cos(a)+dz*Math.sin(a),-76,98)
+  const z=limit(start.z-dx*Math.sin(a)+dz*Math.cos(a),-56,52)
   const shifted=Math.abs(x-start.x)+Math.abs(z-start.z)>1e-6
   const changed=shifted||span!==start.span
   const label=shifted||(start.key==='wide'&&changed)?'':start.label
@@ -56,6 +73,11 @@ export function northAngle(view){
 
 export function orient(view,yaw,elevation){
   return {...view,yaw:(yaw%360+360)%360,elevation:limit(elevation,27,72)}
+}
+
+// 桌面右键/中键/Shift+左键按通行 3D 转盘方向：右拖场景右转（yaw 减小），下拖变俯视（elevation 增大）。
+export function orbitView(view,dx,dy){
+  return orient(view,view.yaw-dx*.3,view.elevation+dy*.2)
 }
 
 export function gesture(a,b){

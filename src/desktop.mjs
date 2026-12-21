@@ -30,7 +30,7 @@ export function movement(held,distance){
 export function guide(){
   const line=(label,text)=>'<div><dt>'+label+'</dt><dd>'+text+'</dd></div>'
   const caps=text=>text.split(' ').map(k=>'<kbd>'+k+'</kbd>').join(' ')
-  return '<h2>地图操作</h2><p>看地图不消耗时间或精力。确认行动后，人物才会出发。</p>'+
+  return '<h2>地图操作</h2><p>点地面走路，再点别处可改道。散步消耗精力，拖动看城不消耗。</p>'+
     '<div class="touch-guide"><strong>触屏手势</strong><p>单指拖动平移，双指张合缩放。</p><p>双指扭转改变方向，同时上下滑动调整俯角。</p></div>'+
     '<dl class="bindings">'+
     line('平移地图','左键拖动　'+caps('W A S D')+' 或方向键')+

@@ -1,0 +1,174 @@
+{
+  "entry": "index.html",
+  "html": "1334790b0d7dc890215d35cac5ebf30c041e3c15df1b556e8ccd490fbffbcefe",
+  "browser": "158.0.8127.108",
+  "errors": [],
+  "external": [],
+  "scenarios": {
+    "desktop1536": {
+      "initial": [
+        -43,
+        -24
+      ],
+      "orbitChecks": [
+        {
+          "name": "middle_right",
+          "dYaw": -36,
+          "dElev": 0,
+          "ok": true
+        },
+        {
+          "name": "middle_left",
+          "dYaw": 36,
+          "dElev": 0,
+          "ok": true
+        },
+        {
+          "name": "middle_down",
+          "dYaw": 0,
+          "dElev": 16,
+          "ok": true
+        },
+        {
+          "name": "middle_up",
+          "dYaw": 0,
+          "dElev": -12,
+          "ok": true
+        },
+        {
+          "name": "right_left",
+          "dYaw": 36,
+          "dElev": 0,
+          "ok": true
+        }
+      ],
+      "gusuWalk": {
+        "pos": [
+          -35.00187867332666,
+          -24.013375036906297
+        ],
+        "stats": "36 币\n精力 88.7　画艺 0"
+      },
+      "roofClick": {
+        "pos": [
+          -42.75,
+          -2
+        ],
+        "note": "停下脚步\n\n这里不能直接站立，走到附近的空地。\n\n散步已消耗 8.5 点精力"
+      },
+      "riverClick": {
+        "pos": [
+          1.25,
+          5
+        ],
+        "note": "停下脚步\n\n这里不能直接站立，走到附近的空地。\n\n散步已消耗 16.8 点精力"
+      },
+      "gardenPondTest": {
+        "before": [
+          -13,
+          -36
+        ],
+        "after": [
+          -16.498506183160448,
+          -39.794008635720125
+        ],
+        "note": "停下脚步\n\n点地图继续走，点地名查看可以做的事。\n\n散步已消耗 0.9 点精力",
+        "stoodInPond": true
+      }
+    },
+    "touchPortrait390": {
+      "crossedZhongan": {
+        "pos": [
+          -5.75,
+          -20.25
+        ],
+        "stats": "36 币\n精力 87.1　画艺 0"
+      }
+    },
+    "touchLandscape844": {
+      "lakeTest": {
+        "pos": [
+          92.75,
+          16.25
+        ],
+        "note": "停下脚步\n\n这里不能直接站立，走到附近的空地。\n\n散步已消耗 1.8 点精力",
+        "shoreX": 93.18
+      },
+      "xiangmenCross": {
+        "pos": [
+          17.003129065128732,
+          38.01975398918622
+        ],
+        "stats": "36 币\n精力 86　画艺 0"
+      }
+    },
+    "realtime1280": {
+      "doubleReload": {
+        "rel1Pos": [
+          -39.703023616436376,
+          0.00032921222739362157
+        ],
+        "rel2Pos": [
+          -39.703023616436376,
+          0.00032921222739362157
+        ],
+        "spent1": 0.5495,
+        "spent2": 1.2162,
+        "actualDist": 4,
+        "expectedDelta": 0.6667,
+        "actualDelta": 0.6667
+      },
+      "exhaustAndRecover": {
+        "tiredPos": [
+          -38.2000000239294,
+          0.00047929329778926465
+        ],
+        "walkedDist": 4.8,
+        "restedStats": "78 币\n精力 24　画艺 0",
+        "morningClock": "第 2 天\n08:00",
+        "morningStats": "78 币\n精力 100　画艺 0"
+      }
+    },
+    "savesCompat": {
+      "oldNoWalks": {
+        "ok": true,
+        "pos": [
+          -43,
+          0
+        ],
+        "stats": "78 币\n精力 58　画艺 0"
+      },
+      "legacyWalkCoord": {
+        "loadedPos": [
+          -1,
+          5
+        ],
+        "walkedOutPos": [
+          2.4955193447982893,
+          4.982027024316702
+        ],
+        "stats": "78 币\n精力 53.9　画艺 0"
+      },
+      "badSave": {
+        "warning": "旧存档无法读取。暂用新进度体验，保留原记录，本次不保存。",
+        "preservedOriginal": true
+      },
+      "storageDenied": {
+        "warning": "本次进度未保存。请保持页面打开。",
+        "moved": true
+      }
+    }
+  },
+  "defects": [
+    {
+      "area": "D/E",
+      "msg": "LIVE BROWSER CONFIRMED: Player walked directly into the Garden Pond water at (-16.5, -39.8)!",
+      "pos": [
+        -16.498506183160448,
+        -39.794008635720125
+      ],
+      "shot": "desktop-garden-pond-walk.jpg"
+    }
+  ],
+  "scriptPass": true
+}

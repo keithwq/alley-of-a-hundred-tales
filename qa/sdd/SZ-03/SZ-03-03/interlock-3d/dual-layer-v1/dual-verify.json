@@ -1,0 +1,74 @@
+{
+  "entry": "index.html",
+  "htmlSha": "8a5f238527e629a099654e334350b22293db6800f1384269be8635023fc28595",
+  "pingjiangSha": "4f0cad59b5e033309c2f5df8ce3242e38f5759eb0ee3d8de424d11aec2d3c957",
+  "bytes": {
+    "html": 3607132,
+    "pingjiang": 13590717
+  },
+  "errors": [],
+  "externalRequests": [],
+  "checks": {
+    "overworldActors": 23,
+    "enter1Ms": 646,
+    "roamInitial": {
+      "active": true,
+      "mode": "street",
+      "shopId": null,
+      "nearShopId": null,
+      "nearHotspotId": null,
+      "modalOpen": false,
+      "interiorHero": null,
+      "u": -0.5,
+      "v": 44,
+      "y": 0.09,
+      "facingYaw": 0.145,
+      "animFrame": 0,
+      "stepCycleIndex": 0,
+      "isMoving": false,
+      "pathRemaining": 0,
+      "walkAccum": 0,
+      "toastVisible": false,
+      "toastText": "",
+      "posLabel": "平江青石板街 · 海拔 0.18m",
+      "lifeText": "第 1 天 10:13 · 48 币 · 精力 69 · 画艺 1",
+      "boundaryVisible": false,
+      "npcCount": 21,
+      "camYaw": 0.16,
+      "camElev": 0.42,
+      "camDist": 6.2,
+      "followCamera": true,
+      "camTarget": [
+        -3.426,
+        0.621,
+        -21.733
+      ]
+    },
+    "roamOrbitOk": true,
+    "bridgeSim": {
+      "maxY": 0.7481,
+      "framesSeen": [
+        0,
+        1,
+        2
+      ]
+    },
+    "enter2Ms": 37,
+    "escExitOk": true,
+    "mobileOcclusionAmberPx": 315
+  },
+  "shots": [
+    "01_overworld_pingjiang_birth.jpg",
+    "02_overworld_pingjiang_jijing_bridge.jpg",
+    "02b_overworld_pingjiang_north_arch.jpg",
+    "03_overworld_studio_detail.jpg",
+    "04_overworld_after_studio.jpg",
+    "05_roam_spawn_with_life_hud.jpg",
+    "06_roam_qilin_bridge_apex.jpg",
+    "07_roam_north_boundary_prompt.jpg",
+    "08_overworld_returned.jpg",
+    "09_mobile_overworld_pingjiang.jpg",
+    "10_mobile_hd2d_occlusion.jpg"
+  ],
+  "pass": true
+}

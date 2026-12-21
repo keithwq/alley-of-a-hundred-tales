@@ -1,0 +1,175 @@
+{
+  "pass": true,
+  "filesMatched": 27,
+  "filesTotal": 27,
+  "independentBuild": {
+    "html": "656eba0cc5613f69fd22162c084d3d520f3848a99bde261f8e680b382d4d0761",
+    "glb": "c9afab6e1b655a84160e2655a9eb9b3d0864a99d0a1cc3e71430e955de49048f",
+    "matchesRootHtml": true,
+    "matchesDeliverableGlb": true
+  },
+  "entries": [
+    {
+      "file": "index.html",
+      "expected": "656eba0cc5613f69fd22162c084d3d520f3848a99bde261f8e680b382d4d0761",
+      "actual": "656eba0cc5613f69fd22162c084d3d520f3848a99bde261f8e680b382d4d0761",
+      "match": true
+    },
+    {
+      "file": "output/build/suzhou.glb",
+      "expected": "c9afab6e1b655a84160e2655a9eb9b3d0864a99d0a1cc3e71430e955de49048f",
+      "actual": "c9afab6e1b655a84160e2655a9eb9b3d0864a99d0a1cc3e71430e955de49048f",
+      "match": true
+    },
+    {
+      "file": "output/sdd/SZ-02/SZ-02-05/r02/build/index.html",
+      "expected": "656eba0cc5613f69fd22162c084d3d520f3848a99bde261f8e680b382d4d0761",
+      "actual": "656eba0cc5613f69fd22162c084d3d520f3848a99bde261f8e680b382d4d0761",
+      "match": true
+    },
+    {
+      "file": "output/sdd/SZ-02/SZ-02-05/r02/build/suzhou.glb",
+      "expected": "c9afab6e1b655a84160e2655a9eb9b3d0864a99d0a1cc3e71430e955de49048f",
+      "actual": "c9afab6e1b655a84160e2655a9eb9b3d0864a99d0a1cc3e71430e955de49048f",
+      "match": true
+    },
+    {
+      "file": "design/suzhou-scale.md",
+      "expected": "00ed6b75d2d49747745344779e4aad71e7cab7200ae6ecb03460980b119246b3",
+      "actual": "00ed6b75d2d49747745344779e4aad71e7cab7200ae6ecb03460980b119246b3",
+      "match": true
+    },
+    {
+      "file": "clay/kit.mjs",
+      "expected": "e666e4a17123a2ee53d84dc9d14f3e80da09ae857cc8c3a40701b9dd9afa3214",
+      "actual": "e666e4a17123a2ee53d84dc9d14f3e80da09ae857cc8c3a40701b9dd9afa3214",
+      "match": true
+    },
+    {
+      "file": "maps/suzhou/city.mjs",
+      "expected": "5242a98331f6e275f1bc2fc3927384a6669d4641ae2f544f2cedd381eacbd736",
+      "actual": "5242a98331f6e275f1bc2fc3927384a6669d4641ae2f544f2cedd381eacbd736",
+      "match": true
+    },
+    {
+      "file": "maps/suzhou/buildings.mjs",
+      "expected": "be86281a9d681749c02e9ad2e01eb7c261fad89ec96de1ebc7f13e1baea2b963",
+      "actual": "be86281a9d681749c02e9ad2e01eb7c261fad89ec96de1ebc7f13e1baea2b963",
+      "match": true
+    },
+    {
+      "file": "maps/suzhou/model.mjs",
+      "expected": "1513f5b9d9c51cc3ffabdeab200552c24b1dba7117e85fec76f41f64a6f2cd32",
+      "actual": "1513f5b9d9c51cc3ffabdeab200552c24b1dba7117e85fec76f41f64a6f2cd32",
+      "match": true
+    },
+    {
+      "file": "src/camera.mjs",
+      "expected": "7a2ed9fb55137019de247c6189fc86600b75bd257b7c12169d0725e157947e6d",
+      "actual": "7a2ed9fb55137019de247c6189fc86600b75bd257b7c12169d0725e157947e6d",
+      "match": true
+    },
+    {
+      "file": "src/ground.mjs",
+      "expected": "474955f72991e4307ac6607b912e08ba597068008bcbe775bc24f4b2c9c81548",
+      "actual": "474955f72991e4307ac6607b912e08ba597068008bcbe775bc24f4b2c9c81548",
+      "match": true
+    },
+    {
+      "file": "src/walk.mjs",
+      "expected": "44e864e858d71dbbd14de263e2088e1dac83e4ba92da036bfc7a736e4d6e353d",
+      "actual": "44e864e858d71dbbd14de263e2088e1dac83e4ba92da036bfc7a736e4d6e353d",
+      "match": true
+    },
+    {
+      "file": "src/life.mjs",
+      "expected": "a0e34e469003ce9a7522562ef3ea6103824a95a094d449373dccb8ab30f32b43",
+      "actual": "a0e34e469003ce9a7522562ef3ea6103824a95a094d449373dccb8ab30f32b43",
+      "match": true
+    },
+    {
+      "file": "src/main.mjs",
+      "expected": "63131544827c8f6fb0ab653acfdbbc68382e239ce6964aa1253532c371b6bec2",
+      "actual": "63131544827c8f6fb0ab653acfdbbc68382e239ce6964aa1253532c371b6bec2",
+      "match": true
+    },
+    {
+      "file": "README.md",
+      "expected": "73cc081d8eb350cf8cc5036443cbef4ff664b1c9092afbf781d85d57b238f5f5",
+      "actual": "73cc081d8eb350cf8cc5036443cbef4ff664b1c9092afbf781d85d57b238f5f5",
+      "match": true
+    },
+    {
+      "file": "src/landmarks/garden.jpg",
+      "expected": "4f06936df6654f16c4b57bcfb158657b506c36f8f3df540738b1d6e3727eed37",
+      "actual": "4f06936df6654f16c4b57bcfb158657b506c36f8f3df540738b1d6e3727eed37",
+      "match": true
+    },
+    {
+      "file": "src/landmarks/gate.jpg",
+      "expected": "f0488acb98a9521ae78acc2ee109628acf604d12540e7d495e66dd6a6ea805b2",
+      "actual": "f0488acb98a9521ae78acc2ee109628acf604d12540e7d495e66dd6a6ea805b2",
+      "match": true
+    },
+    {
+      "file": "src/landmarks/shop.jpg",
+      "expected": "75ea0b6fa89364d1e4bed7d75ff20bb96d4faea7c1f435ffcd136184a0cd9f6a",
+      "actual": "75ea0b6fa89364d1e4bed7d75ff20bb96d4faea7c1f435ffcd136184a0cd9f6a",
+      "match": true
+    },
+    {
+      "file": "src/landmarks/studio.jpg",
+      "expected": "0d60da9f1e3f71d42159e2180ea561fa46553f9b02713b1879bb864044296c55",
+      "actual": "0d60da9f1e3f71d42159e2180ea561fa46553f9b02713b1879bb864044296c55",
+      "match": true
+    },
+    {
+      "file": "src/landmarks/wall.jpg",
+      "expected": "7b7e3618541b21512a29848d5fe1458257f7dc8ae9b33b4ca2a148978f701f84",
+      "actual": "7b7e3618541b21512a29848d5fe1458257f7dc8ae9b33b4ca2a148978f701f84",
+      "match": true
+    },
+    {
+      "file": "qa/sdd/SZ-02/SZ-02-05/r02/1536-wide.jpg",
+      "expected": "2ce61835d1e9f390965af44ec3524cb1890d426a2fd223a5c72a3bbdf32b91a8",
+      "actual": "2ce61835d1e9f390965af44ec3524cb1890d426a2fd223a5c72a3bbdf32b91a8",
+      "match": true
+    },
+    {
+      "file": "qa/sdd/SZ-02/SZ-02-05/r02/1536-nav.jpg",
+      "expected": "8fef2092958860f7facb31835bacf478b830df7d01cedc9ff0304924ab58f2c6",
+      "actual": "8fef2092958860f7facb31835bacf478b830df7d01cedc9ff0304924ab58f2c6",
+      "match": true
+    },
+    {
+      "file": "qa/sdd/SZ-02/SZ-02-05/r02/1280-home.jpg",
+      "expected": "b3d00859001a187b2816a9f11fe32424e46f5121b59fd643431213268aa6bfdc",
+      "actual": "b3d00859001a187b2816a9f11fe32424e46f5121b59fd643431213268aa6bfdc",
+      "match": true
+    },
+    {
+      "file": "qa/sdd/SZ-02/SZ-02-05/r02/1280-bridge.jpg",
+      "expected": "b4bddcd72bd8473318298ba3d541baed4f990def38584621c1e43d566d3cdd6d",
+      "actual": "b4bddcd72bd8473318298ba3d541baed4f990def38584621c1e43d566d3cdd6d",
+      "match": true
+    },
+    {
+      "file": "qa/sdd/SZ-02/SZ-02-05/r02/390-birth.jpg",
+      "expected": "f5e9fd6033143e69e4a4eb2be56b8c4c07d0095ccdc4ba1e130d2cd6cd48a19d",
+      "actual": "f5e9fd6033143e69e4a4eb2be56b8c4c07d0095ccdc4ba1e130d2cd6cd48a19d",
+      "match": true
+    },
+    {
+      "file": "qa/sdd/SZ-02/SZ-02-05/r02/390-occlusion-gusu.jpg",
+      "expected": "09d3f1f7b3d47b58ee53fd45e371bd91a06de5f4a5c609cba7758248e09651f0",
+      "actual": "09d3f1f7b3d47b58ee53fd45e371bd91a06de5f4a5c609cba7758248e09651f0",
+      "match": true
+    },
+    {
+      "file": "qa/sdd/SZ-02/SZ-02-05/r02/844-birth.jpg",
+      "expected": "90f9dad655619d4b3b5ce21124e976f0b5d72e63c00cc441c09136ba71e4dde1",
+      "actual": "90f9dad655619d4b3b5ce21124e976f0b5d72e63c00cc441c09136ba71e4dde1",
+      "match": true
+    }
+  ]
+}

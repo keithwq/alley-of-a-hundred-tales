@@ -1,0 +1,162 @@
+{
+  "entry": "output/sdd/SZ-01/SZ-01-09/r01/build/index.html",
+  "entryHash": "6b3b1968bdc1e2bf2f28c8d1f90db8635efe71aa8c701b6d8ebf0612eabdf845",
+  "node": "v24.13.1",
+  "chromium": "159.0.8154.6",
+  "scenarios": {
+    "desktop": {
+      "pass": true,
+      "steps": 20,
+      "diag": {
+        "errors": [],
+        "external": [],
+        "warnings": [
+          "[.WebGL-0x784400606400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "[.WebGL-0x78440060ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "[.WebGL-0x78440060ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "[.WebGL-0x78440060ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        ]
+      },
+      "highlights": {
+        "open": [
+          -1.6,
+          -5.25
+        ],
+        "mid1": [
+          -1.6009521530508644,
+          -3.9537040533905605
+        ],
+        "onBridge": [
+          -3.84811739682159,
+          -5.981541159788106
+        ],
+        "arrivedBridge": [
+          -6.099569250339653,
+          -6.29384047099919
+        ],
+        "pondEdge": [
+          -11,
+          -13.75
+        ],
+        "houseEdge": [
+          -8.5,
+          -7.125
+        ],
+        "tripEnd": [
+          -8,
+          -12
+        ],
+        "energyAfterWalk": 86.3607008493002,
+        "restoredArt": 1,
+        "restoredCash": 28
+      }
+    },
+    "portrait": {
+      "pass": true,
+      "diag": {
+        "errors": [],
+        "external": [],
+        "warnings": []
+      },
+      "highlights": {
+        "lakeEdge": [
+          24.625,
+          5.5
+        ],
+        "onXiangmen": [
+          7.781525569508744,
+          9.119782481016376
+        ],
+        "westBank": [
+          2.99999990958851,
+          9.000000478767973
+        ],
+        "energyBeforeWall": 72.198,
+        "energyAfterWall": 96.198
+      }
+    },
+    "landscape": {
+      "pass": true,
+      "diag": {
+        "errors": [],
+        "external": [],
+        "warnings": []
+      },
+      "highlights": {
+        "mid": [
+          -16.333451496043267,
+          -7.8198459501500475
+        ],
+        "stopped": [
+          -21.207518413877175,
+          -7.853498438569318
+        ],
+        "spent": 3.270424879085141,
+        "expectedCost": 3.270425
+      }
+    },
+    "realtime": {
+      "pass": true,
+      "diag": {
+        "errors": [],
+        "external": [],
+        "warnings": []
+      },
+      "highlights": {
+        "beforeTurn": [
+          -14.728350545844787,
+          -7.810612582328486
+        ],
+        "reload1": [
+          -16.946838593192087,
+          -7.836209659427304
+        ],
+        "spent1": 4.9709,
+        "afterLeg2": [
+          -22.207518712247154,
+          -7.853498171096277
+        ],
+        "spent2": 7.6013,
+        "tiredPos": [
+          -16.400008417733574,
+          -7.8051900555452605
+        ],
+        "afterWallStats": "36 币 精力 24 画艺 0",
+        "day2Clock": "第 2 天 08:00",
+        "day2Stats": "36 币 精力 100 画艺 0"
+      }
+    },
+    "storage": {
+      "pass": true,
+      "diag": {
+        "errors": [],
+        "external": [],
+        "warnings": []
+      },
+      "diag2": {
+        "errors": [],
+        "external": [],
+        "warnings": []
+      },
+      "highlights": {
+        "deniedPos": [
+          -15.50751889058759,
+          -7.853498328815856
+        ],
+        "deniedError": "本次进度未保存。请保持页面打开。",
+        "deniedStats": "36 币 精力 88.8 画艺 0",
+        "corruptError": "旧存档无法读取。暂用新进度体验，保留原记录，本次不保存。",
+        "corruptPreserved": true
+      }
+    }
+  },
+  "errors": [],
+  "external": [],
+  "warnings": [
+    "desktop: [.WebGL-0x784400606400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "desktop: [.WebGL-0x78440060ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "desktop: [.WebGL-0x78440060ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "desktop: [.WebGL-0x78440060ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "pass": true
+}

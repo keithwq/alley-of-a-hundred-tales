@@ -97,14 +97,46 @@ export function light(scene,renderer){
   Object.assign(sun.shadow.camera,{left:-41,right:41,top:38,bottom:-38,near:1,far:130})
   sun.shadow.camera.updateProjectionMatrix()
   sun.shadow.mapSize.set(origin.shadow,origin.shadow)
-  sun.shadow.normalBias=.026
-  sun.shadow.bias=-.00012
+  sun.shadow.normalBias=.028
+  sun.shadow.bias=-.00045
   sun.shadow.radius=3
+  sun.userData.offset=new T.Vector3(...s.sunPosition)
+  sun.userData.shadow={x:0,z:0,half:41}
   renderer.shadowMap.enabled=true
   renderer.shadowMap.type=T.PCFShadowMap
   renderer.shadowMap.autoUpdate=false
   renderer.shadowMap.needsUpdate=true
-  scene.add(sun,new T.HemisphereLight(origin.sky,origin.ground,s.fill))
+  scene.add(sun,sun.target,new T.HemisphereLight(origin.sky,origin.ground,s.fill))
   scene.background=new T.Color('#bdd875')
   return sun
+}
+
+// 平行光阴影视锥跟随镜头观察中心，按光源纹素网格对齐并留出移动死区，减少重绘与边缘闪烁。
+export function followShadow(sun,center,view=42,renderer,force=false){
+  const reach=typeof view==='number'?view*.72:
+    Math.hypot((view?.width??42)*.5,(view?.height??(view?.width??42))*.5/Math.max(.35,Math.sin((view?.elevation??42)*Math.PI/180)))
+  const half=Math.max(28,Math.min(135,Math.ceil(reach+10)))
+  const prev=sun.userData.shadow
+  const step=prev?Math.max(1.5,prev.half*.08):0
+  if(!force&&prev&&Math.hypot(center.x-prev.x,center.z-prev.z)<step&&Math.abs(half-prev.half)<4)return false
+  const offset=sun.userData.offset??new T.Vector3(...recipe.suzhou.sunPosition)
+  const baseLen=offset.length()
+  const dir=offset.clone().divideScalar(baseLen)
+  const right=new T.Vector3(0,1,0).cross(dir).normalize()
+  const up=new T.Vector3().crossVectors(dir,right).normalize()
+  const texel=(half*2)/(sun.shadow.mapSize.x||recipe.source.web.shadow)
+  const raw=new T.Vector3(center.x,0,center.z)
+  const snapped=right.multiplyScalar(Math.round(raw.dot(right)/texel)*texel)
+    .add(up.multiplyScalar(Math.round(raw.dot(up)/texel)*texel))
+    .add(dir.clone().multiplyScalar(raw.dot(dir)))
+  const dist=Math.max(baseLen,half*.8+30)
+  sun.target.position.copy(snapped)
+  sun.position.copy(snapped).addScaledVector(offset,dist/baseLen)
+  sun.target.updateMatrixWorld()
+  sun.updateMatrixWorld()
+  Object.assign(sun.shadow.camera,{left:-half,right:half,top:half,bottom:-half,near:1,far:Math.max(130,dist*2+30)})
+  sun.shadow.camera.updateProjectionMatrix()
+  sun.userData.shadow={x:center.x,z:center.z,half}
+  if(renderer)renderer.shadowMap.needsUpdate=true
+  return true
 }

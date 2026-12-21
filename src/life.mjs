@@ -1,12 +1,22 @@
 import {city,route,hometown} from '../maps/suzhou/city.mjs'
+import {previewShopAction,validateShopAction,MAX_SHOP_ACTIONS,SHOPS} from './shop-rules.mjs'
 
 export const saveKey='18city/suzhou/sample/1'
 export function wake(birth='gusu'){
   hometown(birth)
   return {version:1,birth,city:city.id,rev:0,day:1,at:480,place:'home',cash:36,energy:90,art:0,
-    friends:0,offer:false,done:[],log:[],ending:''}
+    friends:0,offer:false,done:[],log:[],ending:'',shopActions:[],shopCountsToday:{},keepsakes:[]}
 }
 export const time=minutes=>String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0')
+// 一次散步从该次点击时的状态计量，下一帧仍用同一份起始状态。改道时才换起点。
+export function walked(s,{x,z,distance}){
+  if(!distance||s.ending||s.energy<=0)return s
+  const cost=Math.min(s.energy,distance/6)
+  const energy=Math.max(0,s.energy-cost)
+  const next={...s,energy,walk:{x,z,spent:(s.walk?.spent??0)+cost}}
+  delete next.spot
+  return next
+}
 export const status=s=>s.ending?'三日手记':s.done.length>=3?'回家过夜，或再去一处':s.offer?s.done.includes('studio')?'去相门歇脚，或回家':'回平江路，告诉阿禾这个好消息':s.art?'带着画稿，去东方之门面试':'去园林写生，或到平江路找阿禾'
 export function tasks(s){
   return {
@@ -42,9 +52,11 @@ export function choose(s,{id,rev}){
   if(why)return s
   const next={...s,rev:s.rev+1,place:id,at:end,cash:s.cash+task.cash,energy:s.energy+energy,art:s.art+(task.art||0),
     friends:s.friends+(task.friends||0),offer:s.offer||!!task.offer,done:[...s.done,id],
-    log:[...s.log,{day:s.day,id,at:end,story:task.story}]}
+    log:[...s.log,{day:s.day,id,at:end,story:task.story,...(s.walk?{walk:s.walk}:{})}]}
+  delete next.walk
+  delete next.spot
   if(id==='home'){
-    if(s.day<3)Object.assign(next,{day:s.day+1,at:480,energy:100,done:[]})
+    if(s.day<3)Object.assign(next,{day:s.day+1,at:480,energy:100,done:[],shopCountsToday:{}})
     else{
       next.ending=s.offer&&s.friends?'沿河的两份约定':s.offer?'湖西的第一份录用信':s.friends?'阿禾留给我的椅子':s.art?'纸上的一扇窗':'街坊的烟火'
       if(next.cash<0)next.log.at(-1).story='房租还差 '+(-next.cash)+' 币，记在账上。信里画了楼下的桂花。'
@@ -53,15 +65,90 @@ export function choose(s,{id,rev}){
   return next
 }
 
-// 保存动作序列，按当前版本完整重放校验，避免用半份存档覆盖历史。
+export function previewShop(s,action){
+  return {...previewShopAction(s,action),rev:s.rev}
+}
+
+export function commitShop(s,action){
+  if(action?.rev!==undefined&&action.rev!==s.rev)return s
+  const p=previewShopAction(s,action)
+  if(!p.ok)return s
+  const step=s.log.filter(x=>!x.shop).length
+  const entry={step,shop:p.shop,kind:p.kind,option:p.option,...(s.walk?{walk:{...s.walk}}:{})}
+  const key=`${p.shop}:${p.kind}`
+  const shopCountsToday={...(s.shopCountsToday||{}),[key]:(s.shopCountsToday?.[key]||0)+1}
+  const keepsakes=p.keepsake&&!(s.keepsakes||[]).includes(p.keepsake)
+    ?[...(s.keepsakes||[]),p.keepsake]
+    :[...(s.keepsakes||[])]
+  const nextAt=s.at+p.mins
+  const next={
+    ...s,
+    rev:s.rev+1,
+    at:nextAt,
+    cash:s.cash+p.cash,
+    energy:Math.min(100,Math.max(0,s.energy+p.energy)),
+    art:s.art+(p.art||0),
+    friends:s.friends+(p.friends||0),
+    keepsakes,
+    shopCountsToday,
+    shopActions:[...(s.shopActions||[]),entry],
+    log:[...s.log,{day:s.day,id:p.shop,shop:p.shop,placeName:SHOPS[p.shop].name,at:nextAt,story:p.story}]
+  }
+  if(s.walk){
+    next.spot={x:s.walk.x,z:s.walk.z}
+    delete next.walk
+  }
+  return next
+}
+
+function applyWalk(s,walk,errMsg='散步记录不符'){
+  if(!walk||typeof walk!=='object'||Array.isArray(walk))throw Error(errMsg)
+  const {x,z,spent}=walk
+  const b=city.bounds??{left:-30,right:25,top:-20,bottom:20}
+  if(s.ending||![x,z,spent].every(Number.isFinite)||x<b.left-1||x>b.right+1||z<b.top-1||z>b.bottom+1||
+    spent<=0||spent>s.energy+1e-8)throw Error(errMsg)
+  const next={...s,energy:Math.max(0,s.energy-spent),walk:{x,z,spent}}
+  delete next.spot
+  return next
+}
+
+// 每两次生活行动之间只保留一个散步落点与累计消耗。没有散步或店内行动时仍写原版格式。
 export function encode(s){
-  return JSON.stringify({version:1,birth:s.birth,city:city.id,choices:s.log.map(x=>x.id)})
+  const mainLog=s.log.filter(x=>!x.shop)
+  const data={version:1,birth:s.birth,city:city.id,choices:mainLog.map(x=>x.id)}
+  if(s.walk||mainLog.some(item=>item.walk))data.walks=[...mainLog.map(item=>item.walk??null),s.walk??null]
+  if(s.shopActions?.length)data.shops=s.shopActions
+  return JSON.stringify(data)
 }
 export function restore(text){
   const raw=JSON.parse(text)
   if(raw?.version!==1||raw.city!==city.id||!Array.isArray(raw.choices)||raw.choices.length>18)throw Error('存档版本或格式不符')
+  if(raw.walks!==undefined&&(!Array.isArray(raw.walks)||raw.walks.length!==raw.choices.length+1))throw Error('散步记录不完整')
+  if(raw.shops!==undefined){
+    if(!Array.isArray(raw.shops)||raw.shops.length>MAX_SHOP_ACTIONS)throw Error('店内记录不符')
+    let prevStep=0
+    for(const entry of raw.shops){
+      if(!entry||typeof entry!=='object'||Array.isArray(entry))throw Error('店内记录不符')
+      if(!Number.isInteger(entry.step)||entry.step<prevStep||entry.step>raw.choices.length)throw Error('店内记录不符')
+      if(validateShopAction(entry))throw Error('店内记录不符')
+      if(entry.walk!==undefined&&(!entry.walk||typeof entry.walk!=='object'||Array.isArray(entry.walk)))throw Error('店内记录不符')
+      prevStep=entry.step
+    }
+  }
   let s=wake(raw.birth===undefined?'gusu':raw.birth)
-  for(const id of raw.choices){
+  let shopIdx=0
+  for(let i=0;i<=raw.choices.length;i++){
+    while(raw.shops&&shopIdx<raw.shops.length&&raw.shops[shopIdx].step===i){
+      const entry=raw.shops[shopIdx++]
+      if(entry.walk!==undefined)s=applyWalk(s,entry.walk,'店内记录不符')
+      const n=commitShop(s,{shop:entry.shop,kind:entry.kind,option:entry.option})
+      if(n===s)throw Error('店内记录不符')
+      s=n
+    }
+    const walk=raw.walks?.[i]
+    if(walk!=null)s=applyWalk(s,walk,'散步记录不符')
+    if(i===raw.choices.length)break
+    const id=raw.choices[i]
     if(typeof id!=='string')throw Error('未知操作')
     const n=choose(s,{id,rev:s.rev})
     if(n===s)throw Error('无效选择')

@@ -1,0 +1,18 @@
+{
+  "before": [
+    "我的位置 · 观前街",
+    "pin-shop",
+    [
+      "shop"
+    ]
+  ],
+  "sameTask": [
+    "我的位置 · 平江路",
+    "pin-studio",
+    [
+      "shop",
+      "studio"
+    ]
+  ],
+  "framesQueued": 0
+}

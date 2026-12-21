@@ -1,0 +1,21 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 落点不在画布 -1057.1237832034321,-66.31800612950394,
++ actual - expected
+
++ undefined
+- 'CANVAS'
+
+    at click (file:///D:/games/18city/tools/walk.mjs:64:14)
+    at async file:///D:/games/18city/tools/walk.mjs:131:7 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: 'CANVAS',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.13.1

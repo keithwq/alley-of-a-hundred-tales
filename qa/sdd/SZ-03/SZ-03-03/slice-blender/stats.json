@@ -1,0 +1,335 @@
+{
+  "pipeline": "Headless Blender 4.5.9 LTS (bmesh + 20-ray BVHTree AO -> GLB)",
+  "segment": "150m x 165m 平江路北段核心（东麒麟横河—平江路—传芳巷石拱桥—一号三进合院）",
+  "scale": 0.5,
+  "buildingCount": 42,
+  "buildings": [
+    {
+      "name": "转角枕河茶楼",
+      "x": -7.45,
+      "y": -16.5,
+      "front": "S",
+      "arch": "west_pillow"
+    },
+    {
+      "name": "上木下粉探水阁",
+      "x": -7.87,
+      "y": -11.0,
+      "front": "W",
+      "arch": "west_pillow"
+    },
+    {
+      "name": "马头墙枕河民居",
+      "x": -8.4,
+      "y": -5.5,
+      "front": "W",
+      "arch": "west_pillow"
+    },
+    {
+      "name": "高脊绣楼水阁",
+      "x": -8.92,
+      "y": -0.0,
+      "front": "W",
+      "arch": "west_pillow"
+    },
+    {
+      "name": "民国青砖临水宅",
+      "x": -9.91,
+      "y": 6.0,
+      "front": "W",
+      "arch": "west_pillow"
+    },
+    {
+      "name": "北水口枕河小楼",
+      "x": -10.15,
+      "y": 12.0,
+      "front": "W",
+      "arch": "west_pillow"
+    },
+    {
+      "name": "传芳西巷口民居",
+      "x": -22.75,
+      "y": -15.0,
+      "front": "S",
+      "arch": "west_alley_row"
+    },
+    {
+      "name": "西巷东开门二层宅",
+      "x": -22.75,
+      "y": -8.0,
+      "front": "E",
+      "arch": "west_alley_row"
+    },
+    {
+      "name": "西巷民国红砖楼",
+      "x": -22.75,
+      "y": -1.0,
+      "front": "E",
+      "arch": "west_alley_row"
+    },
+    {
+      "name": "西巷粉墙小宅",
+      "x": -22.75,
+      "y": 6.5,
+      "front": "E",
+      "arch": "west_alley_row"
+    },
+    {
+      "name": "后芳弄转角木楼",
+      "x": -22.75,
+      "y": 14.0,
+      "front": "N",
+      "arch": "west_alley_row"
+    },
+    {
+      "name": "西弄南口小院",
+      "x": -29.0,
+      "y": -14.0,
+      "front": "S",
+      "arch": "west_infill_enclosed"
+    },
+    {
+      "name": "西弄东向绣楼",
+      "x": -29.5,
+      "y": -4.0,
+      "front": "E",
+      "arch": "west_infill_enclosed"
+    },
+    {
+      "name": "西弄民国青砖宅",
+      "x": -30.0,
+      "y": 7.0,
+      "front": "E",
+      "arch": "west_infill_enclosed"
+    },
+    {
+      "name": "后芳弄南民居",
+      "x": -30.0,
+      "y": 16.0,
+      "front": "N",
+      "arch": "west_infill_enclosed"
+    },
+    {
+      "name": "后芳弄北宅一",
+      "x": -25.0,
+      "y": 32.0,
+      "front": "S",
+      "arch": "west_infill_enclosed"
+    },
+    {
+      "name": "后芳弄北枕河宅",
+      "x": -15.0,
+      "y": 33.5,
+      "front": "S",
+      "arch": "west_infill_enclosed"
+    },
+    {
+      "name": "北段评弹茶馆",
+      "x": 1.05,
+      "y": 35.5,
+      "front": "W",
+      "arch": "pj_east_shop"
+    },
+    {
+      "name": "桂花糕点老铺",
+      "x": 1.5,
+      "y": 29.5,
+      "front": "W",
+      "arch": "pj_east_shop"
+    },
+    {
+      "name": "东麒麟北口书局",
+      "x": 2.15,
+      "y": 23.5,
+      "front": "W",
+      "arch": "pj_east_shop"
+    },
+    {
+      "name": "大面碗苏式老面馆",
+      "x": 3.14,
+      "y": 12.0,
+      "front": "W",
+      "arch": "pj_east_shop"
+    },
+    {
+      "name": "平江丝绸旗袍铺",
+      "x": 3.39,
+      "y": 6.5,
+      "front": "W",
+      "arch": "pj_east_shop"
+    },
+    {
+      "name": "砖雕黑漆宅门",
+      "x": 3.88,
+      "y": 0.5,
+      "front": "W",
+      "arch": "pj_east_shop"
+    },
+    {
+      "name": "平江独立书店咖啡",
+      "x": 4.23,
+      "y": -5.0,
+      "front": "W",
+      "arch": "pj_east_shop"
+    },
+    {
+      "name": "民国红砖茶器店",
+      "x": 4.59,
+      "y": -10.5,
+      "front": "W",
+      "arch": "pj_east_shop"
+    },
+    {
+      "name": "传芳桥角评弹茶楼",
+      "x": 5.21,
+      "y": -16.25,
+      "front": "W",
+      "arch": "pj_east_shop"
+    },
+    {
+      "name": "一号三进大宅",
+      "x": 18.0,
+      "y": -0.5,
+      "front": "S",
+      "arch": "hero_3jin"
+    },
+    {
+      "name": "传芳北辅院小堂",
+      "x": 9.5,
+      "y": -8.0,
+      "front": "S",
+      "arch": "mid_annex"
+    },
+    {
+      "name": "东麒麟南辅院绣楼",
+      "x": 9.5,
+      "y": 6.0,
+      "front": "N",
+      "arch": "mid_annex"
+    },
+    {
+      "name": "备弄东紫藤院南宅",
+      "x": 30.5,
+      "y": -8.0,
+      "front": "S",
+      "arch": "east_courtyard"
+    },
+    {
+      "name": "东麒麟南民国红砖宅",
+      "x": 29.75,
+      "y": 9.0,
+      "front": "N",
+      "arch": "east_courtyard"
+    },
+    {
+      "name": "东麒麟北临水楼",
+      "x": 17.0,
+      "y": 29.0,
+      "front": "S",
+      "arch": "qilin_north"
+    },
+    {
+      "name": "东麒麟北书香宅",
+      "x": 28.0,
+      "y": 32.0,
+      "front": "S",
+      "arch": "qilin_north"
+    },
+    {
+      "name": "北院后罩楼",
+      "x": 16.0,
+      "y": 36.5,
+      "front": "S",
+      "arch": "qilin_north"
+    },
+    {
+      "name": "北院青砖楼",
+      "x": 29.0,
+      "y": 38.5,
+      "front": "S",
+      "arch": "qilin_north"
+    },
+    {
+      "name": "传芳桥南角茶铺",
+      "x": 10.0,
+      "y": -28.0,
+      "front": "W",
+      "arch": "chuanfang_south"
+    },
+    {
+      "name": "传芳巷南老书屋",
+      "x": 17.0,
+      "y": -26.5,
+      "front": "N",
+      "arch": "chuanfang_south"
+    },
+    {
+      "name": "传芳巷南二层民居",
+      "x": 25.0,
+      "y": -25.0,
+      "front": "N",
+      "arch": "chuanfang_south"
+    },
+    {
+      "name": "传芳巷南民国宅",
+      "x": 33.0,
+      "y": -23.5,
+      "front": "N",
+      "arch": "chuanfang_south"
+    },
+    {
+      "name": "传芳桥西南角枕河楼",
+      "x": -8.5,
+      "y": -28.5,
+      "front": "N",
+      "arch": "chuanfang_south"
+    },
+    {
+      "name": "狮子林巷南口民居",
+      "x": -14.5,
+      "y": -30.0,
+      "front": "N",
+      "arch": "chuanfang_south"
+    },
+    {
+      "name": "狮子林巷南老新村614239322",
+      "x": -28.15,
+      "y": -34.4,
+      "front": "N",
+      "arch": "real_walkup"
+    }
+  ],
+  "clayVerts": 369480,
+  "clayPolys": 345383,
+  "waterPolys": 376,
+  "glowPolys": 1944,
+  "glbBytes": 25221128,
+  "buildSeconds": 63.44,
+  "threeViews": {
+    "overview": [
+      0.0,
+      2.0,
+      3.0
+    ],
+    "shops": [
+      5.0,
+      -1.5
+    ],
+    "westPillow": [
+      -8.5,
+      1.0
+    ],
+    "chuanfangBridge": [
+      -1.5,
+      21.599999999999994
+    ],
+    "mansion3jin": [
+      18.0,
+      0.5
+    ],
+    "wellZoom": [
+      17.41281527561845,
+      -2.441974523929968
+    ]
+  }
+}

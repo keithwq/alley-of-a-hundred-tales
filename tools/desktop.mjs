@@ -31,6 +31,7 @@ async function test(width,height){
     row.pictures.push(f)
   }
   const raw=()=>p.evaluate(key=>localStorage.getItem(key),key)
+  const arrived=()=>p.locator('main:not([data-traveling])').waitFor({timeout:15000})
   const before=await raw()
   const pin=()=>p.locator('#pin-home').evaluate(el=>[parseFloat(el.style.left),parseFloat(el.style.top)])
   const direction=()=>p.locator('#compass').evaluate(el=>el.style.getPropertyValue('--direction'))
@@ -122,6 +123,8 @@ async function test(width,height){
     if(!i)await shot('confirm')
     await kb.down('Enter');await kb.down('Enter');await kb.up('Enter')
     assert.equal(JSON.parse(await raw()).choices.length,i+1)
+    if(!i)await shot('walking')
+    await arrived()
   }
   assert.match(await text('#inside'),/沿河的两份约定/)
   assert.equal(await focus(),'dismiss')
@@ -154,6 +157,7 @@ async function test(width,height){
   await click('#pin-studio');await click('#act')
   assert.deepEqual(JSON.parse(await raw()).choices,['studio'])
   assert.match(await text('#stats'),/48 币/)
+  await arrived()
   row.mouseBrowseAndCommit=true
   console.log(width,'keyboard ending, retry, mouse input OK')
   await p.close()

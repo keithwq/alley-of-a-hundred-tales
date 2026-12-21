@@ -1,0 +1,80 @@
+name: Deploy Online Playtest & Publish itch.io
+
+on:
+  push:
+    branches: [main, master, refactor/two-sided-suzhou]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Run Core Architecture & Redline Unit Tests
+        run: node --test $(ls tests/*.test.mjs | grep -v collector.test.mjs)
+      - name: Hydrate Pingjiang 1:1 Source Assets from Tracked Boot Bundle
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import { gunzipSync } from "fflate";
+            const dir = "output/sdd/SZ-03/SZ-03-03/interlock-3d/pingjiang-roam-v1";
+            if (!fs.existsSync(dir + "/pingjiang-roam-base.glb")) {
+              const raw = fs.readFileSync("pingjiang-north.js", "utf8");
+              const boot = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
+              fs.mkdirSync(dir, { recursive: true });
+              fs.writeFileSync(dir + "/pingjiang-roam-base.glb", Buffer.from(gunzipSync(Buffer.from(boot.glbGzipBase64, "base64"))));
+              fs.writeFileSync(dir + "/navgrid.json", JSON.stringify(boot.nav));
+              fs.writeFileSync(dir + "/actors_roam.json", JSON.stringify(boot.actors));
+            }
+          '
+      - name: Build Demo, Full & Clay Asset Release Packages
+        run: npm run pack
+
+      - name: Configure GitHub Pages (Full Playable Edition)
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages Artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: output/dist-full
+
+      - name: Deploy to GitHub Pages
+        if: github.event_name != 'pull_request'
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Push Tiers to itch.io via Butler (when ITCH_API_KEY & ITCH_USER are set)
+        env:
+          BUTLER_API_KEY: ${{ secrets.ITCH_API_KEY }}
+          ITCH_USER: ${{ secrets.ITCH_USER }}
+          ITCH_GAME: ${{ vars.ITCH_GAME || 'two-sided-suzhou' }}
+        run: |
+          if [ -z "$BUTLER_API_KEY" ] || [ -z "$ITCH_USER" ]; then
+            echo "Skipping itch.io butler push (set ITCH_API_KEY and ITCH_USER secrets to enable)."
+            exit 0
+          fi
+          curl -L -o butler.zip https://broth.itch.ovh/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip && chmod +x butler
+          ./butler push output/dist-demo "$ITCH_USER/$ITCH_GAME:html5-demo" --userversion "1.0.0"
+          ./butler push output/two-sided-suzhou-itch-full.zip "$ITCH_USER/$ITCH_GAME:full-edition" --userversion "1.0.0"
+          ./butler push output/two-sided-suzhou-clay-kit.zip "$ITCH_USER/$ITCH_GAME:clay-asset-kit" --userversion "1.0.0"

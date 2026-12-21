@@ -1,0 +1,125 @@
+{
+  "errors": [],
+  "requests": [],
+  "before": {
+    "choices": [
+      "shop"
+    ],
+    "clock": "第 1 天\n11:46",
+    "stats": "78 币\n精力 58　画艺 0",
+    "moving": false,
+    "coords": [
+      -19,
+      0
+    ],
+    "disabled": false,
+    "queued": 0
+  },
+  "preview": "×\n平江路 · 画铺\n\n阿禾正在装订手绘地图，桌边还留着你的那把椅子。\n\n12 分钟 · 观前街 → 大儒巷 → 积庆桥\n\n到达 11:58\n结束 14:08\n+12 币\n精力 -21\n画艺 +1\n\n帮阿禾印画",
+  "rejected": "gate disabled, cancel and old confirm unchanged",
+  "start": {
+    "choices": [
+      "shop",
+      "studio"
+    ],
+    "clock": "第 1 天\n14:08",
+    "stats": "90 币\n精力 37　画艺 1",
+    "moving": true,
+    "coords": [
+      -19,
+      0
+    ],
+    "disabled": true,
+    "queued": 1
+  },
+  "bridge": {
+    "choices": [
+      "shop",
+      "studio"
+    ],
+    "clock": "第 1 天\n14:08",
+    "stats": "90 币\n精力 37　画艺 1",
+    "moving": true,
+    "coords": [
+      -3.999999999999999,
+      0
+    ],
+    "disabled": true,
+    "queued": 1
+  },
+  "end": {
+    "choices": [
+      "shop",
+      "studio"
+    ],
+    "clock": "第 1 天\n14:08",
+    "stats": "90 币\n精力 37　画艺 1",
+    "moving": false,
+    "coords": [
+      -1.6,
+      0
+    ],
+    "disabled": false,
+    "queued": 0
+  },
+  "beforeReload": {
+    "choices": [
+      "shop",
+      "studio"
+    ],
+    "clock": "第 1 天\n14:08",
+    "stats": "90 币\n精力 37　画艺 1",
+    "moving": true,
+    "coords": [
+      -3.999999999999999,
+      0
+    ],
+    "disabled": true,
+    "queued": 1
+  },
+  "afterReload": {
+    "choices": [
+      "shop",
+      "studio"
+    ],
+    "clock": "第 1 天\n14:08",
+    "stats": "90 币\n精力 37　画艺 1",
+    "moving": false,
+    "coords": [
+      -1.6,
+      0
+    ],
+    "disabled": false,
+    "queued": 0
+  },
+  "home": {
+    "choices": [
+      "home"
+    ],
+    "clock": "第 2 天\n08:00",
+    "stats": "36 币\n精力 100　画艺 0",
+    "moving": false,
+    "coords": [
+      -18,
+      -7.8
+    ],
+    "disabled": false,
+    "queued": 0
+  },
+  "denied": {
+    "choices": [
+      "shop"
+    ],
+    "clock": "第 1 天\n14:08",
+    "stats": "90 币\n精力 37　画艺 1",
+    "moving": false,
+    "coords": [
+      -1.6,
+      0
+    ],
+    "disabled": false,
+    "queued": 0
+  },
+  "warning": "本次进度未保存。请保持页面打开。",
+  "pass": true
+}

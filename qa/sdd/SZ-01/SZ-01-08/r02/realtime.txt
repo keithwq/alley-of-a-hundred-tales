@@ -1,0 +1,1 @@
+normal clock reload x -9.247214814814814 cost 4.876392592592593 reload identical

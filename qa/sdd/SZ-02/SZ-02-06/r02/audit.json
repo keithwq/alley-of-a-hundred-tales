@@ -1,0 +1,1489 @@
+{
+  "summary": {
+    "failCount": 0,
+    "warnCount": 4,
+    "pass": true
+  },
+  "hashes": {
+    "pass": true,
+    "filesMatched": 27,
+    "filesTotal": 27,
+    "independentBuild": {
+      "html": "656eba0cc5613f69fd22162c084d3d520f3848a99bde261f8e680b382d4d0761",
+      "glb": "c9afab6e1b655a84160e2655a9eb9b3d0864a99d0a1cc3e71430e955de49048f",
+      "matchesRootHtml": true,
+      "matchesDeliverableGlb": true
+    }
+  },
+  "A": {
+    "mathOk": true,
+    "hasOrbitExport": true,
+    "hasMiddleRightShift": true
+  },
+  "B": {
+    "docMissingKeywords": [],
+    "pavement": {
+      "tiles": 503,
+      "bruteTiles": 503,
+      "buckets": 1845,
+      "wide": 0,
+      "avgChecks": 3.8,
+      "maxPaveDiff": 0,
+      "fastBuildMs": 6.15,
+      "fastQueryMs": 6.34,
+      "bruteQueryMs": 6.57
+    },
+    "walkingMap": {
+      "bounds": {
+        "left": -90,
+        "right": 110,
+        "top": -70,
+        "bottom": 70,
+        "scale": 4,
+        "cols": 801,
+        "rows": 561
+      },
+      "cells": 449361,
+      "buildMs": 26.51,
+      "oobErrors": [
+        {
+          "bad": {
+            "left": 10,
+            "right": 10,
+            "top": -10,
+            "bottom": 10
+          },
+          "threw": true
+        },
+        {
+          "bad": {
+            "left": 20,
+            "right": 10,
+            "top": -10,
+            "bottom": 10
+          },
+          "threw": true
+        },
+        {
+          "bad": {
+            "left": -10,
+            "right": 10,
+            "top": 10,
+            "bottom": -10
+          },
+          "threw": true
+        },
+        {
+          "bad": {
+            "left": -10,
+            "right": 10,
+            "top": -10,
+            "bottom": 10,
+            "scale": 0
+          },
+          "threw": true
+        },
+        {
+          "bad": {
+            "left": -10,
+            "right": 10,
+            "top": -10,
+            "bottom": 10,
+            "scale": -4
+          },
+          "threw": true
+        }
+      ],
+      "routeChecks": [
+        {
+          "label": "gusu->gate",
+          "ms": 10.89,
+          "expanded": 33472,
+          "waypoints": 19,
+          "length": 170.95,
+          "distToGoal": 0,
+          "end": [
+            82,
+            18
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "garden->gate",
+          "ms": 10.06,
+          "expanded": 36174,
+          "waypoints": 23,
+          "length": 176.37,
+          "distToGoal": 0,
+          "end": [
+            82,
+            18
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "pingjiang->huxi",
+          "ms": 4.13,
+          "expanded": 14049,
+          "waypoints": 11,
+          "length": 100.94,
+          "distToGoal": 0,
+          "end": [
+            56,
+            26
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "huxi->shop",
+          "ms": 8.8,
+          "expanded": 28556,
+          "waypoints": 19,
+          "length": 123.94,
+          "distToGoal": 0,
+          "end": [
+            -43,
+            0
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "shop->studio",
+          "ms": 0.02,
+          "expanded": 28556,
+          "waypoints": 2,
+          "length": 45.5,
+          "distToGoal": 0,
+          "end": [
+            2.5,
+            0
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "gusu->wall",
+          "ms": 2.99,
+          "expanded": 11741,
+          "waypoints": 11,
+          "length": 95.08,
+          "distToGoal": 0,
+          "end": [
+            14,
+            31
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "shop->garden",
+          "ms": 1.84,
+          "expanded": 6467,
+          "waypoints": 5,
+          "length": 55.11,
+          "distToGoal": 0,
+          "end": [
+            -13,
+            -36
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "gusu->gusu_south_renmin",
+          "ms": 0.51,
+          "expanded": 1603,
+          "waypoints": 3,
+          "length": 88.3,
+          "distToGoal": 0,
+          "end": [
+            -62,
+            48
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "gusu->gusu_south_lindun",
+          "ms": 0.4,
+          "expanded": 1243,
+          "waypoints": 4,
+          "length": 85.45,
+          "distToGoal": 0,
+          "end": [
+            -25,
+            48
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "gusu->southBridge_renmin",
+          "ms": 0.42,
+          "expanded": 1647,
+          "waypoints": 3,
+          "length": 99.3,
+          "distToGoal": 0,
+          "end": [
+            -62,
+            59
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "huxi->southBridge_donghuan",
+          "ms": 1.03,
+          "expanded": 3626,
+          "waypoints": 9,
+          "length": 41.97,
+          "distToGoal": 0,
+          "end": [
+            36,
+            59
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "gusu->westBridge_ganjiang",
+          "ms": 2.58,
+          "expanded": 9246,
+          "waypoints": 6,
+          "length": 88.27,
+          "distToGoal": 0,
+          "end": [
+            -78,
+            38
+          ],
+          "waterHit": null
+        },
+        {
+          "label": "gusu->westBridge_guanqian",
+          "ms": 1.14,
+          "expanded": 4397,
+          "waypoints": 5,
+          "length": 52,
+          "distToGoal": 1,
+          "end": [
+            -77,
+            0
+          ],
+          "waterHit": null
+        }
+      ]
+    },
+    "followShadow": [
+      {
+        "label": "near_gusu",
+        "updated": true,
+        "half": 28,
+        "far": 158.82546332150332,
+        "dist": 64.41,
+        "dirDot": 1,
+        "tinyMoveSkipped": true,
+        "target": [
+          -43,
+          0
+        ]
+      },
+      {
+        "label": "mid_pingjiang",
+        "updated": true,
+        "half": 33,
+        "far": 158.82546332150332,
+        "dist": 64.41,
+        "dirDot": 1,
+        "tinyMoveSkipped": true,
+        "target": [
+          2.52,
+          -15.99
+        ]
+      },
+      {
+        "label": "wide_city",
+        "updated": true,
+        "half": 134,
+        "far": 304.4,
+        "dist": 137.2,
+        "dirDot": 1,
+        "tinyMoveSkipped": true,
+        "target": [
+          10,
+          -2
+        ]
+      },
+      {
+        "label": "huxi_gate",
+        "updated": true,
+        "half": 29,
+        "far": 158.82546332150332,
+        "dist": 64.41,
+        "dirDot": 1,
+        "tinyMoveSkipped": true,
+        "target": [
+          81.99,
+          18
+        ]
+      }
+    ]
+  },
+  "C": {
+    "legacyHouseTris": 10436,
+    "maxBoundsExceed": 0.0026,
+    "badDirsRejected": true,
+    "prototypes": {
+      "courtyard_guanyin_def": {
+        "triangles": 564,
+        "reductionVsLegacy": 18.5,
+        "batches": 7,
+        "actualMaxY": 3.54,
+        "reportedH": 3.54,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "courtyard_hard_small": {
+        "triangles": 588,
+        "reductionVsLegacy": 17.75,
+        "batches": 7,
+        "actualMaxY": 3.69,
+        "reportedH": 3.69,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "shophouse_def": {
+        "triangles": 564,
+        "reductionVsLegacy": 18.5,
+        "batches": 7,
+        "actualMaxY": 3.8,
+        "reportedH": 3.8,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "shophouse_small": {
+        "triangles": 564,
+        "reductionVsLegacy": 18.5,
+        "batches": 7,
+        "actualMaxY": 4,
+        "reportedH": 4,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "waterside_pier": {
+        "triangles": 508,
+        "reductionVsLegacy": 20.54,
+        "batches": 7,
+        "actualMaxY": 3.5,
+        "reportedH": 3.5,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "waterside_nopier": {
+        "triangles": 472,
+        "reductionVsLegacy": 22.11,
+        "batches": 7,
+        "actualMaxY": 3.75,
+        "reportedH": 3.75,
+        "worstBoundsExceed": 0.0026,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "walkup_6f_flat": {
+        "triangles": 568,
+        "reductionVsLegacy": 18.37,
+        "batches": 3,
+        "actualMaxY": 7.16,
+        "reportedH": 7.16,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "walkup_6f_pitch": {
+        "triangles": 656,
+        "reductionVsLegacy": 15.91,
+        "batches": 5,
+        "actualMaxY": 7.2736,
+        "reportedH": 7.34,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "commercial_4f": {
+        "triangles": 356,
+        "reductionVsLegacy": 29.31,
+        "batches": 5,
+        "actualMaxY": 6.141,
+        "reportedH": 6.21,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "commercial_small": {
+        "triangles": 356,
+        "reductionVsLegacy": 29.31,
+        "batches": 5,
+        "actualMaxY": 6.141,
+        "reportedH": 6.21,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "complex_3t": {
+        "triangles": 1112,
+        "reductionVsLegacy": 9.38,
+        "batches": 4,
+        "actualMaxY": 11.82,
+        "reportedH": 11.82,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "complex_model": {
+        "triangles": 1200,
+        "reductionVsLegacy": 8.7,
+        "batches": 4,
+        "actualMaxY": 15.12,
+        "reportedH": 15.12,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "office_chamfer": {
+        "triangles": 296,
+        "reductionVsLegacy": 35.26,
+        "batches": 3,
+        "actualMaxY": 11.48,
+        "reportedH": 11.48,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "office_stepped": {
+        "triangles": 256,
+        "reductionVsLegacy": 40.77,
+        "batches": 3,
+        "actualMaxY": 18.51,
+        "reportedH": 18.52,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "office_curved": {
+        "triangles": 556,
+        "reductionVsLegacy": 18.77,
+        "batches": 3,
+        "actualMaxY": 14.28,
+        "reportedH": 14.28,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      },
+      "highrise_14f": {
+        "triangles": 236,
+        "reductionVsLegacy": 44.22,
+        "batches": 2,
+        "actualMaxY": 14.7,
+        "reportedH": 14.71,
+        "worstBoundsExceed": 0,
+        "trisSameAll4Dirs": true,
+        "rotSwapOk": true
+      }
+    },
+    "stress1200": {
+      "batches": 12,
+      "instances": 25667,
+      "triangles": 625124
+    }
+  },
+  "D": {
+    "modelBuildMs": 152.61,
+    "totalBuildings": 1053,
+    "byDistrict": {
+      "gusu": 799,
+      "huxi": 130,
+      "snd": 41,
+      "wuzhong": 83
+    },
+    "byBlock": {
+      "guanqian_north": 65,
+      "old_north": 137,
+      "pingjiang_east": 147,
+      "huxi_res": 77,
+      "garden_area": 68,
+      "lane_north": 53,
+      "lane_south": 55,
+      "lane_ganjiang": 30,
+      "gusu_south": 52,
+      "guanqian_south": 115,
+      "gusu_west": 77,
+      "huxi_west": 24,
+      "huxi_cbd": 29,
+      "snd_fringe": 41,
+      "wuzhong_fringe": 83
+    },
+    "byKind": {
+      "shophouse": 77,
+      "courtyard": 683,
+      "highrise": 115,
+      "waterside": 86,
+      "walkup": 31,
+      "commercial": 5,
+      "office": 47,
+      "complex": 9
+    },
+    "batches": 50,
+    "instances": 23710,
+    "triangles": 619088,
+    "gusuMaxReportedH": 7.16,
+    "gusuActualMaxY": 7.16,
+    "gusuTallest": {
+      "batch": "m_box",
+      "cx": -33.7,
+      "cz": -18.46,
+      "maxY": 7.16
+    },
+    "pairOverlaps": 0,
+    "xiangmenHitsCount": 0,
+    "gardenHitsCount": 0,
+    "gateHitsCount": 0,
+    "roadIntrusionCount": 0,
+    "gardenDoorway": {
+      "gardenDoorwayAllowed": true,
+      "gardenBranchClear": true,
+      "westWallBlockingDoor": 0
+    },
+    "presetBlockedRoutesCount": 0,
+    "wallMerlonsAt182": 22,
+    "wallZRange": [
+      20.02,
+      32.68
+    ],
+    "gateStandalone": {
+      "body": {
+        "minX": -3.1307,
+        "maxX": 3.1307,
+        "minY": 0.2,
+        "maxY": 11.06,
+        "minZ": -1.4713,
+        "maxZ": 1.4712
+      },
+      "trim": {
+        "minX": -3.0844,
+        "maxX": 3.0988,
+        "minY": 0.2181,
+        "maxY": 11.0215,
+        "minZ": -1.499,
+        "maxZ": 1.499
+      },
+      "trimsCount": 2,
+      "trimMaxXUnder3131": true,
+      "trimFitsX": true,
+      "trimFlushZ": true
+    },
+    "ganjiangBridgeCheck": {
+      "renminAllowed": true,
+      "lindunAllowed": true,
+      "renminDeckY": 0.135,
+      "lindunDeckY": 0.135
+    },
+    "southMoatBankStonesHuxi": 63,
+    "southMoatHuxiSamples": [
+      {
+        "x": 28,
+        "sz": 53.27,
+        "inWaterBlocked": true,
+        "northLandY": 0,
+        "southLandY": 0
+      },
+      {
+        "x": 34,
+        "sz": 53.37,
+        "inWaterBlocked": true,
+        "northLandY": 0,
+        "southLandY": 0
+      },
+      {
+        "x": 40,
+        "sz": 53.53,
+        "inWaterBlocked": true,
+        "northLandY": 0,
+        "southLandY": 0
+      },
+      {
+        "x": 46,
+        "sz": 53.75,
+        "inWaterBlocked": true,
+        "northLandY": 0,
+        "southLandY": 0
+      },
+      {
+        "x": 52,
+        "sz": 53.99,
+        "inWaterBlocked": true,
+        "northLandY": 0,
+        "southLandY": 0
+      },
+      {
+        "x": 58,
+        "sz": 54.23,
+        "inWaterBlocked": true,
+        "northLandY": 0,
+        "southLandY": 0
+      },
+      {
+        "x": 64,
+        "sz": 54.45,
+        "inWaterBlocked": true,
+        "northLandY": 0,
+        "southLandY": 0
+      },
+      {
+        "x": 70,
+        "sz": 54.62,
+        "inWaterBlocked": true,
+        "northLandY": 0,
+        "southLandY": 0
+      },
+      {
+        "x": 76,
+        "sz": 54.72,
+        "inWaterBlocked": true,
+        "northLandY": 0,
+        "southLandY": 0
+      },
+      {
+        "x": 82,
+        "sz": 54.75,
+        "inWaterBlocked": true,
+        "northLandY": 0,
+        "southLandY": 0
+      },
+      {
+        "x": 88,
+        "sz": 54.69,
+        "inWaterBlocked": true,
+        "northLandY": 0,
+        "southLandY": 0
+      },
+      {
+        "x": 94,
+        "sz": 54.56,
+        "inWaterBlocked": true,
+        "northLandY": 0,
+        "southLandY": 0
+      }
+    ],
+    "eastMoatWaterside": 27,
+    "roadTreeIntrusionCount": 0,
+    "waterTreeIntrusionCount": 1,
+    "waterTreeIntrusions": [
+      {
+        "water": "ganjiang",
+        "x": -64.4,
+        "z": 43
+      }
+    ],
+    "buildingTreeIntrusionCount": 8,
+    "buildingTreeIntrusions": [
+      {
+        "kind": "highrise",
+        "block": "huxi_res",
+        "x": 38.7,
+        "z": -28.5
+      },
+      {
+        "kind": "office",
+        "block": "huxi_res",
+        "x": 38.7,
+        "z": -23
+      },
+      {
+        "kind": "office",
+        "block": "huxi_res",
+        "x": 38.7,
+        "z": -12
+      },
+      {
+        "kind": "highrise",
+        "block": "huxi_res",
+        "x": 38.7,
+        "z": -6.5
+      },
+      {
+        "kind": "highrise",
+        "block": "huxi_res",
+        "x": 38.7,
+        "z": 4.5
+      },
+      {
+        "kind": "office",
+        "block": "huxi_res",
+        "x": 38.7,
+        "z": 10
+      },
+      {
+        "kind": "highrise",
+        "block": "huxi_west",
+        "x": 26.77,
+        "z": 43
+      },
+      {
+        "kind": "courtyard",
+        "block": "lane_ganjiang",
+        "x": -18,
+        "z": 35.6
+      }
+    ],
+    "curveSpans": {
+      "pingjiang": 1.297,
+      "moat": 2.299,
+      "lakeWest": 7.049,
+      "ganjiang": 0.759,
+      "southMoat": 1.496
+    },
+    "bridgeOffsets": {
+      "zhongan": 0,
+      "jiqing": 0,
+      "shouan": 0,
+      "xiangmen": 0,
+      "ganjiangRenmin": 0,
+      "ganjiangLindun": 0,
+      "westGanjiang": 0,
+      "westGuanqian": 0,
+      "southRenmin": 0,
+      "southDonghuan": -0.584305
+    },
+    "allowedKeyPts": {
+      "gusu": true,
+      "pingjiang": true,
+      "huxi": true,
+      "shop": true,
+      "garden": true,
+      "studio": true,
+      "wall": true,
+      "gate": true
+    },
+    "counterResults": [
+      {
+        "name": "oob_west",
+        "pt": [
+          -150,
+          0
+        ],
+        "allowed": false,
+        "end": [
+          -90,
+          0
+        ],
+        "endWater": null
+      },
+      {
+        "name": "oob_east",
+        "pt": [
+          200,
+          90
+        ],
+        "allowed": false,
+        "end": [
+          97.75,
+          69.75
+        ],
+        "endWater": null
+      },
+      {
+        "name": "oob_north",
+        "pt": [
+          0,
+          -100
+        ],
+        "allowed": false,
+        "end": [
+          1,
+          -69.75
+        ],
+        "endWater": null
+      },
+      {
+        "name": "oob_south",
+        "pt": [
+          0,
+          120
+        ],
+        "allowed": false,
+        "end": [
+          0,
+          70
+        ],
+        "endWater": null
+      },
+      {
+        "name": "pingjiang_north",
+        "pt": [
+          -1.65,
+          -11.5
+        ],
+        "allowed": false,
+        "end": [
+          0.25,
+          -11.5
+        ],
+        "endWater": null
+      },
+      {
+        "name": "pingjiang_south",
+        "pt": [
+          -0.35,
+          11.5
+        ],
+        "allowed": false,
+        "end": [
+          1.5,
+          11.5
+        ],
+        "endWater": null
+      },
+      {
+        "name": "moat_mid",
+        "pt": [
+          22.2844314113828,
+          0
+        ],
+        "allowed": false,
+        "end": [
+          24.75,
+          0.5
+        ],
+        "endWater": null
+      },
+      {
+        "name": "moat_north",
+        "pt": [
+          24.101191708566663,
+          -30
+        ],
+        "allowed": false,
+        "end": [
+          26.75,
+          -30
+        ],
+        "endWater": null
+      },
+      {
+        "name": "ganjiang_mid",
+        "pt": [
+          -43,
+          42.37965760715778
+        ],
+        "allowed": false,
+        "end": [
+          -43,
+          40.75
+        ],
+        "endWater": null
+      },
+      {
+        "name": "ganjiang_east",
+        "pt": [
+          -10,
+          41.63665664079908
+        ],
+        "allowed": false,
+        "end": [
+          -10.5,
+          40.25
+        ],
+        "endWater": null
+      },
+      {
+        "name": "lake_east",
+        "pt": [
+          101.5,
+          0
+        ],
+        "allowed": false,
+        "end": [
+          97.25,
+          -1.25
+        ],
+        "endWater": null
+      },
+      {
+        "name": "westCanal_mid",
+        "pt": [
+          -74.84709681905566,
+          -18
+        ],
+        "allowed": false,
+        "end": [
+          -72.5,
+          -18
+        ],
+        "endWater": null
+      },
+      {
+        "name": "southMoat_gusu",
+        "pt": [
+          -20,
+          54.55425395854461
+        ],
+        "allowed": false,
+        "end": [
+          -20,
+          56.75
+        ],
+        "endWater": null
+      },
+      {
+        "name": "southMoat_huxi",
+        "pt": [
+          62,
+          54.383550991796966
+        ],
+        "allowed": false,
+        "end": [
+          62,
+          56.75
+        ],
+        "endWater": null
+      },
+      {
+        "name": "garden_pond_center",
+        "pt": [
+          -13,
+          -40.4
+        ],
+        "allowed": false,
+        "end": [
+          -13,
+          -37.5
+        ],
+        "endWater": null
+      },
+      {
+        "name": "garden_pond_west",
+        "pt": [
+          -16.5,
+          -39.8
+        ],
+        "allowed": false,
+        "end": [
+          -18.5,
+          -39.75
+        ],
+        "endWater": null
+      },
+      {
+        "name": "garden_pond_east",
+        "pt": [
+          -9.5,
+          -39.8
+        ],
+        "allowed": false,
+        "end": [
+          -7.5,
+          -39.75
+        ],
+        "endWater": null
+      },
+      {
+        "name": "garden_pond_north",
+        "pt": [
+          -13,
+          -42.5
+        ],
+        "allowed": false,
+        "end": [
+          -13,
+          -43.5
+        ],
+        "endWater": null
+      },
+      {
+        "name": "garden_pond_south",
+        "pt": [
+          -15.5,
+          -38.2
+        ],
+        "allowed": false,
+        "end": [
+          -15.5,
+          -37.5
+        ],
+        "endWater": null
+      },
+      {
+        "name": "garden_pond_pavilion_edge",
+        "pt": [
+          -11.2,
+          -40.4
+        ],
+        "allowed": false,
+        "end": [
+          -11.25,
+          -37.5
+        ],
+        "endWater": null
+      }
+    ],
+    "bldCounter": [
+      {
+        "block": "guanqian_north",
+        "kind": "shophouse",
+        "pt": [
+          -43,
+          -3.8
+        ],
+        "allowed": false
+      },
+      {
+        "block": "lane_north",
+        "kind": "waterside",
+        "pt": [
+          -4.15,
+          -20.35
+        ],
+        "allowed": false
+      },
+      {
+        "block": "pingjiang_east",
+        "kind": "courtyard",
+        "pt": [
+          5.6,
+          -16
+        ],
+        "allowed": false
+      },
+      {
+        "block": "huxi_res",
+        "kind": "highrise",
+        "pt": [
+          56,
+          21.5
+        ],
+        "allowed": false
+      },
+      {
+        "block": "huxi_cbd",
+        "kind": "complex",
+        "pt": [
+          74.15,
+          -47.1
+        ],
+        "allowed": false
+      },
+      {
+        "block": "gusu_south",
+        "kind": "waterside",
+        "pt": [
+          -58,
+          44.68
+        ],
+        "allowed": false
+      }
+    ]
+  },
+  "E": {
+    "shoeAuditSummary": {
+      "totalSamples": 43,
+      "worstPaveGap": 0,
+      "worstTrueGap": 0,
+      "huxiLawn1": {
+        "name": "湖西绿地草坪",
+        "x": 52,
+        "z": 24,
+        "maxPaveGap": 0,
+        "maxTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.03,
+            "paveY": 0.03,
+            "trueY": 0.03,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.03,
+            "paveY": 0.03,
+            "trueY": 0.03,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      "huxiLawn2": {
+        "name": "东方之门广场草坪",
+        "x": 82,
+        "z": 15,
+        "maxPaveGap": 0,
+        "maxTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.03,
+            "paveY": 0.03,
+            "trueY": 0.03,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.03,
+            "paveY": 0.03,
+            "trueY": 0.03,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      "gardenDoor": {
+        "name": "园林西门洞",
+        "x": -20.1,
+        "z": -36,
+        "maxPaveGap": 0,
+        "maxTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.07,
+            "paveY": 0.07,
+            "trueY": 0.07,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.07,
+            "paveY": 0.07,
+            "trueY": 0.07,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      "ganjiangRenmin": {
+        "name": "人民路干将桥中",
+        "x": -62,
+        "z": 42,
+        "maxPaveGap": 0,
+        "maxTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.135,
+            "paveY": 0.135,
+            "trueY": 0.135,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.135,
+            "paveY": 0.135,
+            "trueY": 0.135,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      },
+      "ganjiangLindun": {
+        "name": "临顿路干将桥中",
+        "x": -25,
+        "z": 42,
+        "maxPaveGap": 0,
+        "maxTrueGap": 0,
+        "feet": [
+          {
+            "shoeMinY": 0.135,
+            "paveY": 0.135,
+            "trueY": 0.135,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          },
+          {
+            "shoeMinY": 0.135,
+            "paveY": 0.135,
+            "trueY": 0.135,
+            "trueBatch": "roll_pave",
+            "gapPave": 0,
+            "gapTrue": 0
+          }
+        ]
+      }
+    },
+    "snapTests": [
+      {
+        "label": "legacy_pingjiang_river",
+        "from": [
+          -1,
+          5
+        ],
+        "snapped": [
+          1.25,
+          5
+        ],
+        "allowedAfter": true,
+        "waterAfter": null,
+        "ok": true
+      },
+      {
+        "label": "legacy_moat",
+        "from": [
+          22.28,
+          0
+        ],
+        "snapped": [
+          24.75,
+          0.5
+        ],
+        "allowedAfter": true,
+        "waterAfter": null,
+        "ok": true
+      },
+      {
+        "label": "legacy_garden_pond",
+        "from": [
+          -13,
+          -40.4
+        ],
+        "snapped": [
+          -13,
+          -37.5
+        ],
+        "allowedAfter": true,
+        "waterAfter": null,
+        "ok": true
+      },
+      {
+        "label": "legacy_in_building",
+        "from": [
+          5.6,
+          -16
+        ],
+        "snapped": [
+          5.5,
+          -17.5
+        ],
+        "allowedAfter": true,
+        "waterAfter": null,
+        "ok": true
+      }
+    ],
+    "saveTests": {
+      "oldNoWalks": [
+        {
+          "birth": "gusu",
+          "ok": true
+        },
+        {
+          "birth": "pingjiang",
+          "ok": true
+        },
+        {
+          "birth": "huxi",
+          "ok": true
+        }
+      ],
+      "legacyWalks": [
+        {
+          "label": "legacy_old_shop",
+          "lx": -19,
+          "lz": 0,
+          "snapped": [
+            -19,
+            0
+          ],
+          "energy": 53.5,
+          "walkoutOk": true
+        },
+        {
+          "label": "legacy_old_gate",
+          "lx": 20,
+          "lz": 6,
+          "snapped": [
+            16.75,
+            5
+          ],
+          "energy": 53.5,
+          "walkoutOk": true
+        },
+        {
+          "label": "legacy_in_river",
+          "lx": -1,
+          "lz": 5,
+          "snapped": [
+            1.25,
+            5
+          ],
+          "energy": 53.5,
+          "walkoutOk": true
+        },
+        {
+          "label": "legacy_in_building",
+          "lx": 5.6,
+          "lz": -16,
+          "snapped": [
+            5.5,
+            -17.5
+          ],
+          "energy": 53.5,
+          "walkoutOk": true
+        }
+      ],
+      "badSaves": [
+        {
+          "label": "invalid_json",
+          "rejected": true
+        },
+        {
+          "label": "wrong_version",
+          "rejected": true
+        },
+        {
+          "label": "wrong_city",
+          "rejected": true
+        },
+        {
+          "label": "unknown_birth",
+          "rejected": true
+        },
+        {
+          "label": "walks_len_mismatch",
+          "rejected": true
+        },
+        {
+          "label": "oob_x_low",
+          "rejected": true
+        },
+        {
+          "label": "oob_x_high",
+          "rejected": true
+        },
+        {
+          "label": "oob_z_low",
+          "rejected": true
+        },
+        {
+          "label": "oob_z_high",
+          "rejected": true
+        },
+        {
+          "label": "spent_zero",
+          "rejected": true
+        },
+        {
+          "label": "spent_negative",
+          "rejected": true
+        },
+        {
+          "label": "spent_over_energy",
+          "rejected": true
+        },
+        {
+          "label": "non_finite_coord",
+          "rejected": true
+        },
+        {
+          "label": "walk_after_ending",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "area": "D",
+      "severity": "WARN",
+      "msg": "Route gusu->westBridge_guanqian stopped short of target (dist=1)",
+      "data": {
+        "label": "gusu->westBridge_guanqian",
+        "ms": 1.14,
+        "expanded": 4397,
+        "waypoints": 5,
+        "length": 52,
+        "distToGoal": 1,
+        "end": [
+          -77,
+          0
+        ],
+        "waterHit": null
+      }
+    },
+    {
+      "area": "D",
+      "severity": "WARN",
+      "msg": "1 tree trunk(s) stand inside river/water",
+      "data": [
+        {
+          "water": "ganjiang",
+          "x": -64.4,
+          "z": 43
+        }
+      ]
+    },
+    {
+      "area": "D",
+      "severity": "WARN",
+      "msg": "8 tree trunk(s) clip inside building footprint",
+      "data": [
+        {
+          "kind": "highrise",
+          "block": "huxi_res",
+          "x": 38.7,
+          "z": -28.5
+        },
+        {
+          "kind": "office",
+          "block": "huxi_res",
+          "x": 38.7,
+          "z": -23
+        },
+        {
+          "kind": "office",
+          "block": "huxi_res",
+          "x": 38.7,
+          "z": -12
+        },
+        {
+          "kind": "highrise",
+          "block": "huxi_res",
+          "x": 38.7,
+          "z": -6.5
+        },
+        {
+          "kind": "highrise",
+          "block": "huxi_res",
+          "x": 38.7,
+          "z": 4.5
+        },
+        {
+          "kind": "office",
+          "block": "huxi_res",
+          "x": 38.7,
+          "z": 10
+        },
+        {
+          "kind": "highrise",
+          "block": "huxi_west",
+          "x": 26.77,
+          "z": 43
+        },
+        {
+          "kind": "courtyard",
+          "block": "lane_ganjiang",
+          "x": -18,
+          "z": 35.6
+        }
+      ]
+    },
+    {
+      "area": "D",
+      "severity": "WARN",
+      "msg": "Bridge southDonghuan has river offset -0.584305",
+      "data": {
+        "k": "southDonghuan",
+        "v": -0.584305
+      }
+    }
+  ]
+}

@@ -1,347 +1,1039 @@
-import * as T from 'three'
-import {light,texture,recipe} from '../clay/kit.mjs'
-import {viewFor,resizeView,moveView,northAngle,orient,gesture,twoFingerView} from './camera.mjs'
-import {installKeys,guide} from './desktop.mjs'
-import {menu,mapLabels} from './atlas.mjs'
-import {homes,hometown} from '../maps/suzhou/city.mjs'
-import {model,person} from '../maps/suzhou/model.mjs'
-import {wake,preview,choose,restore,encode,status,time,saveKey} from './life.mjs'
+/* global SPRITE_ATLASES, BUILD_TIER */
+import * as THREE from 'three'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { light as macroLight, followShadow, texture as clayGrainTexture } from '../clay/kit.mjs'
+import { model as buildMacroCityModel } from '../maps/suzhou/model.mjs'
+import { createTextureBank, makeShadowTexture, wrapPi } from './hd2d.mjs'
+import { UI_TEXT, getLang, setLang, toggleLang, onLangChange, tx } from './i18n.mjs'
+import {
+  WORLD_SAVE_KEY,
+  ALMANAC_SAVE_KEY,
+  FAN_ART_SAVE_KEY,
+  createInitialWorldState,
+  advanceWorldTime,
+  applyWalkStep,
+  recordSpaceVisit,
+  getStreetStandingSummary,
+  getStreetWhisperHint,
+  formatClock,
+  totalWorldMinutes,
+  encodeWorldState,
+  restoreWorldState,
+  createEmptyAlmanac,
+  mergeAlmanac
+} from './world-state.mjs'
+import { SPACES, WEST_SPACE_LIST, EAST_SPACE_LIST, isSpaceAccessible } from './drama-engine.mjs'
+import { buildShopInterior } from './shop-interiors.mjs'
+import { buildEastModernSlice } from './east-slice.mjs'
+import { createSoundscape } from './audio.mjs'
+import { loadPingjiangAssets } from './pingjiang-loader.mjs'
+import { createPingjiangNav } from './pingjiang-nav.mjs'
+import { buildPingjiangStreetStage } from './pingjiang-world.mjs'
+import { createOverlayController } from './ui-overlay.mjs'
+import { createCameraRig } from './camera-rig.mjs'
+import { mountTourDirector } from './tour-director.mjs'
+import { deserializeFanArt, renderFanCanvas, FAN_W, FAN_H } from './minigame-fan.mjs'
 
-const $=id=>document.getElementById(id), canvas=document.querySelector('canvas')
-const main=document.querySelector('main')
-const message=text=>{$('error').hidden=false;$('error').textContent=text}
-function newLife(){
-  const ids=Object.keys(homes)
-  return wake(ids[Math.floor(Math.random()*ids.length)])
-}
-let s=newLife(),locked=false
-function save(){
-  if(locked)return
-  try{localStorage.setItem(saveKey,encode(s))}
-  catch{message('本次进度未保存。请保持页面打开。')}
-}
-try{
-  const text=localStorage.getItem(saveKey)
-  if(text!==null)s=restore(text)
-  else save()
-}catch{
-  locked=true
-  message('旧存档无法读取。暂用新进度体验，保留原记录，本次不保存。')
+const TIER = typeof BUILD_TIER === 'string' ? BUILD_TIER : 'full'
+const $ = id => document.getElementById(id)
+
+function loadSprites() {
+  const images = {}
+  const entries = Object.entries(SPRITE_ATLASES)
+  let doneCount = 0
+  return new Promise(resolve => {
+    for (const [name, url] of entries) {
+      const img = new Image()
+      images[name] = img
+      const finish = () => { if (++doneCount === entries.length) resolve(images) }
+      img.onload = finish
+      img.onerror = finish
+      img.src = url
+    }
+  })
 }
 
-function boot(){
-  let sites=hometown(s.birth).sites
-  const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
-  const scene=new T.Scene(),camera=new T.OrthographicCamera(-30,30,20,-20,.1,260)
-  const town=model()
-  texture(town.children[0].material)
-  scene.add(town)
-  light(scene,renderer)
-  for(const [x,z,c,r] of [[-22,.36,'#498877',.7],[-15,-.43,'#eb8853',-1.1],[-8,.2,'#219990',-1.2],[-1.5,3,'#fab63c',-.3],[21,5,'#5b949c',.5],[-8,-12.9,'#bd6e7d',.5],[3.88,7.57,'#e89e33',-.44],[-4,-6,'#fcad55',1.2],[-18.95,-7.43,'#337584',.7]]){
-    const npc=person(c)
-    npc.scale.setScalar(.76);npc.position.set(x,.115,z);npc.rotation.y=r
-    scene.add(npc)
-  }
-  const hero=person('#ec3c23')
-  hero.rotation.y=.4
-  scene.add(hero)
-  // 先读街景深度，只画被遮住的人形。真人物最后按正常深度绘制，覆盖可见部分。
-  const silhouette=hero.clone()
-  const amber=new T.MeshBasicMaterial({color:0xffc44f,depthFunc:T.GreaterDepth,depthWrite:false})
-  silhouette.renderOrder=1
-  hero.renderOrder=2
-  for(const part of silhouette.children){
-    part.material=amber;part.instanceColor=null
-    part.castShadow=part.receiveShadow=false
-  }
-  scene.add(silhouette)
-  const ring=new T.Mesh(new T.TorusGeometry(.54,.062,8,32),new T.MeshBasicMaterial({color:0xffdf69}))
-  ring.rotation.x=Math.PI/2;scene.add(ring)
-  const trail=new T.InstancedMesh(new T.SphereGeometry(.088,7,5),new T.MeshBasicMaterial({color:0xfff5c2}),300)
-  trail.frustumCulled=false;trail.count=0;scene.add(trail)
+const readStorage = k => { try { return window.localStorage?.getItem(k) ?? null } catch { return null } }
+const writeStorage = (k, v) => {
+  try {
+    if (v == null) window.localStorage?.removeItem(k)
+    else window.localStorage?.setItem(k, v)
+  } catch {}
+}
 
-  let aspect=innerWidth/innerHeight,selected='',view=viewFor(s.rev?'me':'birth',s,aspect),previous=null
-  const labels=mapLabels($('atlas-pins'),navigate)
-  const fingers=new Map()
-  let drag=null,orbit=null,returnTo=null
-  const pins={}
-  for(const [id,site] of Object.entries(sites)){
-    const b=document.createElement('button')
-    b.className='pin';b.id='pin-'+id;b.textContent=site.name;b.title=site.kind
-    b.onclick=()=>inspect(id)
-    $('pins').append(b);pins[id]=b
+async function boot() {
+  const sound = createSoundscape()
+  let almanac = createEmptyAlmanac()
+  try {
+    const rawAlm = readStorage(ALMANAC_SAVE_KEY)
+    if (rawAlm) almanac = JSON.parse(rawAlm)
+  } catch {}
+
+  let state = createInitialWorldState({ tier: TIER })
+  try {
+    const rawWorld = readStorage(WORLD_SAVE_KEY)
+    if (rawWorld) state = restoreWorldState(rawWorld, { tier: TIER })
+  } catch {}
+  almanac = mergeAlmanac(almanac, state)
+
+  const canvas = $('stage-canvas')
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    powerPreference: 'high-performance',
+    preserveDrawingBuffer: true
+  })
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.85))
+  renderer.setSize(window.innerWidth, window.innerHeight, false)
+  renderer.outputColorSpace = THREE.SRGBColorSpace
+  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 1.04
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.shadowMap.autoUpdate = false
+
+  const envTex = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture
+  const [spriteImages, pjData] = await Promise.all([loadSprites(), loadPingjiangAssets()])
+  const texBank = createTextureBank(spriteImages)
+  const shadowTex = makeShadowTexture()
+  const navPJ = createPingjiangNav(pjData.nav)
+
+  const pj = await buildPingjiangStreetStage({
+    pjData,
+    navPJ,
+    texBank,
+    shadowTex,
+    envTex,
+    initialState: state
+  })
+
+  let heroU = pj.startCell.u
+  let heroV = pj.startCell.v
+  let heroY = navPJ.sampleNavY(heroU, heroV)
+  const syncPjHero = () => {
+    const w = navPJ.uvToWorld(heroU, heroV)
+    heroY = navPJ.sampleNavY(heroU, heroV)
+    pj.pjHero.group.position.set(w.x, heroY, w.z)
   }
-  function frame(){
-    const tall=aspect<.86
-    let {x,z,y,span,yaw,elevation}=view,oy=0
-    if(selected){
-      const site=sites[selected]
-      x=site.x;z=site.z-(selected==='gate'?6.3:2)
-      if(tall)oy=-.045
+  syncPjHero()
+
+  const eastSlice = buildEastModernSlice({ texBank, shadowTex })
+  eastSlice.scene.environment = envTex
+  eastSlice.scene.environmentIntensity = 0.36
+  let eastHeroX = eastSlice.spawn.x
+  let eastHeroZ = eastSlice.spawn.z
+  let eastTarget = null
+
+  let macroStage = null
+  function ensureMacroStage() {
+    if (macroStage) return macroStage
+    const mScene = new THREE.Scene()
+    const town = buildMacroCityModel()
+    clayGrainTexture(town.children[0].material)
+    mScene.add(town)
+    const mSun = macroLight(mScene, renderer)
+    const mCam = new THREE.OrthographicCamera(-36, 36, 22, -22, 0.1, 520)
+    macroStage = { scene: mScene, sun: mSun, camera: mCam }
+    return macroStage
+  }
+
+  let activeMode = 'pingjiang_street'
+  let directoryOpen = false
+  let bypassRig = false
+  const perspCam = new THREE.PerspectiveCamera(38, window.innerWidth / Math.max(1, window.innerHeight), 0.18, 220)
+  const camRig = createCameraRig(perspCam)
+  let camYaw = -0.145, camElev = 0.22, camDist = 4.15, goalYaw = -0.145, goalElev = 0.22, goalDist = 4.15, followCam = true
+  const snapCam = (y, e, d) => { camYaw = goalYaw = y; camElev = goalElev = e; camDist = goalDist = d }
+  const camTarget = pj.pjHero.group.position.clone().add(new THREE.Vector3(0, 0.72, 0))
+
+  function syncPerspCamera(dt = 0.016, instant = false) {
+    const occluders = (activeMode === 'pingjiang_street' && !bypassRig) ? pj.pjClickable : null
+    return camRig.apply(camTarget, camYaw, camElev, camDist, dt, occluders, instant)
+  }
+  function followPjSun(force = false) {
+    const p = pj.pjHero.group.position
+    pj.pjSun.position.set(p.x - 28, p.y + 42, p.z + 22)
+    pj.pjSun.target.position.copy(p)
+    pj.pjSun.target.updateMatrixWorld()
+    if (force) renderer.shadowMap.needsUpdate = true
+  }
+  syncPerspCamera(0.016, true)
+  followPjSun(true)
+  let returnExteriorMode = 'pingjiang_street'
+  let currentSpaceId = null
+  let currentRoom = null
+  const roomCache = new Map()
+  let savedExteriorCam = null
+
+  let pjPath = [], pendingPortalId = null, nearPortal = null
+  let intHeroX = 0, intHeroZ = 1.45, intPath = [], pendingHotspot = null, nearHotspot = null, onArriveCallback = null
+  let walkAccum = 0, simTime = 0, transitAnim = null, toastTimer = 0, tastingTimer = 0, ripTimer = 0
+  const ripMat = new THREE.MeshBasicMaterial({ color: 0xf5c458, side: THREE.DoubleSide, transparent: true, opacity: 0, depthWrite: false })
+  const ripMesh = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.27, 24), ripMat); ripMesh.rotation.x = -Math.PI * 0.5
+  const pingRipple = (sc, pt, col = 0xf5c458) => { ripMat.color.setHex(col); ripMesh.position.set(pt.x, pt.y + 0.032, pt.z); sc.add(ripMesh); ripTimer = 0.42 }
+
+  const showToast = (msg, sec = 2.6) => {
+    const el = $('hud-toast')
+    el.textContent = msg
+    el.classList.add('show')
+    toastTimer = sec
+  }
+  const flashCurtain = () => {
+    const c = $('stage-curtain')
+    c.classList.add('active')
+    setTimeout(() => c.classList.remove('active'), 210)
+  }
+
+  function setNamedVisible(sc, nm, flag) {
+    const o = sc?.getObjectByName?.(nm)
+    if (o) o.visible = Boolean(flag)
+  }
+
+  function syncWorldMutations3D() {
+    const lang = getLang(), wm = state.worldMutations
+    const lease = wm.shopLease
+    const pTitle = lang === 'en' ? lease.titleEn : lease.titleZh
+    const pSub = lang === 'en' ? lease.subEn : lease.subZh
+    pj.streetLeasePlaque.userData.updatePlaque?.(pTitle, pSub)
+    pj.streetSignage?.syncSignageLang(lang)
+    const leaseRoom = roomCache.get('lease_shop')
+    leaseRoom?.setPlaqueText?.(pTitle, pSub)
+    const decor = wm.shopDecor || {}
+    if (pj.streetLeaseLanterns) pj.streetLeaseLanterns.visible = Boolean(decor.lanternPair)
+    if (leaseRoom) {
+      setNamedVisible(leaseRoom.scene, 'lease_celadon_paperweight', decor.celadonPaperweight)
+      setNamedVisible(leaseRoom.scene, 'lease_clay_pipa', decor.clayPipa)
+      setNamedVisible(leaseRoom.scene, 'lease_interior_lanterns', decor.lanternPair)
     }
-    const width=span,h=width/aspect
-    const elev=elevation*Math.PI/180,a=yaw*Math.PI/180
-    const shift=selected&&!tall?-.135*width:0
-    const look=new T.Vector3(x,selected?1.25:y,z)
-    look.add(new T.Vector3(Math.cos(a),0,-Math.sin(a)).multiplyScalar(shift))
-    camera.position.set(Math.cos(elev)*Math.sin(a),Math.sin(elev),Math.cos(elev)*Math.cos(a)).multiplyScalar(100).add(look)
-    camera.lookAt(look)
-    Object.assign(camera,{left:-width/2,right:width/2,top:h*(.5+oy),bottom:h*(-.5+oy)})
-    camera.updateProjectionMatrix()
-    const overview=!selected&&span>=viewFor('wide',s,aspect).span*.8
-    silhouette.visible=!overview&&!main.classList.contains('quiet')
-    renderer.render(scene,camera)
-    $('viewpoint').hidden=!view.label
-    $('viewpoint').textContent=view.label||''
-    const used=[]
-    const toolbar=document.querySelector('nav')
-    if(!selected&&tall&&!main.classList.contains('quiet'))toolbar.style.bottom=innerHeight-$('note').getBoundingClientRect().top+12+'px'
-    else toolbar.style.bottom=''
-    $('angles').textContent='朝向 '+Math.round(yaw)%360+'°　俯角 '+Math.round(elevation)+'°'
-    $('compass').style.setProperty('--direction',northAngle(view)+'deg')
-    $('atlas-pins').hidden=!overview
-    $('pins').hidden=overview
-    if(selected||main.classList.contains('quiet'))return
-    const avoid=[$('mouseTip'),toolbar,$('note'),$('places'),$('viewpoint'),$('compass'),$('stats'),document.querySelector('header')].map(el=>el.getBoundingClientRect())
-    if(overview){labels(camera,hero.position,avoid);return}
-    for(const id of new Set([s.place,'studio','shop','gate','home','garden','wall'])){
-      const {x,z}=sites[id], b=pins[id]
-      const v=new T.Vector3(x,id===s.place?2.38:1.29,z).project(camera)
-      const u=(v.x+1)*innerWidth/2,t=(1-v.y)*innerHeight/2
-      b.style.left=u+'px';b.style.top=t+'px'
-      const margin=id==='gate'?48:38
-      b.hidden=u<margin||u>innerWidth-margin||t<(tall?132:innerHeight<540?85:98)||t>innerHeight-16||
-        avoid.some(r=>r.width&&u+margin>r.left&&u-margin<r.right&&t+12>r.top&&t-43<r.bottom)||
-        used.some(([px,py])=>Math.abs(px-u)<(tall?70:91)&&Math.abs(py-t)<46)
-      if(!b.hidden)used.push([u,t])
+    setNamedVisible(roomCache.get('curio')?.scene, 'curio_double_scroll_group', wm.curioScrollUnfurled)
+    setNamedVisible(roomCache.get('waterway')?.scene, 'waterway_lotus_bow_group', wm.boatLotusLit)
+    setNamedVisible(roomCache.get('east_gallery')?.scene, 'east_gallery_silk_screen_group', wm.eastExhibitInstalled)
+    setNamedVisible(eastSlice.scene, 'east_promenade_exhibit_stele', wm.eastExhibitInstalled)
+
+    const wb = wm.waterBill
+    const wTitle = lang === 'en' ? wb.titleEn : wb.titleZh
+    pj.streetWaterBill.userData.updatePlaque?.(wTitle, '')
+    roomCache.get('teahouse')?.setWaterBillText?.(wTitle, '')
+
+    const fanRoom = roomCache.get('suzhoufan')
+    if (fanRoom) {
+      const savedArt = deserializeFanArt(readStorage(FAN_ART_SAVE_KEY))
+      if (savedArt || wm.fanDisplayed) {
+        const c = document.createElement('canvas')
+        c.width = FAN_W; c.height = FAN_H
+        renderFanCanvas(c, savedArt, { showGuide: false, showBloomHints: false, showStampHint: false })
+        fanRoom.setDisplayFanCanvas(c)
+      }
     }
+    renderer.shadowMap.needsUpdate = true
   }
-  function navigate(target){
-    stopKeys();resetGesture();selected='';previous=null;returnTo=null
-    main.classList.remove('focus');$('detail').hidden=true;trail.count=0
-    view=viewFor(target,s,aspect)
-    frame()
+
+  function syncLightingForPeriod() {
+    pj.applyPeriodLighting(state.period)
+    eastSlice.setTimePeriod(state.period)
+    currentRoom?.setTimePeriod?.(state.period)
+    renderer.shadowMap.needsUpdate = true
+    const mood = currentSpaceId === 'teahouse'
+      ? 'teahouse'
+      : (activeMode === 'east_promenade' || currentSpaceId?.startsWith('east_'))
+        ? 'east'
+        : 'west'
+    sound.setSceneMood(mood, state.period)
   }
-  function cancel(){
-    if(!previous)return
-    stopKeys();resetGesture();selected='';view=previous;previous=null
-    main.classList.remove('focus');$('detail').hidden=true;trail.count=0
-    frame()
-    const origin=returnTo?.offsetWidth?returnTo:$('places')
-    returnTo=null
-    origin.focus({preventScroll:true})
+
+  function commitState(next) {
+    state = next
+    almanac = mergeAlmanac(almanac, state)
+    writeStorage(WORLD_SAVE_KEY, encodeWorldState(state))
+    writeStorage(ALMANAC_SAVE_KEY, JSON.stringify(almanac))
+    syncWorldMutations3D()
+    syncLightingForPeriod()
+    refreshHUD()
   }
-  function showState(){
-    sites=hometown(s.birth).sites
-    pins.home.textContent=sites.home.name
-    const site=sites[s.place]
-    hero.position.set(site.x,.13,site.z)
-    silhouette.position.copy(hero.position)
-    ring.position.set(site.x,.17,site.z)
-    renderer.shadowMap.needsUpdate=true
-    $('clock').innerHTML='第 '+s.day+' 天 <span>'+time(s.at)+'</span>'
-    $('stats').innerHTML='<span>'+s.cash+' 币</span>精力 '+s.energy+'　画艺 '+s.art
-    for(const [id,b] of Object.entries(pins)){
-      b.className='pin'+(s.place===id?' here':s.done.includes(id)?' done':'')
-    }
-    const last=s.log.at(-1)
-    const title=s.ending||(last?site.name+' · '+site.kind:'重生18岁之我在苏州')
-    const body=last?.story||'那年我没去面试，也没回阿禾的信。重来一次，三天后要交 30 币房租。'
-    $('note').innerHTML='<strong>'+title+'</strong><p>'+body+'</p><small>'+status(s)+'</small>'
-    $('places').textContent=s.ending?'再来一次':'去哪儿'
-  }
-  function drawPath(points){
-    let n=0
-    for(let j=1;j<points.length;j++){
-      const [a,b]=points[j-1],[x,z]=points[j],steps=Math.ceil(Math.hypot(x-a,z-b)/.43)
-      for(let i=0;i<steps;i++)trail.setMatrixAt(n++,new T.Matrix4().makeTranslation(a+(x-a)*i/steps,.23,b+(z-b)*i/steps))
-    }
-    trail.count=n;trail.instanceMatrix.needsUpdate=true
-  }
-  function inspect(id){
-    if(s.ending){journal();return}
-    const proposal=preview(s,id),{task,path,why,end,energy}=proposal,site=sites[id]
-    returnTo=document.activeElement
-    stopKeys();resetGesture();previous={...view}
-    selected=id;main.classList.add('focus')
-    view={...view,span:innerWidth<680?13:23,yaw:recipe.suzhou.camera.yaw,elevation:id==='gate'?33:38}
-    $('detail').hidden=false
-    const chips=['到达 '+time(s.at+path.minutes),id==='home'?(s.day===3?'结算房租':'次日 08:00'):'结束 '+time(end)]
-    if(task.cash)chips.push((task.cash>0?'+':'')+task.cash+' 币')
-    if(energy&&id!=='home')chips.push('精力 '+(energy>0?'+':'')+energy)
-    if(task.art)chips.push('画艺 +1')
-    const travel=path.minutes?path.minutes+' 分钟 · '+path.via.join(' → '):'你就在这里'
-    $('detail').innerHTML='<button id="back" aria-label="取消">×</button><h2>'+site.name+' · '+site.kind+'</h2><p>'+site.description+'</p><small>'+travel+'</small><p class="cost">'+chips.map(chip=>'<span>'+chip+'</span>').join('')+'</p>'+(why?'<p class="why">'+why+'</p>':'')+'<button class="primary" id="act">'+task.title+'</button>'
-    $('back').onclick=cancel
-    $('act').disabled=!!why
-    $('act').onclick=()=>{
-      if(selected!==id||why)return
-      const next=choose(s,proposal)
-      if(next===s)return
-      s=next
-      save();showState();navigate('me')
-      $('places').focus({preventScroll:true})
-      if(s.ending)journal()
-    }
-    drawPath(path.points)
-    frame()
-    $('back').focus({preventScroll:true})
-  }
-  function sheet(html){
-    stopKeys();resetGesture()
-    $('paper').classList.toggle('atlas',html.includes('data-target'))
-    $('inside').innerHTML=html
-    $('paper').setAttribute('aria-label',$('inside').querySelector('h2').textContent)
-    $('paper').showModal()
-    const first=$('inside').querySelector('[data-target],[data-id]')||$('dismiss')
-    first.focus({preventScroll:true})
-    $('paper').scrollTop=0
-  }
-  function journal(){
-    const logs=s.log.map(({day,id,at,story})=>'<div class="log"><small>第 '+day+' 天　'+time(at)+'　'+sites[id].name+'</small><p>'+story+'</p></div>')
-    sheet('<h2>'+(s.ending||'十八岁的手记')+'</h2><p>阿禾好感 '+s.friends+'　画艺 '+s.art+'　'+(s.ending?'房租已结算':'第 3 天收租 30 币')+'</p>'+(s.ending?'<button id="again">再回到十八岁</button>':'')+(logs.reverse().join('')||'<p>“以前总以为还有很多明天。”</p><p>先挑一处想去的地方。看地图、读手记都不耗时间，每晚回家过夜。三天后，看看这一次做了哪些不同的选择。</p>'))
-    if(s.ending)$('again').onclick=()=>{
-      s=newLife();save();$('paper').close();showState();navigate('birth')
-    }
-  }
-  $('controls').onclick=()=>sheet(guide())
-  $('diary').onclick=journal
-  $('places').onclick=()=>{
-    if(s.ending){journal();return}
-    sheet('<h2>今天去哪儿</h2><p>'+status(s)+'</p>'+Object.entries(sites).map(([id,p])=>'<button data-id="'+id+'">'+p.name+' · '+p.kind+'<small>'+preview(s,id).task.title+' ›</small></button>').join(''))
-    for(const btn of $('inside').querySelectorAll('button'))btn.onclick=()=>{$('paper').close();inspect(btn.dataset.id)}
-  }
-  $('nav').onclick=()=>{
-    sheet(menu(sites,s.place,view.label?view.key:null))
-    for(const el of $('inside').querySelectorAll('[data-target]'))el.onclick=()=>{
-      $('paper').close();navigate(el.dataset.target)
-    }
-  }
-  function resetGesture(){
-    fingers.clear()
-    drag=null
-    orbit=null
-    main.classList.remove('turning')
-  }
-  function adjust(origin,from,to,ratio){
-    view=moveView(origin,from,to,ratio,innerWidth,innerHeight,viewFor('wide',s,aspect))
-    frame()
-  }
-  function zoom(ratio,at={x:innerWidth/2,y:innerHeight/2}){
-    if(selected){
-      view.span=T.MathUtils.clamp(view.span*ratio,7.2,viewFor('wide',s,aspect).span)
-      frame()
-      return
-    }
-    resetGesture()
-    adjust(view,at,at,ratio)
-  }
-  $('plus').onclick=()=>zoom(.77);$('minus').onclick=()=>zoom(1.3)
-  $('locate').onclick=()=>navigate('me')
-  function turn(yaw,elevation=view.elevation){
-    view=orient(view,yaw,elevation)
-    frame()
-  }
-  $('spin').onclick=()=>{resetGesture();turn(view.yaw+60)}
-  $('clean').onclick=()=>{$('clean').textContent=main.classList.toggle('quiet')?'返回':'纯景';frame()}
-  const surface=e=>e.target.closest('canvas,.pin,.map-label')
-  main.oncontextmenu=e=>{
-    if(surface(e)&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey)e.preventDefault()
-  }
-  main.onwheel=e=>{
-    if(!surface(e)||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
-    stopKeys()
-    e.preventDefault()
-    const unit=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1
-    zoom(Math.exp(T.MathUtils.clamp(e.deltaY*unit*.0018,-.5,.5)),{x:e.clientX,y:e.clientY})
-  }
-  function begin(){
-    const [a,b]=fingers.values()
-    if(!a){drag=null;return}
-    drag={...gesture(a,b),origin:view}
-  }
-  // 标牌也属于可拖动的地图。保留点击和键盘激活，吞掉拖拽末尾的合成点击。
-  let moved=false
-  main.addEventListener('click',e=>{
-    if(moved&&e.detail&&surface(e)){e.preventDefault();e.stopPropagation()}
-  },true)
-  main.onpointerdown=e=>{
-    const el=surface(e)
-    if(!el||orbit||fingers.size>=2)return
-    const orbitButton=e.button===2||e.button===1||(e.button===0&&e.shiftKey)
-    if(e.pointerType==='mouse'&&orbitButton&&!fingers.size&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
-      e.preventDefault()
-      moved=true
-      canvas.setPointerCapture(e.pointerId)
-      orbit={id:e.pointerId,x:e.clientX,y:e.clientY,buttons:e.buttons,origin:view}
-      main.classList.add('turning')
-      return
-    }
-    if(selected||e.button!==0)return
-    moved=fingers.size>0
-    el.setPointerCapture(e.pointerId)
-    fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});begin()
-  }
-  main.onpointermove=e=>{
-    if(orbit?.id===e.pointerId){
-      if(!(e.buttons&orbit.buttons)){resetGesture();return}
-      turn(orbit.origin.yaw+(e.clientX-orbit.x)*.3,orbit.origin.elevation-(e.clientY-orbit.y)*.2)
-      return
-    }
-    if(!fingers.has(e.pointerId))return
-    fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
-    const g=gesture(...fingers.values())
-    if(!moved&&Math.hypot(g.x-drag.x,g.y-drag.y)<5)return
-    moved=true
-    if(g.distance){
-      view=twoFingerView(drag,g,innerWidth,innerHeight,viewFor('wide',s,aspect))
-      frame()
-    }else adjust(drag.origin,drag,g,1)
-  }
-  function end(e){
-    if(orbit?.id===e.pointerId){resetGesture();return}
-    if(fingers.delete(e.pointerId))begin()
-  }
-  main.onpointerup=main.onpointercancel=main.onlostpointercapture=end
-  window.addEventListener('blur',resetGesture)
-  document.addEventListener('visibilitychange',resetGesture)
-  const quiet=()=>main.classList.contains('quiet')
-  const stopKeys=installKeys({
-    dialog:$('paper'),preview:()=>!!selected,quiet,
-    pan(x,y){
-      resetGesture()
-      adjust(view,{x:0,y:0},{x:-x,y:-y},1)
+
+  const overlay = createOverlayController({
+    modalEl: $('tssz-modal'),
+    getState: () => state,
+    setState: commitState,
+    getAlmanac: () => almanac,
+    resetNewLife: () => {
+      const fresh = createInitialWorldState({ origin: state.origin, tier: TIER })
+      activeMode = 'pingjiang_street'; currentSpaceId = null; currentRoom = null; directoryOpen = false
+      heroU = pj.startCell.u; heroV = pj.startCell.v
+      syncPjHero()
+      snapCam(-0.145, 0.22, 4.15); followCam = true
+      camTarget.copy(pj.pjHero.group.position).add(new THREE.Vector3(0, 0.72, 0))
+      syncPerspCamera(0.016, true); followPjSun(true)
+      commitState(fresh)
     },
-    command({action,target}){
-      resetGesture()
-      if(target){navigate(target);return}
-      if(action==='back'){
-        if(quiet())$('clean').click()
-        else if(selected)cancel()
-        else navigate('me')
-      }else if(action==='left')turn(view.yaw-60)
-      else if(action==='raise'||action==='lower')turn(view.yaw,view.elevation+(action==='raise'?8:-8))
-      else{
-        const button=$(action)
-        if(['nav','places','controls','diary'].includes(action))button.focus({preventScroll:true})
-        button.click()
+    loadFanArt: () => readStorage(FAN_ART_SAVE_KEY),
+    saveFanArt: text => writeStorage(FAN_ART_SAVE_KEY, text),
+    sound,
+    onRoomVisual: (kind, payload) => {
+      if (kind === 'panfried_skillet') currentRoom?.setSkilletState?.(payload)
+      else if (kind === 'panfried_reset') currentRoom?.setSkilletState?.({ lidClosed: false, brownness: 0.3, steamBoost: 0.7, garnish: false })
+      else if (kind === 'fan_canvas') {
+        if (payload) currentRoom?.setDisplayFanCanvas?.(payload)
+        else syncWorldMutations3D()
+      } else if (kind === 'fan_story_default') syncWorldMutations3D()
+      renderer.shadowMap.needsUpdate = true
+    },
+    onSpecialAction: (act, payload) => {
+      if (act === 'serve_sweet_dish' && currentRoom) {
+        const seat = currentRoom.serveDish(payload.itemId)
+        if (seat) {
+          const p = currentRoom.findPath(intHeroX, intHeroZ, seat.x, seat.z)
+          intPath = p && p.length ? p : [{ x: seat.x, z: seat.z }]
+          onArriveCallback = () => {
+            currentRoom.heroActor.facingYaw = seat.yaw
+            $('tasting-text').textContent = `${tx(payload.item.name)} · ${tx(payload.item.bubble)}`
+            $('tasting-bubble').hidden = false
+            tastingTimer = 3.6
+          }
+        }
+      } else if (act === 'ferry_to_north') {
+        exitSpace()
+        const arch = pj.ACTORS.landmarks.find(l => l.id === 'archway') || { u: -0.5, v: 52 }
+        const cell = navPJ.nearestWalkableCell(arch.u, arch.v, 10)
+        if (cell) {
+          heroU = cell.u; heroV = cell.v; syncPjHero()
+          camTarget.copy(pj.pjHero.group.position).add(new THREE.Vector3(0, 0.55, 0))
+          followPjSun(true)
+        }
+      }
+    },
+    onModalStateChange: () => refreshHUD()
+  })
+
+  function enterSpace(spaceId) {
+    if (!SPACES[spaceId]) return false
+    if (!isSpaceAccessible(spaceId, state)) {
+      overlay.openDemoLockModal(spaceId)
+      return false
+    }
+    overlay.close(); directoryOpen = false
+    pjPath = []; eastTarget = null; pendingPortalId = null; nearPortal = null
+    if (activeMode === 'pingjiang_street' || activeMode === 'east_promenade') {
+      returnExteriorMode = activeMode
+      savedExteriorCam = { camYaw, camElev, camDist, followCam, target: camTarget.clone() }
+    }
+    let room = roomCache.get(spaceId)
+    if (!room) {
+      room = buildShopInterior(spaceId, { texBank, shadowTex })
+      roomCache.set(spaceId, room)
+    }
+    currentRoom = room; currentSpaceId = spaceId; activeMode = 'interior'
+    intHeroX = room.spawn.x; intHeroZ = room.spawn.z
+    intPath = []; pendingHotspot = null; nearHotspot = null; onArriveCallback = null
+    room.heroActor.group.position.set(intHeroX, 0, intHeroZ)
+    room.heroActor.facingYaw = room.spawn.yaw
+    room.heroActor.setAnimFrame(0)
+    followCam = true; snapCam(0, 0.28, window.innerWidth < 720 ? 8.4 : 6.65)
+    camTarget.set(intHeroX, 1.06, intHeroZ * 0.38 - 0.68); syncPerspCamera(0.016, true); room.update(0, simTime, camYaw, camElev)
+    sound.sfxDoor(); flashCurtain()
+    commitState(recordSpaceVisit(state, spaceId, 'interior'))
+    if (
+      spaceId === 'east_office' &&
+      state.activeDilemma?.id === 'dilemma_boss_call' &&
+      state.activeDilemma?.status === 'active' &&
+      totalWorldMinutes(state) <= state.activeDilemma.deadlineTotalMins
+    ) {
+      setTimeout(() => overlay.openSpatialDrama('east_office', 'board_table'), 260)
+    }
+    return true
+  }
+
+  function exitSpace() {
+    if (activeMode !== 'interior') return false
+    overlay.close()
+    intPath = []; pendingHotspot = null; nearHotspot = null; nearPortal = null
+    activeMode = returnExteriorMode; currentSpaceId = null; currentRoom = null
+    if (savedExteriorCam) {
+      snapCam(savedExteriorCam.camYaw, savedExteriorCam.camElev, savedExteriorCam.camDist); followCam = savedExteriorCam.followCam
+      camTarget.copy(savedExteriorCam.target); savedExteriorCam = null
+    }
+    syncPerspCamera(0.016, true)
+    sound.sfxDoor(); flashCurtain()
+    commitState(recordSpaceVisit(state, activeMode, activeMode))
+    return true
+  }
+
+  function startMacroTransit(destMode, { peekOnly = false } = {}) {
+    overlay.close(); directoryOpen = false
+    nearPortal = null; nearHotspot = null
+    ensureMacroStage()
+    const goingEast = destMode === 'east_promenade'
+    activeMode = 'macro_transit'
+    transitAnim = {
+      fromX: goingEast ? 28 : 124,
+      fromZ: goingEast ? -16 : 12,
+      toX: peekOnly ? 68 : (goingEast ? 124 : 28),
+      toZ: peekOnly ? -4 : (goingEast ? 12 : -16),
+      elapsed: 0,
+      duration: peekOnly ? 2.0 : 2.5,
+      destMode,
+      peekOnly
+    }
+    sound.sfxDoor(); refreshHUD()
+  }
+
+  function finishMacroTransit() {
+    if (!transitAnim) return
+    const { destMode, peekOnly } = transitAnim
+    nearPortal = null; nearHotspot = null
+    transitAnim = null; activeMode = destMode; currentSpaceId = null; currentRoom = null
+    if (!peekOnly) state = advanceWorldTime(state, 20)
+    if (destMode === 'east_promenade') {
+      eastHeroX = 0; eastHeroZ = 1.6
+      eastSlice.heroActor.group.position.set(eastHeroX, 0, eastHeroZ)
+      snapCam(-0.04, -0.03, 18.2); followCam = false
+      camTarget.set(0.45, 5.15, 1.35)
+    } else {
+      snapCam(-0.145, 0.22, 4.15); followCam = true
+      camTarget.copy(pj.pjHero.group.position).add(new THREE.Vector3(0, 0.72, 0))
+      followPjSun(true)
+    }
+    syncPerspCamera(0.016, true); eastSlice.update(simTime, camYaw, camElev)
+    flashCurtain()
+    commitState(recordSpaceVisit(state, destMode, destMode))
+  }
+
+  function rebuildSpaceStrip() {
+    const lang = getLang()
+    const strip = $('space-strip')
+    strip.innerHTML = ''
+    const isExt = activeMode === 'pingjiang_street' || activeMode === 'east_promenade'
+    const dirBtn = $('btn-directory')
+    if (dirBtn) {
+      dirBtn.hidden = !isExt
+      dirBtn.classList.toggle('active', Boolean(isExt && directoryOpen))
+      dirBtn.setAttribute('aria-expanded', String(Boolean(isExt && directoryOpen)))
+      dirBtn.textContent = lang === 'en' ? (directoryOpen ? 'Guide ▴' : 'Guide') : (directoryOpen ? '导览 ▴' : '街巷导览')
+    }
+    if (!isExt || !directoryOpen || overlay.isOpen()) { strip.hidden = true; return }
+    strip.hidden = false
+    const list = activeMode === 'east_promenade' ? EAST_SPACE_LIST : WEST_SPACE_LIST
+    for (const sp of list) {
+      const unlocked = isSpaceAccessible(sp.id, state)
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = `space-pill ${sp.zone === 'east' ? 'east' : ''} ${unlocked ? '' : 'locked'}`
+      btn.textContent = `${tx(sp.shortName, lang)}${unlocked ? '' : ' 🔒'}`
+      btn.addEventListener('click', () => {
+        sound.unlock()
+        directoryOpen = false
+        rebuildSpaceStrip()
+        if (activeMode === 'pingjiang_street') {
+          const portal = pj.pjPortals.find(p => p.id === sp.id)
+          if (!portal) return
+          if (Math.hypot(pj.pjHero.group.position.x - portal.x, pj.pjHero.group.position.z - portal.z) <= 1.68) enterSpace(sp.id)
+          else {
+            const p = navPJ.findPathUV(heroU, heroV, portal.u, portal.v)
+            if (p) { pjPath = p; pendingPortalId = sp.id; followCam = true; showToast(`${lang === 'en' ? 'Walking to' : '前往'} · ${tx(sp.name, lang)}`) }
+          }
+        } else if (activeMode === 'east_promenade') {
+          const p = eastSlice.portals.find(x => x.id === sp.id)
+          if (!p) return
+          if (Math.hypot(eastHeroX - p.x, eastHeroZ - p.z) <= p.radius) enterSpace(sp.id)
+          else { eastTarget = { x: p.x, z: p.z, portalId: p.id }; followCam = true }
+        }
+      })
+      strip.appendChild(btn)
+    }
+  }
+
+  function refreshHUD() {
+    const lang = getLang()
+    const isEast = activeMode === 'east_promenade' || currentSpaceId?.startsWith('east_')
+    $('app-shell').classList.toggle('east-theme', Boolean(isEast))
+    $('seal-main').textContent = tx(UI_TEXT.sealMain, lang)
+    $('seal-sub').textContent = tx(UI_TEXT.sealSub, lang)
+    $('hud-tier-pill').hidden = TIER !== 'demo'
+    $('hud-tier-pill').textContent = tx(UI_TEXT.demoBadge, lang)
+    $('hud-stage-title').textContent = (activeMode === 'interior' && currentSpaceId)
+      ? tx(SPACES[currentSpaceId].name, lang)
+      : tx(UI_TEXT.stages[activeMode] || UI_TEXT.stages.pingjiang_street, lang)
+
+    const isOpen = overlay.isOpen(), isExt = activeMode === 'pingjiang_street' || activeMode === 'east_promenade'
+    $('app-shell').classList.toggle('modal-open', isOpen)
+    $('hud-clock-line').textContent = `${tx(UI_TEXT.dayFmt, lang)(state.day)} ${formatClock(state.minutes)} · ${tx(UI_TEXT.periods[state.period], lang)} · ${lang === 'en' ? '¥' + state.cash : state.cash + ' 文'}`
+    $('hud-stats-line').hidden = true
+
+    const exitBtn = $('btn-exit-room')
+    exitBtn.hidden = activeMode !== 'interior' && !(activeMode === 'macro_transit' && transitAnim?.peekOnly)
+    exitBtn.textContent = activeMode === 'macro_transit' ? (lang === 'en' ? '← Back' : '← 返回') : (lang === 'en' ? '← Exit' : '← 出屋')
+
+    $('btn-transit').hidden = !isExt
+    $('btn-transit').textContent = isEast ? (lang === 'en' ? '← Pingjiang' : '回平江路') : (lang === 'en' ? 'Jinji Lake →' : '去金鸡湖')
+    $('btn-skyline').hidden = true
+    $('btn-time').hidden = !isExt
+    $('btn-time').textContent = lang === 'en' ? '+2h' : '小憩 +2h'
+    $('btn-almanac').textContent = lang === 'en' ? 'Almanac' : '履历'
+    $('btn-audio').textContent = sound.isMuted() ? (lang === 'en' ? 'Muted' : '静音') : (lang === 'en' ? 'Audio' : '声景')
+    $('btn-lang').textContent = tx(UI_TEXT.hud.langBtn, lang)
+    $('hud-controls-tip').textContent = getStreetWhisperHint(state, lang)
+
+    const dil = state.activeDilemma
+    if (dil && dil.status === 'active') {
+      const left = Math.max(0, dil.deadlineTotalMins - totalWorldMinutes(state))
+      $('dilemma-banner').hidden = false
+      $('dilemma-title').textContent = `${tx(dil.title, lang)} (${left} min)`
+      $('dilemma-desc').textContent = tx(dil.desc, lang)
+    } else $('dilemma-banner').hidden = true
+
+    const dp = $('door-prompt')
+    if (overlay.isOpen() || activeMode === 'macro_transit') dp.hidden = true
+    else if (activeMode === 'interior' && nearHotspot) {
+      $('door-title').textContent = lang === 'en' ? (nearHotspot.labelEn || nearHotspot.label) : nearHotspot.label
+      $('door-sub').textContent = nearHotspot.kind === 'exit' ? (lang === 'en' ? 'Press E or tap to step out' : '按 E 或点击推门出屋') : (lang === 'en' ? 'Press E or tap to interact' : '按 E 或点击搭话')
+      $('door-btn').textContent = nearHotspot.kind === 'exit' ? tx(UI_TEXT.hud.exitRoom, lang) : tx(UI_TEXT.hud.talkInteract, lang)
+      dp.hidden = false
+    } else if (activeMode === 'pingjiang_street' && nearPortal && (nearPortal.kind === 'transit_east' || nearPortal.space)) {
+      if (nearPortal.kind === 'transit_east') {
+        $('door-title').textContent = lang === 'en' ? 'Xiangmen Metro Line 1 → Jinji Lake East' : '相门轨交 1 号线 → 东面金鸡湖新城'
+        $('door-sub').textContent = lang === 'en' ? '4 stops east (~20 min)' : '向东几站（耗时 20 分钟）直抵青白瓷现代新城'
+        $('door-btn').textContent = tx(UI_TEXT.hud.transitToEast, lang)
+      } else {
+        const sp = nearPortal.space
+        $('door-title').textContent = tx(sp.name, lang)
+        $('door-sub').textContent = tx(sp.doorHint, lang)
+        $('door-btn').textContent = tx(isSpaceAccessible(sp.id, state) ? UI_TEXT.hud.enterDoor : UI_TEXT.hud.lockedDoor, lang)
+      }
+      dp.hidden = false
+    } else if (activeMode === 'east_promenade' && nearPortal && nearPortal.title) {
+      $('door-title').textContent = tx(nearPortal.title, lang)
+      $('door-sub').textContent = tx(nearPortal.sub, lang)
+      $('door-btn').textContent = nearPortal.kind === 'transit_west' ? tx(UI_TEXT.hud.transitToWest, lang) : nearPortal.kind === 'overlook' ? (lang === 'en' ? 'Frame Dual Skyline' : '定格古今同框') : tx(UI_TEXT.hud.enterDoor, lang)
+      dp.hidden = false
+    } else dp.hidden = true
+
+    rebuildSpaceStrip()
+  }
+
+  function triggerPortalOrHotspot() {
+    if (activeMode === 'interior' && nearHotspot) {
+      if (nearHotspot.kind === 'exit') exitSpace()
+      else overlay.openSpatialDrama(currentSpaceId, nearHotspot.id)
+    } else if (activeMode === 'pingjiang_street' && nearPortal) {
+      if (nearPortal.kind === 'transit_east') startMacroTransit('east_promenade')
+      else enterSpace(nearPortal.id)
+    } else if (activeMode === 'east_promenade' && nearPortal) {
+      if (nearPortal.kind === 'transit_west') startMacroTransit('pingjiang_street')
+      else if (nearPortal.kind === 'overlook') {
+        followCam = false; camTarget.set(1.2, 4.9, -4.5); goalYaw = -0.14; goalElev = 0.02; goalDist = 16.5
+        showToast(getLang() === 'en' ? 'East: Celadon Gate of the Orient · West: Historic Xiangmen' : '东仰东方之门青白瓷拱，西望相门千年城垣——古今两千年一镜同框')
+      } else enterSpace(nearPortal.id)
+    }
+  }
+
+  $('btn-exit-room').addEventListener('click', () => { sound.unlock(); activeMode === 'macro_transit' ? finishMacroTransit() : exitSpace() })
+  $('btn-directory')?.addEventListener('click', () => { sound.unlock(); directoryOpen = !directoryOpen; rebuildSpaceStrip() })
+  $('btn-transit').addEventListener('click', () => {
+    sound.unlock()
+    if (activeMode === 'interior') exitSpace()
+    startMacroTransit(activeMode === 'east_promenade' ? 'pingjiang_street' : 'east_promenade')
+  })
+  $('btn-skyline').addEventListener('click', () => {
+    sound.unlock()
+    const back = (activeMode === 'east_promenade' || currentSpaceId?.startsWith('east_')) ? 'east_promenade' : 'pingjiang_street'
+    if (activeMode === 'interior') exitSpace()
+    startMacroTransit(back, { peekOnly: true })
+  })
+  $('btn-time').addEventListener('click', () => { sound.unlock(); sound.sfxChoice(); commitState(advanceWorldTime(state, 120, { energyDelta: 12 })) })
+  $('btn-almanac').addEventListener('click', () => { sound.unlock(); overlay.openAlmanacModal() })
+  $('btn-audio').addEventListener('click', () => { sound.toggleMute(); refreshHUD() })
+  $('btn-lang').addEventListener('click', () => { sound.unlock(); toggleLang() })
+  $('door-btn').addEventListener('click', () => { sound.unlock(); triggerPortalOrHotspot() })
+  $('tasting-bubble').addEventListener('click', () => { $('tasting-bubble').hidden = true })
+  onLangChange(() => { syncWorldMutations3D(); refreshHUD() })
+
+  const keys = new Set(), raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2()
+  let drag = null
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'F5' || ((e.ctrlKey || e.metaKey) && e.code === 'KeyR')) {
+      e.preventDefault(); window.location.reload(); return
+    }
+    if (e.key === 'Escape') {
+      if (overlay.isOpen()) overlay.close()
+      else if (directoryOpen) { directoryOpen = false; rebuildSpaceStrip() }
+      else if (activeMode === 'interior') exitSpace()
+      else if (activeMode === 'macro_transit') finishMacroTransit()
+      return
+    }
+    if (overlay.isOpen()) return
+    if (e.code === 'Tab' || e.code === 'KeyM') {
+      if (activeMode === 'pingjiang_street' || activeMode === 'east_promenade') {
+        e.preventDefault(); directoryOpen = !directoryOpen; rebuildSpaceStrip(); return
+      }
+    }
+    if (e.code === 'KeyV') { $('app-shell').classList.toggle('clean-scenic'); return }
+    keys.add(e.code)
+    if (e.code === 'KeyE' || e.code === 'Enter') triggerPortalOrHotspot()
+  })
+  window.addEventListener('keyup', e => keys.delete(e.code))
+  canvas.addEventListener('contextmenu', e => e.preventDefault())
+  canvas.addEventListener('wheel', e => { e.preventDefault(); goalDist = THREE.MathUtils.clamp(goalDist + e.deltaY * 0.007, 2.0, 24.0) }, { passive: false })
+
+  canvas.addEventListener('pointerdown', e => {
+    sound.unlock()
+    if (directoryOpen) { directoryOpen = false; rebuildSpaceStrip() }
+    if (overlay.isOpen() || activeMode === 'macro_transit') return
+    canvas.setPointerCapture(e.pointerId)
+    drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: false, orbit: e.button === 2 || e.button === 1 || e.shiftKey }
+  })
+  canvas.addEventListener('pointermove', e => {
+    if (!drag || drag.id !== e.pointerId) { if (overlay.isOpen() || activeMode === 'macro_transit') { canvas.style.cursor = ''; return } const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); raycaster.setFromCamera(ndc, perspCam); const ls = activeMode === 'interior' && currentRoom ? currentRoom.hotspotMeshes : activeMode === 'east_promenade' ? eastSlice.portalMeshes : pj.pjPortalMeshes; canvas.style.cursor = raycaster.intersectObjects(ls, false).length > 0 ? 'pointer' : ''; return }
+    const dx = e.clientX - drag.lastX, dy = e.clientY - drag.lastY
+    drag.lastX = e.clientX; drag.lastY = e.clientY
+    if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 5) drag.moved = true
+    if (!drag.moved) return
+    if (drag.orbit) {
+      goalYaw = wrapPi(goalYaw - dx * 0.0075)
+      goalElev = THREE.MathUtils.clamp(goalElev + dy * 0.006, -0.14, 1.08)
+    } else {
+      followCam = false
+      const s = camDist * 0.0022, rx = Math.cos(camYaw), rz = -Math.sin(camYaw), fx = -Math.sin(camYaw), fz = -Math.cos(camYaw)
+      camTarget.x -= (rx * dx - fx * dy) * s
+      camTarget.z -= (rz * dx - fz * dy) * s
+    }
+  })
+  canvas.addEventListener('pointerup', e => {
+    if (!drag || drag.id !== e.pointerId) return
+    const wasClick = !drag.moved && !drag.orbit
+    drag = null
+    if (!wasClick || overlay.isOpen() || activeMode === 'macro_transit') return
+    const rect = canvas.getBoundingClientRect()
+    ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1
+    ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1
+    raycaster.setFromCamera(ndc, perspCam)
+
+    if (activeMode === 'interior' && currentRoom) {
+      const hsHits = raycaster.intersectObjects(currentRoom.hotspotMeshes, false)
+      if (hsHits.length > 0) {
+        const hs = currentRoom.hotspots.find(h => h.id === hsHits[0].object.userData.hotspotId)
+        if (hs) {
+          if (Math.hypot(intHeroX - hs.x, intHeroZ - hs.z) <= hs.radius) { nearHotspot = hs; triggerPortalOrHotspot() }
+          else { const p = currentRoom.findPath(intHeroX, intHeroZ, hs.x, hs.z); if (p) { intPath = p; pendingHotspot = hs; followCam = true } }
+          return
+        }
+      }
+      const fHits = raycaster.intersectObjects(currentRoom.clickableMeshes, false)
+      if (fHits.length > 0) {
+        const p = currentRoom.findPath(intHeroX, intHeroZ, fHits[0].point.x, fHits[0].point.z)
+        if (p) { intPath = p; pendingHotspot = null; followCam = true; pingRipple(currentRoom.scene, fHits[0].point) }
+      }
+    } else if (activeMode === 'pingjiang_street') {
+      const pHits = raycaster.intersectObjects(pj.pjPortalMeshes, false)
+      if (pHits.length > 0) {
+        const portal = pj.pjPortals.find(p => p.id === pHits[0].object.userData.portalId)
+        if (portal) {
+          if (Math.hypot(pj.pjHero.group.position.x - portal.x, pj.pjHero.group.position.z - portal.z) <= 1.68) { nearPortal = portal; triggerPortalOrHotspot() }
+          else { const p = navPJ.findPathUV(heroU, heroV, portal.u, portal.v); if (p) { pjPath = p; pendingPortalId = portal.id; followCam = true } }
+          return
+        }
+      }
+      const hits = raycaster.intersectObjects(pj.pjClickable, false)
+      if (hits.length > 0) {
+        const uv = navPJ.worldToUV(hits[0].point.x, hits[0].point.z)
+        const p = navPJ.findPathUV(heroU, heroV, uv.u, uv.v)
+        if (p) { pjPath = p; pendingPortalId = null; followCam = true; pingRipple(pj.pjScene, hits[0].point) }
+      }
+    } else if (activeMode === 'east_promenade') {
+      const pHits = raycaster.intersectObjects(eastSlice.portalMeshes, false)
+      if (pHits.length > 0) {
+        const portal = eastSlice.portals.find(p => p.id === pHits[0].object.userData.portalId)
+        if (portal) {
+          if (Math.hypot(eastHeroX - portal.x, eastHeroZ - portal.z) <= portal.radius) { nearPortal = portal; triggerPortalOrHotspot() }
+          else { eastTarget = { x: portal.x, z: portal.z, portalId: portal.id }; followCam = true }
+          return
+        }
+      }
+      const hits = raycaster.intersectObjects(eastSlice.clickableMeshes, false)
+      if (hits.length > 0) {
+        const cl = eastSlice.clampWalk(hits[0].point.x, hits[0].point.z, eastHeroX, eastHeroZ)
+        eastTarget = { x: cl.x, z: cl.z, portalId: null }; followCam = true; pingRipple(eastSlice.scene, { x: cl.x, y: 0.01, z: cl.z }, 0x66c6cc)
       }
     }
   })
-  function resize(){
-    stopKeys()
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
-    renderer.setSize(innerWidth,innerHeight,false)
-    resetGesture()
-    const next=innerWidth/innerHeight
-    if(selected){
-      previous=resizeView(previous,s,aspect,next)
-      view.span=innerWidth<680?13:23
-    }else view=resizeView(view,s,aspect,next)
-    aspect=next
-    frame()
+
+  const SEQ = [0, 1, 0, 2]
+  function stepSimulation(dt) {
+    simTime += dt; if (ripTimer > 0) { ripTimer = Math.max(0, ripTimer - dt); const k = 1 - ripTimer / 0.42; ripMesh.scale.setScalar(0.55 + k * 1.35); ripMat.opacity = (1 - k) * 0.78 } else ripMat.opacity = 0
+    if (toastTimer > 0 && (toastTimer -= dt) <= 0) $('hud-toast').classList.remove('show')
+    $('hud-controls-tip').parentElement.classList.toggle('faded', simTime > 6.5 || overlay.isOpen() || !$('door-prompt').hidden)
+    if (tastingTimer > 0 && (tastingTimer -= dt) <= 0) $('tasting-bubble').hidden = true
+
+    if (activeMode === 'macro_transit' && transitAnim && macroStage) {
+      transitAnim.elapsed += dt
+      const t = Math.min(1, transitAnim.elapsed / transitAnim.duration)
+      const ease = t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2
+      const cx = transitAnim.fromX + (transitAnim.toX - transitAnim.fromX) * ease
+      const cz = transitAnim.fromZ + (transitAnim.toZ - transitAnim.fromZ) * ease
+      const aspect = window.innerWidth / Math.max(1, window.innerHeight)
+      const halfH = transitAnim.peekOnly ? 44 : 32, halfW = halfH * aspect
+      Object.assign(macroStage.camera, { left: -halfW, right: halfW, top: halfH, bottom: -halfH })
+      macroStage.camera.updateProjectionMatrix()
+      macroStage.camera.position.set(cx - 58, 76, cz + 68)
+      macroStage.camera.lookAt(cx, 0, cz)
+      followShadow(macroStage.sun, { x: cx, z: cz }, halfW * 2, renderer, true)
+      if (t >= 1 && !transitAnim.peekOnly) finishMacroTransit()
+      return
+    }
+
+    let inF = 0, inR = 0
+    if (!overlay.isOpen()) {
+      if (keys.has('KeyW') || keys.has('ArrowUp')) inF += 1
+      if (keys.has('KeyS') || keys.has('ArrowDown')) inF -= 1
+      if (keys.has('KeyD') || keys.has('ArrowRight')) inR += 1
+      if (keys.has('KeyA') || keys.has('ArrowLeft')) inR -= 1
+      if (keys.has('KeyQ')) goalYaw = wrapPi(goalYaw + 1.65 * dt)
+      if (keys.has('KeyR')) goalYaw = wrapPi(goalYaw - 1.65 * dt)
+    }
+    const camK = 1 - Math.exp(-dt * 14); camYaw = wrapPi(camYaw + wrapPi(goalYaw - camYaw) * camK); camElev += (goalElev - camElev) * camK; camDist += (goalDist - camDist) * camK
+    const sprint = keys.has('ShiftLeft') || keys.has('ShiftRight')
+
+    if (activeMode === 'interior' && currentRoom) {
+      let mx = 0, mz = 0
+      const SPD = sprint ? 3.65 : 2.80
+      if (inF !== 0 || inR !== 0) {
+        intPath = []; pendingHotspot = null; followCam = true
+        const vx = -Math.sin(camYaw) * inF + Math.cos(camYaw) * inR
+        const vz = -Math.cos(camYaw) * inF - Math.sin(camYaw) * inR
+        const L = Math.hypot(vx, vz) || 1
+        const cl = currentRoom.clampWalk(intHeroX + (vx / L) * SPD * dt, intHeroZ + (vz / L) * SPD * dt, intHeroX, intHeroZ)
+        mx = cl.x - intHeroX; mz = cl.z - intHeroZ; intHeroX = cl.x; intHeroZ = cl.z
+      } else if (intPath.length > 0) {
+        const wp = intPath[0], dx = wp.x - intHeroX, dz = wp.z - intHeroZ, dist = Math.hypot(dx, dz), step = SPD * dt
+        if (dist <= step) { mx = dx; mz = dz; intHeroX = wp.x; intHeroZ = wp.z; intPath.shift() }
+        else { mx = (dx / dist) * step; mz = (dz / dist) * step; intHeroX += mx; intHeroZ += mz }
+        if (intPath.length === 0) {
+          if (pendingHotspot) { nearHotspot = pendingHotspot; pendingHotspot = null; triggerPortalOrHotspot() }
+          else if (onArriveCallback) { const fn = onArriveCallback; onArriveCallback = null; fn() }
+        }
+      }
+      currentRoom.heroActor.group.position.set(intHeroX, 0, intHeroZ)
+      const sd = Math.hypot(mx, mz)
+      if (sd > 1e-4) {
+        currentRoom.heroActor.facingYaw = Math.atan2(mx, mz)
+        walkAccum += sd
+        currentRoom.heroActor.setAnimFrame(SEQ[Math.floor(walkAccum / 0.24) % 4])
+      } else currentRoom.heroActor.setAnimFrame(0)
+
+      let best = null, bestD = Infinity
+      for (const hs of currentRoom.hotspots) {
+        const d = Math.hypot(intHeroX - hs.x, intHeroZ - hs.z)
+        if (d <= hs.radius && d < bestD) { best = hs; bestD = d }
+      }
+      if (best !== nearHotspot) { nearHotspot = best; refreshHUD() }
+      if (followCam) {
+        const wantY = overlay.isOpen() ? 0.58 : 1.06
+        camTarget.x += (THREE.MathUtils.clamp(intHeroX * 0.45, -1.6, 1.6) - camTarget.x) * Math.min(1, dt * 7)
+        camTarget.y += (wantY - camTarget.y) * Math.min(1, dt * 8)
+        camTarget.z += (THREE.MathUtils.clamp(intHeroZ * 0.38 - 0.68, -1.45, 0.55) - camTarget.z) * Math.min(1, dt * 7.5)
+      }
+      syncPerspCamera(dt); currentRoom.update(dt, simTime, camYaw, camElev)
+      return
+    }
+
+    if (activeMode === 'east_promenade') {
+      let mx = 0, mz = 0
+      const SPD = sprint ? 4.65 : 3.45
+      if (inF !== 0 || inR !== 0) {
+        eastTarget = null; followCam = true
+        const vx = -Math.sin(camYaw) * inF + Math.cos(camYaw) * inR
+        const vz = -Math.cos(camYaw) * inF - Math.sin(camYaw) * inR
+        const L = Math.hypot(vx, vz) || 1
+        const cl = eastSlice.clampWalk(eastHeroX + (vx / L) * SPD * dt, eastHeroZ + (vz / L) * SPD * dt, eastHeroX, eastHeroZ)
+        mx = cl.x - eastHeroX; mz = cl.z - eastHeroZ; eastHeroX = cl.x; eastHeroZ = cl.z
+      } else if (eastTarget) {
+        const dx = eastTarget.x - eastHeroX, dz = eastTarget.z - eastHeroZ, dist = Math.hypot(dx, dz), step = SPD * dt
+        if (dist <= step) {
+          mx = dx; mz = dz; eastHeroX = eastTarget.x; eastHeroZ = eastTarget.z
+          const pid = eastTarget.portalId; eastTarget = null
+          if (pid) { nearPortal = eastSlice.portals.find(p => p.id === pid) || null; triggerPortalOrHotspot() }
+        } else {
+          const cl = eastSlice.clampWalk(eastHeroX + (dx / dist) * step, eastHeroZ + (dz / dist) * step, eastHeroX, eastHeroZ)
+          mx = cl.x - eastHeroX; mz = cl.z - eastHeroZ; eastHeroX = cl.x; eastHeroZ = cl.z
+          if (Math.hypot(mx, mz) < 1e-4) eastTarget = null
+        }
+      }
+      eastSlice.heroActor.group.position.set(eastHeroX, 0, eastHeroZ)
+      const sd = Math.hypot(mx, mz)
+      if (sd > 1e-4) {
+        eastSlice.heroActor.facingYaw = Math.atan2(mx, mz); walkAccum += sd
+        eastSlice.heroActor.setAnimFrame(SEQ[Math.floor(walkAccum / 0.28) % 4])
+      } else eastSlice.heroActor.setAnimFrame(0)
+
+      let best = null, bestD = Infinity
+      for (const p of eastSlice.portals) {
+        const d = Math.hypot(eastHeroX - p.x, eastHeroZ - p.z)
+        if (d <= p.radius && d < bestD) { best = p; bestD = d }
+      }
+      if (best !== nearPortal) { nearPortal = best; refreshHUD() }
+      if (followCam) {
+        if (goalElev < 0.08) { goalElev = 0.22; goalDist = Math.min(goalDist, 12.2) }
+        camTarget.x += (eastHeroX - camTarget.x) * Math.min(1, dt * 6.5)
+        camTarget.y += (1.45 - camTarget.y) * Math.min(1, dt * 6.5)
+        camTarget.z += (eastHeroZ - 1.4 - camTarget.z) * Math.min(1, dt * 6.5)
+      }
+      syncPerspCamera(dt); eastSlice.update(simTime, camYaw, camElev)
+      return
+    }
+
+    let mx = 0, mz = 0
+    const SPD = sprint ? 4.35 : 3.15
+    if (inF !== 0 || inR !== 0) {
+      pjPath = []; pendingPortalId = null; followCam = true
+      const vx = -Math.sin(camYaw) * inF + Math.cos(camYaw) * inR
+      const vz = -Math.cos(camYaw) * inF - Math.sin(camYaw) * inR
+      const L = Math.hypot(vx, vz) || 1
+      const curW = navPJ.uvToWorld(heroU, heroV)
+      const cand = navPJ.worldToUV(curW.x + (vx / L) * SPD * dt, curW.z + (vz / L) * SPD * dt)
+      if (navPJ.isWalkableUV(cand.u, cand.v) && Math.abs(navPJ.sampleNavY(cand.u, cand.v) - heroY) <= 0.25) {
+        mx = (vx / L) * SPD * dt; mz = (vz / L) * SPD * dt; heroU = cand.u; heroV = cand.v
+      }
+    } else if (pjPath.length > 0) {
+      const curW = navPJ.uvToWorld(heroU, heroV), wp = pjPath[0], wpW = navPJ.uvToWorld(wp.u, wp.v)
+      const dx = wpW.x - curW.x, dz = wpW.z - curW.z, dist = Math.hypot(dx, dz), step = SPD * dt
+      if (dist <= step) { mx = dx; mz = dz; heroU = wp.u; heroV = wp.v; pjPath.shift() }
+      else {
+        mx = (dx / dist) * step; mz = (dz / dist) * step
+        const nuv = navPJ.worldToUV(curW.x + mx, curW.z + mz); heroU = nuv.u; heroV = nuv.v
+      }
+      if (pjPath.length === 0 && pendingPortalId) {
+        const pid = pendingPortalId; pendingPortalId = null
+        nearPortal = pj.pjPortals.find(p => p.id === pid) || null
+        if (nearPortal) triggerPortalOrHotspot()
+      }
+    }
+    syncPjHero()
+    const sd = Math.hypot(mx, mz)
+    if (sd > 1e-4) {
+      pj.pjHero.facingYaw = Math.atan2(mx, mz); walkAccum += sd
+      pj.pjHero.setAnimFrame(SEQ[Math.floor(walkAccum / 0.22) % 4])
+      state = applyWalkStep(state, sd); followPjSun(true)
+    } else pj.pjHero.setAnimFrame(0)
+
+    let bestP = null, bestD = Infinity
+    for (const p of pj.pjPortals) {
+      const d = Math.hypot(pj.pjHero.group.position.x - p.x, pj.pjHero.group.position.z - p.z)
+      if (d <= 1.68 && d < bestD) { bestP = p; bestD = d }
+    }
+    if (bestP !== nearPortal) { nearPortal = bestP; refreshHUD() }
+    if (followCam) {
+      const hp = pj.pjHero.group.position
+      camTarget.x += (hp.x - camTarget.x) * Math.min(1, dt * 7.5)
+      camTarget.y += (hp.y + 0.72 - camTarget.y) * Math.min(1, dt * 7.5)
+      camTarget.z += (hp.z - camTarget.z) * Math.min(1, dt * 7.5)
+    }
+    syncPerspCamera(dt)
+    pj.pjHero.updateView(camYaw, camElev)
+    pj.pjNpcs.forEach(n => {
+      if (n.kind === 'boatman') n.group.position.y = n.basePos.y + Math.sin(simTime * 1.6 + n.bobPhase) * 0.012
+      n.updateView(camYaw, camElev)
+    })
+    pj.pjPortals.forEach((p, i) => {
+      const sc = 0.92 + 0.09 * Math.sin(simTime * 3 + i)
+      p.ring.scale.set(sc, 1, sc)
+    })
   }
-  window.addEventListener('resize',resize)
-  showState();resize()
+
+  function renderFrame() {
+    if (activeMode === 'macro_transit' && macroStage) renderer.render(macroStage.scene, macroStage.camera)
+    else if (activeMode === 'interior' && currentRoom) renderer.render(currentRoom.scene, perspCam)
+    else if (activeMode === 'east_promenade') renderer.render(eastSlice.scene, perspCam)
+    else renderer.render(pj.pjScene, perspCam)
+  }
+
+  window.addEventListener('resize', () => {
+    perspCam.aspect = window.innerWidth / Math.max(1, window.innerHeight)
+    perspCam.updateProjectionMatrix()
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.85))
+    renderer.setSize(window.innerWidth, window.innerHeight, false)
+    renderFrame()
+  })
+
+  syncWorldMutations3D(); syncLightingForPeriod(); refreshHUD()
+  $('boot-splash').hidden = true
+
+  let prevTs = performance.now()
+  function loop(ts) {
+    const dt = Math.min(0.05, Math.max(0.001, (ts - prevTs) / 1000))
+    prevTs = ts
+    stepSimulation(dt); renderFrame()
+    requestAnimationFrame(loop)
+  }
+  renderFrame()
+  requestAnimationFrame(loop)
+
+  window.__TSSZ__ = {
+    tier: TIER,
+    getState: () => ({
+      ...state,
+      activeMode,
+      currentSpaceId,
+      lang: getLang(),
+      canvasCount: document.querySelectorAll('canvas#stage-canvas').length,
+      totalCanvases: document.querySelectorAll('canvas').length,
+      westPortalCount: pj.pjPortals.length,
+      eastPortalCount: eastSlice.portals.length
+    }),
+    enterSpace,
+    exitSpace,
+    rideMetro: toEast => startMacroTransit(toEast ? 'east_promenade' : 'pingjiang_street'),
+    finishMetroNow: finishMacroTransit,
+    setLang,
+    advanceMinutes: mins => commitState(advanceWorldTime(state, mins)),
+    openDrama: (spaceId, hsId) => overlay.openSpatialDrama(spaceId, hsId),
+    openAlmanac: () => overlay.openAlmanacModal(),
+    closeModal: () => overlay.close(),
+    setCleanMode: on => { $('app-shell').classList.toggle('clean-scenic', Boolean(on)) },
+    projectWorld: (x, y, z) => {
+      const v = new THREE.Vector3(x, y, z).project(perspCam)
+      return { nx: (v.x + 1) * 0.5, ny: (1 - v.y) * 0.5, z: v.z }
+    },
+    toggleDirectory: open => {
+      directoryOpen = typeof open === 'boolean' ? open : !directoryOpen
+      rebuildSpaceStrip()
+      return directoryOpen
+    },
+    getCameraDiag: () => {
+      const rc = new THREE.Raycaster()
+      const a = perspCam.position.clone(), b = camTarget.clone()
+      const d = b.clone().sub(a), len = d.length()
+      let hits = 0
+      if (activeMode === 'pingjiang_street' && len > 0.25) {
+        rc.set(a, d.clone().divideScalar(len)); rc.near = 0.05; rc.far = len - 0.18
+        hits += rc.intersectObjects(pj.pjClickable, true).filter(h => h.point.y >= b.y - 0.10 && !h.object?.userData?.noOcclude).length
+        rc.set(b, d.clone().divideScalar(-len)); rc.near = 0.18; rc.far = len - 0.05
+        hits += rc.intersectObjects(pj.pjClickable, true).filter(h => h.point.y >= b.y - 0.10 && !h.object?.userData?.noOcclude).length
+      }
+      return {
+        mode: activeMode,
+        directoryOpen,
+        heroUV: { u: Number(heroU.toFixed(2)), v: Number(heroV.toFixed(2)) },
+        heroPos: pj.pjHero.group.position.toArray().map(n => Number(n.toFixed(3))),
+        camPos: a.toArray().map(n => Number(n.toFixed(3))),
+        camTarget: b.toArray().map(n => Number(n.toFixed(3))),
+        yaw: Number(camYaw.toFixed(3)),
+        elev: Number(camElev.toFixed(3)),
+        wantDist: Number(camDist.toFixed(3)),
+        actualDist: Number(len.toFixed(3)),
+        losBlocked: hits > 0,
+        hitCount: hits,
+        streetSignCount: (pj.streetSignage?.entries?.length || 0) + 2
+      }
+    },
+    setCamera: ({ yaw, elev, dist, target, raw = false } = {}) => {
+      followCam = false; bypassRig = Boolean(raw)
+      if (typeof yaw === 'number') camYaw = goalYaw = yaw
+      if (typeof elev === 'number') camElev = goalElev = elev
+      if (typeof dist === 'number') camDist = goalDist = dist
+      if (Array.isArray(target) && target.length === 3) camTarget.set(target[0], target[1], target[2])
+      syncPerspCamera(0.016, true)
+      bypassRig = false
+      renderFrame()
+    },
+    aimStreetPlaqueClear: () => {
+      const p = pj.streetLeasePlaque.position
+      const pYaw = pj.streetLeasePlaque.rotation.y || 1.50
+      const pFront = new THREE.Vector3(p.x + Math.sin(pYaw) * 0.24, p.y - 0.08, p.z + Math.cos(pYaw) * 0.24)
+      const puv = navPJ.worldToUV(p.x, p.z)
+      const rc = new THREE.Raycaster()
+      const clearTo = (a, b) => {
+        const dir = b.clone().sub(a), len = dir.length()
+        rc.set(a, dir.normalize()); rc.far = Math.max(0.1, len - 0.30)
+        return rc.intersectObjects(pj.pjClickable, true).length === 0
+      }
+      let best = null, bestScore = -1e9
+      for (const dv of [7.0, 8.0, 6.0, 9.0, 5.0, -7.0, -8.5, -10.0]) {
+        const sgn = Math.sign(dv)
+        const vistaW = navPJ.uvToWorld(-0.4, puv.v - sgn * 26)
+        const vistaPt = new THREE.Vector3(vistaW.x, 1.95, vistaW.z)
+        const midW = navPJ.uvToWorld(0.1, puv.v - sgn * 10)
+        const midPt = new THREE.Vector3(midW.x, 1.45, midW.z)
+        for (const cu of [0.9, 1.2, 0.5, 0.1, -0.3]) {
+          const cv = puv.v + dv
+          if (!navPJ.isWalkableUV(cu, cv)) continue
+          const cw = navPJ.uvToWorld(cu, cv)
+          const cp = new THREE.Vector3(cw.x, navPJ.sampleNavY(cu, cv) + 1.26, cw.z)
+          if (!clearTo(cp, pFront) || !clearTo(cp, midPt)) continue
+          for (const wPlaque of [0.76, 0.68, 0.82, 0.60]) {
+            const wV = 1 - wPlaque
+            const tgt = new THREE.Vector3(p.x * wPlaque + vistaPt.x * wV, 1.62, p.z * wPlaque + vistaPt.z * wV)
+            const dx = cp.x - tgt.x, dy = cp.y - tgt.y, dz = cp.z - tgt.z
+            const dist = Math.hypot(dx, dy, dz)
+            const elev = Math.asin(THREE.MathUtils.clamp(dy / Math.max(0.1, dist), -0.5, 0.5))
+            const yaw = Math.atan2(dx, dz)
+            followCam = false; camYaw = yaw; camElev = elev; camDist = dist
+            camTarget.copy(tgt); syncPerspCamera()
+            const pr = new THREE.Vector3(p.x, p.y, p.z).project(perspCam)
+            const vr = vistaPt.clone().project(perspCam)
+            const nx = (pr.x + 1) * 0.5, ny = (1 - pr.y) * 0.5
+            const vnx = (vr.x + 1) * 0.5, vny = (1 - vr.y) * 0.5
+            if (nx < 0.22 || nx > 0.78 || ny < 0.18 || ny > 0.62 || pr.z >= 1) continue
+            if (vnx < 0.18 || vnx > 0.82 || vny < 0.20 || vny > 0.74 || vr.z >= 1) continue
+            const sep = Math.abs(nx - vnx)
+            const score = 100 + (dv > 0 ? 45 : 0) - Math.abs(sep - 0.36) * 40 - Math.abs(nx - 0.62) * 32 - Math.abs(ny - 0.36) * 24
+            if (score > bestScore) {
+              bestScore = score
+              best = { yaw: Number(yaw.toFixed(4)), elev: Number(elev.toFixed(4)), dist: Number(dist.toFixed(3)), target: [Number(tgt.x.toFixed(3)), Number(tgt.y.toFixed(3)), Number(tgt.z.toFixed(3))] }
+            }
+          }
+        }
+      }
+      if (!best) {
+        best = { yaw: 2.87, elev: -0.04, dist: 5.25, target: [p.x + 0.28, 1.61, p.z + 2.15] }
+      }
+      followCam = false; camYaw = best.yaw; camElev = best.elev; camDist = best.dist
+      camTarget.set(best.target[0], best.target[1], best.target[2])
+      syncPerspCamera(0.016, true); renderFrame()
+      return best
+    },
+    resetFresh: (cashOverride = 180) => {
+      overlay.close(); directoryOpen = false
+      const fresh = { ...createInitialWorldState({ origin: state.origin, tier: TIER }), cash: cashOverride }
+      activeMode = 'pingjiang_street'; currentSpaceId = null; currentRoom = null
+      heroU = pj.startCell.u; heroV = pj.startCell.v; syncPjHero()
+      snapCam(-0.145, 0.22, 4.15); followCam = true
+      camTarget.copy(pj.pjHero.group.position).add(new THREE.Vector3(0, 0.72, 0))
+      syncPerspCamera(0.016, true); followPjSun(true)
+      commitState(fresh)
+    },
+    focusNamed3D: (name, { yaw = 0, elev = 0.22, dist = 3.8 } = {}) => {
+      const sc = activeMode === 'interior' && currentRoom ? currentRoom.scene : activeMode === 'east_promenade' ? eastSlice.scene : pj.pjScene
+      const obj = sc?.getObjectByName?.(name)
+      if (!obj) return false
+      const box = new THREE.Box3().setFromObject(obj)
+      const ctr = box.isEmpty() ? obj.getWorldPosition(new THREE.Vector3()) : box.getCenter(new THREE.Vector3())
+      followCam = false; camYaw = goalYaw = yaw; camElev = goalElev = elev; camDist = goalDist = dist
+      camTarget.copy(ctr); syncPerspCamera(0.016, true); renderFrame()
+      return ctr.toArray().map(n => Number(n.toFixed(3)))
+    },
+    inspect3D: () => {
+      const rsc = currentRoom?.scene
+      const vis = nm => Boolean(rsc?.getObjectByName?.(nm)?.visible)
+      const fanLeaf = rsc?.getObjectByName?.('display_fan_leaf')
+      return {
+        streetLeaseLanterns: Boolean(pj.streetLeaseLanterns?.visible),
+        eastPromenadeStele: Boolean(eastSlice.scene.getObjectByName('east_promenade_exhibit_stele')?.visible),
+        roomId: currentSpaceId,
+        fanLeafHasTex: Boolean(fanLeaf?.material?.map),
+        celadonPaperweight: vis('lease_celadon_paperweight'),
+        clayPipa: vis('lease_clay_pipa'),
+        interiorLanterns: vis('lease_interior_lanterns'),
+        curioScroll: vis('curio_double_scroll_group'),
+        boatLotus: vis('waterway_lotus_bow_group'),
+        eastSilkScreen: vis('east_gallery_silk_screen_group')
+      }
+    }
+  }
+  mountTourDirector(window.__TSSZ__)
 }
-try{boot()}catch(error){message('场景未能加载，请用支持 WebGL 2 的浏览器打开。');console.error(error)}
+
+boot().catch(err => {
+  console.error(err)
+  const b = $('error-banner')
+  if (b) { b.hidden = false; b.textContent = '场景初始化异常：' + (err?.message || err) }
+})

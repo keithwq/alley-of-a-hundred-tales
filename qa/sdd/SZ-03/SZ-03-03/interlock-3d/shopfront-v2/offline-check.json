@@ -1,0 +1,167 @@
+{
+  "offline": true,
+  "externalRequests": [],
+  "frames": [
+    {
+      "view": "overview",
+      "width": 1536,
+      "height": 1024,
+      "tones": 232,
+      "signature": 477792980,
+      "fits": true,
+      "file": "01-interlock-overview.jpg",
+      "bytes": 572892
+    },
+    {
+      "view": "archway",
+      "width": 1536,
+      "height": 1024,
+      "tones": 195,
+      "signature": 2882676637,
+      "fits": true,
+      "file": "02-archway-narrow-canyon.jpg",
+      "bytes": 363348
+    },
+    {
+      "view": "west_thin",
+      "width": 1536,
+      "height": 1024,
+      "tones": 203,
+      "signature": 482729747,
+      "fits": true,
+      "file": "03-west-thin-row-and-dock.jpg",
+      "bytes": 541223
+    },
+    {
+      "view": "e5_pocket",
+      "width": 1536,
+      "height": 1024,
+      "tones": 171,
+      "signature": 2238824209,
+      "fits": true,
+      "file": "04-e5-street-pocket-view.jpg",
+      "bytes": 467490
+    },
+    {
+      "view": "e5_anatomy",
+      "width": 1536,
+      "height": 1024,
+      "tones": 192,
+      "signature": 1123117586,
+      "fits": true,
+      "file": "05-e5-interlock-anatomy.jpg",
+      "bytes": 432899
+    },
+    {
+      "view": "e5_well_zoom",
+      "width": 1536,
+      "height": 1024,
+      "tones": 160,
+      "signature": 1680402323,
+      "fits": true,
+      "file": "06-e5-platform-and-well-zoom.jpg",
+      "bytes": 325882
+    },
+    {
+      "view": "garden_guojielou",
+      "width": 1536,
+      "height": 1024,
+      "tones": 207,
+      "signature": 2701992903,
+      "fits": true,
+      "file": "07-garden-beinong-guojielou.jpg",
+      "bytes": 488270
+    },
+    {
+      "view": "qilin_plaza",
+      "width": 1536,
+      "height": 1024,
+      "tones": 227,
+      "signature": 3402589468,
+      "fits": true,
+      "file": "08-qilin-plaza-waterside.jpg",
+      "bytes": 436733
+    },
+    {
+      "view": "W2a",
+      "width": 1536,
+      "height": 1024,
+      "tones": 76,
+      "signature": 3745193682,
+      "fits": true,
+      "file": "details/W2a.jpg",
+      "bytes": 163950
+    },
+    {
+      "view": "W2b_ter",
+      "width": 1536,
+      "height": 1024,
+      "tones": 90,
+      "signature": 738406237,
+      "fits": true,
+      "file": "details/W2b_ter.jpg",
+      "bytes": 127829
+    },
+    {
+      "view": "W5_main",
+      "width": 1536,
+      "height": 1024,
+      "tones": 83,
+      "signature": 2910616371,
+      "fits": true,
+      "file": "details/W5_main.jpg",
+      "bytes": 185627
+    },
+    {
+      "view": "E4_cheek",
+      "width": 1536,
+      "height": 1024,
+      "tones": 101,
+      "signature": 2863262794,
+      "fits": true,
+      "file": "details/E4_cheek.jpg",
+      "bytes": 203404
+    },
+    {
+      "view": "E5_front",
+      "width": 1536,
+      "height": 1024,
+      "tones": 125,
+      "signature": 3009404160,
+      "fits": true,
+      "file": "details/E5_front.jpg",
+      "bytes": 216881
+    },
+    {
+      "view": "west_row",
+      "width": 1536,
+      "height": 1024,
+      "tones": 198,
+      "signature": 926369770,
+      "fits": true,
+      "file": "details/west_row.jpg",
+      "bytes": 347683
+    },
+    {
+      "view": "E5_front",
+      "width": 390,
+      "height": 844,
+      "tones": 167,
+      "signature": 2115184353,
+      "fits": true,
+      "file": "details/390-E5_front.jpg",
+      "bytes": 69000
+    },
+    {
+      "view": "W2a",
+      "width": 844,
+      "height": 390,
+      "tones": 75,
+      "signature": 610441579,
+      "fits": true,
+      "file": "details/844-W2a.jpg",
+      "bytes": 42680
+    }
+  ],
+  "errors": []
+}

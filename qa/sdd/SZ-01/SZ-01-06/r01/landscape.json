@@ -1,0 +1,386 @@
+{
+  "label": "landscape",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "touch": true,
+  "fixture": {
+    "version": 1,
+    "birth": "huxi",
+    "city": "suzhou",
+    "choices": []
+  },
+  "clock": "Playwright fastForward",
+  "denied": false,
+  "operations": [
+    [
+      "tap",
+      "#places"
+    ],
+    [
+      "tap",
+      "[data-id=\"garden\"]"
+    ],
+    [
+      "tap",
+      "#act"
+    ],
+    [
+      "fastForward",
+      32
+    ],
+    [
+      "fastForward",
+      1600
+    ],
+    [
+      "tap",
+      "#spin"
+    ],
+    [
+      "fastForward",
+      320
+    ],
+    [
+      "reload"
+    ],
+    [
+      "fastForward",
+      7000
+    ],
+    [
+      "reload"
+    ],
+    [
+      "fastForward",
+      7000
+    ]
+  ],
+  "snapshots": [
+    {
+      "name": "open",
+      "x": 16,
+      "z": 7.58,
+      "travel": false,
+      "follow": false,
+      "view": [
+        16,
+        0.8,
+        7.58,
+        26,
+        9,
+        45
+      ],
+      "location": "出生地 · 湖西公寓",
+      "note": "重生18岁之我在苏州 那年我没去面试，也没回阿禾的信。重来一次，三天后要交 30 币房租。 去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 08:00",
+      "stats": "36 币 精力 90 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "huxi",
+        "city": "suzhou",
+        "choices": []
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "preview",
+      "x": 16,
+      "z": 7.58,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -8,
+        0.8,
+        -14,
+        23,
+        14,
+        38
+      ],
+      "location": "出生地 · 湖西公寓",
+      "note": "重生18岁之我在苏州那年我没去面试，也没回阿禾的信。重来一次，三天后要交 30 币房租。去园林写生，或到平江路找阿禾",
+      "clock": "第 1 天 08:00",
+      "stats": "36 币 精力 90 画艺 0",
+      "save": {
+        "version": 1,
+        "birth": "huxi",
+        "city": "suzhou",
+        "choices": []
+      },
+      "detail": "× 园林 · 写生 风掠过花窗，把一整面墙吹成了流动的画。 54 分钟 · 公寓步道 → 园区接驳 → 相门桥 → 干将东路 → 平江路 → 众安桥 → 悬桥巷 → 临顿路 → 园林支路 到达 08:54 结束 10:34 -8 币 精力 -18 画艺 +1 画一扇窗",
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "start",
+      "x": 16,
+      "z": 7.58,
+      "travel": true,
+      "follow": true,
+      "view": [
+        16,
+        0.8,
+        7.58,
+        26,
+        14,
+        39
+      ],
+      "location": "跟随中 · 前往园林",
+      "note": "前往园林 公寓步道 → 园区接驳 → 相门桥 → 干将东路 → 平江路 → 众安桥 → 悬桥巷 → 临顿路 → 园林支路 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 10:34",
+      "stats": "28 币 精力 72 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "huxi",
+        "city": "suzhou",
+        "choices": [
+          "garden"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": {
+        "before": {
+          "version": 1,
+          "birth": "huxi",
+          "city": "suzhou",
+          "choices": []
+        },
+        "after": {
+          "version": 1,
+          "birth": "huxi",
+          "city": "suzhou",
+          "choices": [
+            "garden"
+          ]
+        }
+      }
+    },
+    {
+      "name": "mid",
+      "x": 4.532,
+      "z": 10,
+      "travel": true,
+      "follow": true,
+      "view": [
+        4.532,
+        0.8,
+        10,
+        26,
+        14,
+        39
+      ],
+      "location": "跟随中 · 前往园林",
+      "note": "前往园林 公寓步道 → 园区接驳 → 相门桥 → 干将东路 → 平江路 → 众安桥 → 悬桥巷 → 临顿路 → 园林支路 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 10:34",
+      "stats": "28 币 精力 72 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "huxi",
+        "city": "suzhou",
+        "choices": [
+          "garden"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "orbit",
+      "x": 4.532,
+      "z": 10,
+      "travel": true,
+      "follow": false,
+      "view": [
+        4.532,
+        0.8,
+        10,
+        26,
+        74,
+        39
+      ],
+      "location": "",
+      "note": "前往园林 公寓步道 → 园区接驳 → 相门桥 → 干将东路 → 平江路 → 众安桥 → 悬桥巷 → 临顿路 → 园林支路 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 10:34",
+      "stats": "28 币 精力 72 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "huxi",
+        "city": "suzhou",
+        "choices": [
+          "garden"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "before-reload",
+      "x": 1.7543999999999986,
+      "z": 10,
+      "travel": true,
+      "follow": false,
+      "view": [
+        4.532,
+        0.8,
+        10,
+        26,
+        74,
+        39
+      ],
+      "location": "",
+      "note": "前往园林 公寓步道 → 园区接驳 → 相门桥 → 干将东路 → 平江路 → 众安桥 → 悬桥巷 → 临顿路 → 园林支路 途中可以自由看城，点定位回到身边",
+      "clock": "第 1 天 10:34",
+      "stats": "28 币 精力 72 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "huxi",
+        "city": "suzhou",
+        "choices": [
+          "garden"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "reload-1",
+      "x": -8,
+      "z": -12,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -8,
+        0.8,
+        -12,
+        26,
+        14,
+        39
+      ],
+      "location": "我的位置 · 园林",
+      "note": "园林 · 写生 画下花窗外斜斜的柳枝。第一张作品有了。 带着画稿，去东方之门面试",
+      "clock": "第 1 天 10:34",
+      "stats": "28 币 精力 72 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "huxi",
+        "city": "suzhou",
+        "choices": [
+          "garden"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "wait-1",
+      "x": -8,
+      "z": -12,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -8,
+        0.8,
+        -12,
+        26,
+        14,
+        39
+      ],
+      "location": "我的位置 · 园林",
+      "note": "园林 · 写生 画下花窗外斜斜的柳枝。第一张作品有了。 带着画稿，去东方之门面试",
+      "clock": "第 1 天 10:34",
+      "stats": "28 币 精力 72 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "huxi",
+        "city": "suzhou",
+        "choices": [
+          "garden"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "reload-2",
+      "x": -8,
+      "z": -12,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -8,
+        0.8,
+        -12,
+        26,
+        14,
+        39
+      ],
+      "location": "我的位置 · 园林",
+      "note": "园林 · 写生 画下花窗外斜斜的柳枝。第一张作品有了。 带着画稿，去东方之门面试",
+      "clock": "第 1 天 10:34",
+      "stats": "28 币 精力 72 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "huxi",
+        "city": "suzhou",
+        "choices": [
+          "garden"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    },
+    {
+      "name": "wait-2",
+      "x": -8,
+      "z": -12,
+      "travel": false,
+      "follow": false,
+      "view": [
+        -8,
+        0.8,
+        -12,
+        26,
+        14,
+        39
+      ],
+      "location": "我的位置 · 园林",
+      "note": "园林 · 写生 画下花窗外斜斜的柳枝。第一张作品有了。 带着画稿，去东方之门面试",
+      "clock": "第 1 天 10:34",
+      "stats": "28 币 精力 72 画艺 1",
+      "save": {
+        "version": 1,
+        "birth": "huxi",
+        "city": "suzhou",
+        "choices": [
+          "garden"
+        ]
+      },
+      "detail": null,
+      "paper": null,
+      "error": null,
+      "saveDelta": null
+    }
+  ],
+  "events": [],
+  "errors": [],
+  "network": []
+}

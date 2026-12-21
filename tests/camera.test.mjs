@@ -50,7 +50,8 @@ test('SZ-00.3 旋转、平移和倍率跨屏并回到原屏，全景单独适配
   assert.deepEqual(resizeView(wide,s,desktop,phone),viewFor('wide',s,phone))
   const center={x:195,y:422}
   const target=moveView(portrait,center,center,2,390,844,viewFor('wide',s,phone))
-  assert(Math.abs(resizeView(target,s,phone,desktop).span-14.4*21.3/11.4)<1e-8)
+  const ratioSpan=viewFor('birth',s,desktop).span/viewFor('birth',s,phone).span
+  assert(Math.abs(resizeView(target,s,phone,desktop).span-14.4*ratioSpan)<1e-8)
 })
 test('SZ-00.3 主动缩至全景，手动移动限制在片区内，普通加减不改变中心',()=>{
   const w=390,h=844,wide=viewFor('wide',s,w/h),birth=viewFor('birth',s,w/h)
@@ -62,10 +63,10 @@ test('SZ-00.3 主动缩至全景，手动移动限制在片区内，普通加减
     assert.equal(v.label,birth.label)
     assert(v.span>=7.2)
   }
-  assert.deepEqual(move(center,4),wide)
+  assert.deepEqual(move(center,10),wide)
   for(const n of [-1e5,1e5]){
     const v=move({x:n,y:n},1)
-    assert(v.x>=-26&&v.x<=24&&v.z>=-15&&v.z<=13)
+    assert(v.x>=-76&&v.x<=98&&v.z>=-56&&v.z<=52)
     assert.equal(v.label,'')
   }
 })

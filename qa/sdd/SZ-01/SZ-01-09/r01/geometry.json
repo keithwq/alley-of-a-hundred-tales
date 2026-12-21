@@ -1,0 +1,234 @@
+{
+  "pass": true,
+  "cityInstances": 8635,
+  "stride": 1.28,
+  "components": 6,
+  "mainComponentCells": 67525,
+  "sitesChecked": 9,
+  "counterExamplesChecked": 13,
+  "counterResults": [
+    {
+      "label": "pingjiang-water",
+      "target": [
+        -4,
+        -3
+      ],
+      "landed": [
+        -2.5,
+        -2.875
+      ],
+      "distanceFromTarget": 1.505,
+      "segments": 5
+    },
+    {
+      "label": "moat-water",
+      "target": [
+        7,
+        0
+      ],
+      "landed": [
+        9.125,
+        0
+      ],
+      "distanceFromTarget": 2.125,
+      "segments": 5
+    },
+    {
+      "label": "jinji-lake",
+      "target": [
+        28,
+        4
+      ],
+      "landed": [
+        24.625,
+        4.5
+      ],
+      "distanceFromTarget": 3.412,
+      "segments": 4
+    },
+    {
+      "label": "garden-pond",
+      "target": [
+        -8.14,
+        -14.01
+      ],
+      "landed": [
+        -8.125,
+        -16
+      ],
+      "distanceFromTarget": 1.99,
+      "segments": 3
+    },
+    {
+      "label": "ganjiang-canal",
+      "target": [
+        -10,
+        12
+      ],
+      "landed": [
+        -10,
+        11
+      ],
+      "distanceFromTarget": 1,
+      "segments": 3
+    },
+    {
+      "label": "south-ganjiang-isolated",
+      "target": [
+        -10,
+        14
+      ],
+      "landed": [
+        -10,
+        11
+      ],
+      "distanceFromTarget": 3,
+      "segments": 3
+    },
+    {
+      "label": "shop-house",
+      "target": [
+        -19,
+        -2.25
+      ],
+      "landed": [
+        -19,
+        -3.75
+      ],
+      "distanceFromTarget": 1.5,
+      "segments": 3
+    },
+    {
+      "label": "huxi-tower",
+      "target": [
+        15.5,
+        4.95
+      ],
+      "landed": [
+        13.625,
+        5
+      ],
+      "distanceFromTarget": 1.876,
+      "segments": 5
+    },
+    {
+      "label": "city-wall",
+      "target": [
+        4.45,
+        4.98
+      ],
+      "landed": [
+        3.75,
+        6.625
+      ],
+      "distanceFromTarget": 1.788,
+      "segments": 1
+    },
+    {
+      "label": "oriental-gate",
+      "target": [
+        20,
+        1.65
+      ],
+      "landed": [
+        20,
+        -0.625
+      ],
+      "distanceFromTarget": 2.275,
+      "segments": 6
+    },
+    {
+      "label": "moat-bus",
+      "target": [
+        7,
+        10.36
+      ],
+      "landed": [
+        7,
+        9.5
+      ],
+      "distanceFromTarget": 0.86,
+      "segments": 3
+    },
+    {
+      "label": "ganjiang-bus",
+      "target": [
+        -17,
+        9.76
+      ],
+      "landed": [
+        -17,
+        10.625
+      ],
+      "distanceFromTarget": 0.865,
+      "segments": 7
+    },
+    {
+      "label": "outside-bounds",
+      "target": [
+        -36,
+        0
+      ],
+      "landed": [
+        -30,
+        0
+      ],
+      "distanceFromTarget": 6,
+      "segments": 1
+    }
+  ],
+  "crossCityPathsChecked": 128,
+  "waterViolations": 0,
+  "grounding": {
+    "samples": 65,
+    "hoverFailures": 0,
+    "deepClips": 0,
+    "maxSupportAbsGap": 2.678036778447357e-9,
+    "routes": [
+      {
+        "name": "pingjiang->garden(Zhongan)",
+        "waypoints": 5,
+        "length": 11.4,
+        "maxSupportAbsGap": 2.678036778447357e-9
+      },
+      {
+        "name": "shop->wall(Shouan)",
+        "waypoints": 7,
+        "length": 26.853,
+        "maxSupportAbsGap": 9.826618962982536e-10
+      },
+      {
+        "name": "wall->huxi(Xiangmen)",
+        "waypoints": 5,
+        "length": 14.985,
+        "maxSupportAbsGap": 5.551115123125783e-17
+      },
+      {
+        "name": "huxi->lakeside",
+        "waypoints": 6,
+        "length": 24.882,
+        "maxSupportAbsGap": 1.1129062116310706e-9
+      },
+      {
+        "name": "gusu->studio(Jiqing)",
+        "waypoints": 6,
+        "length": 20.659,
+        "maxSupportAbsGap": 1.0970878372429382e-10
+      }
+    ]
+  },
+  "saveReplay": {
+    "oldSaveCompatible": true,
+    "threeDayInterleavedExact": true,
+    "ending": "纸上的一扇窗",
+    "invalidSavesRejected": [
+      "negative-spent",
+      "zero-spent",
+      "over-energy",
+      "oob-x",
+      "oob-z",
+      "wrong-length",
+      "walk-after-ending"
+    ]
+  }
+}

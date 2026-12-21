@@ -4,10 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "node tools/serve.mjs",
     "build": "node tools/build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "npm test && npm run build && node tools/view-regression.mjs && node tools/orbit.mjs && node tools/desktop.mjs && node tools/browser.mjs",
-    "pack": "node tools/pack.mjs"
+    "qa": "node tools/visual-qa.mjs",
+    "tour": "node tools/tour-drama-butterfly.mjs",
+    "play": "node tools/launch-play.mjs",
+    "check": "npm test && npm run build && node tools/visual-qa.mjs && node tools/view-regression.mjs && node tools/orbit.mjs && node tools/desktop.mjs && node tools/browser.mjs && node tools/travel.mjs output/travel index.html && node tools/follow.mjs output/follow index.html",
+    "pack": "node tools/pack.mjs",
+    "build:collector": "node tools/build-ost.mjs && node tools/build-artbook-pdf.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

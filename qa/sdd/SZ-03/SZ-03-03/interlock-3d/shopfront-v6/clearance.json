@@ -1,0 +1,734 @@
+{
+  "method": [
+    "原型1模型单位=2米；用导出前同一三角网格逆转回蓝图米坐标，检查铺装顶面共边、每厘米带边界极值和净空，计入全部静止行人与桥栏，桥身另验低于铺面。",
+    "原段按V2相同横切方向报告，斜桥另报法向。向两头延测至门楼北侧、桥南落地。跨段同一队列，沿曲线同向，无错身。",
+    "以两人最宽处和全步态前后包络作保守矩形，内含中间空隙；每厘米带取最坏投影，邻带平移、旋转加保护量。两侧为保守下界，非实际人体每一处都碰撞。",
+    "20厘米为比较余量，不是用户定值。主角全高另计过梁及屋檐；零缝为附加极限检验。V2原报告净宽排除行人，四处路心人物的实际顶点另见actors.json。"
+  ],
+  "baselineFixedOnly": {
+    "vM": [
+      -32,
+      56.96
+    ],
+    "stepM": 0.01,
+    "sampleCount": 8897,
+    "minimum": {
+      "widthM": 3.24998,
+      "vM": -29.95,
+      "west": [
+        -1.457688702390377,
+        "paving"
+      ],
+      "east": [
+        1.7922935514223517,
+        "paving"
+      ]
+    },
+    "street": {
+      "widthM": 3.24998,
+      "vM": -29.95,
+      "west": [
+        -1.457688702390377,
+        "paving"
+      ],
+      "east": [
+        1.7922935514223517,
+        "paving"
+      ]
+    },
+    "archApproach": {
+      "widthM": 3.35878,
+      "vM": 55.3,
+      "west": [
+        -1.9646940198323142,
+        "paving"
+      ],
+      "east": [
+        1.394081079190425,
+        "paving"
+      ]
+    },
+    "bridgeApproach": {
+      "widthM": 3.25046,
+      "vM": -30.26,
+      "west": [
+        -1.50860426535591,
+        "paving"
+      ],
+      "east": [
+        1.7418525745722566,
+        "paving"
+      ]
+    },
+    "spotWidthM": {
+      "56.91": 3.36,
+      "53.13": 3.35916,
+      "-19.76": 3.28,
+      "-30.56": 3.31829
+    },
+    "fullVM": [
+      -45,
+      58
+    ],
+    "fullHorizontal": {
+      "widthM": 3.2148,
+      "vM": -42.54,
+      "west": [
+        -6.8061295326190505,
+        "paving"
+      ],
+      "east": [
+        -3.5913297731857434,
+        "paving"
+      ]
+    },
+    "bridgeNormalM": 3.09593,
+    "heightM": 2.2,
+    "disjointPavementRows": 0,
+    "missingPavementRows": 0,
+    "singleBoundary": true,
+    "surfaceTriangles": 1356,
+    "interiorEdgesPaired": true,
+    "stationaryPersons": 9,
+    "limitingShopFixtures": [],
+    "passed": true,
+    "scope": "V2原尺寸行人、连续铺装及2.2米净空；不代表游戏主角通过"
+  },
+  "streetAudit": {
+    "vM": [
+      -32,
+      56.96
+    ],
+    "stepM": 0.01,
+    "sampleCount": 8897,
+    "minimum": {
+      "widthM": 3.24998,
+      "vM": -29.95,
+      "west": [
+        -1.457688702390377,
+        "paving"
+      ],
+      "east": [
+        1.7922935514223517,
+        "paving"
+      ]
+    },
+    "street": {
+      "widthM": 3.24998,
+      "vM": -29.95,
+      "west": [
+        -1.457688702390377,
+        "paving"
+      ],
+      "east": [
+        1.7922935514223517,
+        "paving"
+      ]
+    },
+    "archApproach": {
+      "widthM": 3.35878,
+      "vM": 55.3,
+      "west": [
+        -1.9646940198323142,
+        "paving"
+      ],
+      "east": [
+        1.394081079190425,
+        "paving"
+      ]
+    },
+    "bridgeApproach": {
+      "widthM": 3.25046,
+      "vM": -30.26,
+      "west": [
+        -1.50860426535591,
+        "paving"
+      ],
+      "east": [
+        1.7418525745722566,
+        "paving"
+      ]
+    },
+    "spotWidthM": {
+      "56.91": 3.36,
+      "53.13": 3.35916,
+      "-19.76": 3.28,
+      "-30.56": 3.31829
+    },
+    "fullVM": [
+      -45,
+      58
+    ],
+    "fullHorizontal": {
+      "widthM": 3.2148,
+      "vM": -42.54,
+      "west": [
+        -6.8061295326190505,
+        "paving"
+      ],
+      "east": [
+        -3.5913297731857434,
+        "paving"
+      ]
+    },
+    "bridgeNormalM": 3.09593,
+    "heightM": 2.2,
+    "disjointPavementRows": 0,
+    "missingPavementRows": 0,
+    "singleBoundary": true,
+    "surfaceTriangles": 1356,
+    "interiorEdgesPaired": true,
+    "stationaryPersons": 9,
+    "limitingShopFixtures": [],
+    "passed": true,
+    "scope": "V2原尺寸行人、连续铺装及2.2米净空；不代表游戏主角通过"
+  },
+  "adults": {
+    "widthM": 0.4601,
+    "frontM": 0.23,
+    "backM": 0.23,
+    "depthM": 0.46,
+    "centerSpacingM": 1.2,
+    "originalRange": {
+      "samples": 8897,
+      "west": {
+        "marginM": 0.6949,
+        "centerVM": -30.71,
+        "obstacleVM": -30.26,
+        "by": "paving"
+      },
+      "east": {
+        "marginM": 0.69953,
+        "centerVM": -30.88,
+        "obstacleVM": -31.27,
+        "by": "paving"
+      },
+      "gapM": 0.7399,
+      "overlapOrUnsupportedVM": [],
+      "below20cmVM": [],
+      "passesContactCheck": true,
+      "passes20cmCheck": true
+    },
+    "full": {
+      "samples": 10301,
+      "west": {
+        "marginM": 0.68855,
+        "centerVM": -41.92,
+        "obstacleVM": -41.53,
+        "by": "paving"
+      },
+      "east": {
+        "marginM": 0.68494,
+        "centerVM": -42.17,
+        "obstacleVM": -42.54,
+        "by": "paving"
+      },
+      "gapM": 0.7399,
+      "overlapOrUnsupportedVM": [],
+      "below20cmVM": [],
+      "passesContactCheck": true,
+      "passes20cmCheck": true
+    },
+    "gate": {
+      "samples": 351,
+      "west": {
+        "marginM": 0.73008,
+        "centerVM": 57.85,
+        "obstacleVM": 57.61,
+        "by": "paving"
+      },
+      "east": {
+        "marginM": 0.81871,
+        "centerVM": 55.17,
+        "obstacleVM": 55.41,
+        "by": "paving"
+      },
+      "gapM": 0.7399,
+      "overlapOrUnsupportedVM": [],
+      "below20cmVM": [],
+      "passesContactCheck": true,
+      "passes20cmCheck": true
+    },
+    "street": {
+      "samples": 8451,
+      "west": {
+        "marginM": 0.74026,
+        "centerVM": -30.0,
+        "obstacleVM": -29.97,
+        "by": "paving"
+      },
+      "east": {
+        "marginM": 0.77356,
+        "centerVM": -30.0,
+        "obstacleVM": -30.52,
+        "by": "paving"
+      },
+      "gapM": 0.7399,
+      "overlapOrUnsupportedVM": [],
+      "below20cmVM": [],
+      "passesContactCheck": true,
+      "passes20cmCheck": true
+    },
+    "bridge": {
+      "samples": 1501,
+      "west": {
+        "marginM": 0.68855,
+        "centerVM": -41.92,
+        "obstacleVM": -41.53,
+        "by": "paving"
+      },
+      "east": {
+        "marginM": 0.68494,
+        "centerVM": -42.17,
+        "obstacleVM": -42.54,
+        "by": "paving"
+      },
+      "gapM": 0.7399,
+      "overlapOrUnsupportedVM": [],
+      "below20cmVM": [],
+      "passesContactCheck": true,
+      "passes20cmCheck": true
+    }
+  },
+  "heroes": {
+    "widthM": 1.4989676492346824,
+    "frontM": 1.1023803584726792,
+    "backM": 0.8623803489359361,
+    "depthM": 1.9647607074086153,
+    "centerSpacingM": 1.6989676492346824,
+    "originalRange": {
+      "samples": 8897,
+      "west": {
+        "marginM": -0.31181,
+        "centerVM": 18.72,
+        "obstacleVM": 19.59,
+        "by": "W3"
+      },
+      "east": {
+        "marginM": -0.19906,
+        "centerVM": 54.76,
+        "obstacleVM": 55.63,
+        "by": "arch"
+      },
+      "gapM": 0.2,
+      "overlapOrUnsupportedVM": [
+        [
+          -32.0,
+          -26.71
+        ],
+        [
+          14.77,
+          16.87
+        ],
+        [
+          18.67,
+          25.12
+        ],
+        [
+          53.56,
+          56.96
+        ]
+      ],
+      "below20cmVM": [
+        [
+          -32.0,
+          56.96
+        ]
+      ],
+      "passesContactCheck": false,
+      "passes20cmCheck": false
+    },
+    "full": {
+      "samples": 10301,
+      "west": {
+        "marginM": -0.31181,
+        "centerVM": 18.72,
+        "obstacleVM": 19.59,
+        "by": "W3"
+      },
+      "east": {
+        "marginM": -0.19906,
+        "centerVM": 54.76,
+        "obstacleVM": 55.63,
+        "by": "arch"
+      },
+      "gapM": 0.2,
+      "overlapOrUnsupportedVM": [
+        [
+          -45.0,
+          -44.29
+        ],
+        [
+          -44.2,
+          -26.71
+        ],
+        [
+          14.77,
+          16.87
+        ],
+        [
+          18.67,
+          25.12
+        ],
+        [
+          53.56,
+          58.0
+        ]
+      ],
+      "below20cmVM": [
+        [
+          -45.0,
+          58.0
+        ]
+      ],
+      "passesContactCheck": false,
+      "passes20cmCheck": false
+    },
+    "gate": {
+      "samples": 351,
+      "west": {
+        "marginM": -0.25598,
+        "centerVM": 57.88,
+        "obstacleVM": 56.77,
+        "by": "arch"
+      },
+      "east": {
+        "marginM": -0.19906,
+        "centerVM": 54.76,
+        "obstacleVM": 55.63,
+        "by": "arch"
+      },
+      "gapM": 0.2,
+      "overlapOrUnsupportedVM": [
+        [
+          54.5,
+          58.0
+        ]
+      ],
+      "below20cmVM": [
+        [
+          54.5,
+          58.0
+        ]
+      ],
+      "passesContactCheck": false,
+      "passes20cmCheck": false
+    },
+    "street": {
+      "samples": 8451,
+      "west": {
+        "marginM": -0.31181,
+        "centerVM": 18.72,
+        "obstacleVM": 19.59,
+        "by": "W3"
+      },
+      "east": {
+        "marginM": -0.14517,
+        "centerVM": -29.98,
+        "obstacleVM": -31.33,
+        "by": "paving"
+      },
+      "gapM": 0.2,
+      "overlapOrUnsupportedVM": [
+        [
+          -30.0,
+          -26.71
+        ],
+        [
+          14.77,
+          16.87
+        ],
+        [
+          18.67,
+          25.12
+        ],
+        [
+          53.56,
+          54.5
+        ]
+      ],
+      "below20cmVM": [
+        [
+          -30.0,
+          54.5
+        ]
+      ],
+      "passesContactCheck": false,
+      "passes20cmCheck": false
+    },
+    "bridge": {
+      "samples": 1501,
+      "west": {
+        "marginM": -0.18172,
+        "centerVM": -41.92,
+        "obstacleVM": -42.37,
+        "by": "paving"
+      },
+      "east": {
+        "marginM": -0.16409,
+        "centerVM": -30.39,
+        "obstacleVM": -31.86,
+        "by": "bridge-rail"
+      },
+      "gapM": 0.2,
+      "overlapOrUnsupportedVM": [
+        [
+          -45.0,
+          -44.29
+        ],
+        [
+          -44.2,
+          -30.0
+        ]
+      ],
+      "below20cmVM": [
+        [
+          -45.0,
+          -30.0
+        ]
+      ],
+      "passesContactCheck": false,
+      "passes20cmCheck": false
+    }
+  },
+  "heroesTouching": {
+    "widthM": 1.4989676492346824,
+    "frontM": 1.1023803584726792,
+    "backM": 0.8623803489359361,
+    "depthM": 1.9647607074086153,
+    "centerSpacingM": 1.4989676492346824,
+    "originalRange": {
+      "samples": 8897,
+      "west": {
+        "marginM": -0.21181,
+        "centerVM": 18.72,
+        "obstacleVM": 19.59,
+        "by": "W3"
+      },
+      "east": {
+        "marginM": -0.09906,
+        "centerVM": 54.76,
+        "obstacleVM": 55.63,
+        "by": "arch"
+      },
+      "gapM": 0,
+      "overlapOrUnsupportedVM": [
+        [
+          -30.89,
+          -29.77
+        ],
+        [
+          -27.92,
+          -27.49
+        ],
+        [
+          18.67,
+          25.12
+        ],
+        [
+          54.63,
+          56.96
+        ]
+      ],
+      "below20cmVM": [
+        [
+          -32.0,
+          56.96
+        ]
+      ],
+      "passesContactCheck": false,
+      "passes20cmCheck": false
+    },
+    "full": {
+      "samples": 10301,
+      "west": {
+        "marginM": -0.21181,
+        "centerVM": 18.72,
+        "obstacleVM": 19.59,
+        "by": "W3"
+      },
+      "east": {
+        "marginM": -0.09906,
+        "centerVM": 54.76,
+        "obstacleVM": 55.63,
+        "by": "arch"
+      },
+      "gapM": 0,
+      "overlapOrUnsupportedVM": [
+        [
+          -42.6,
+          -41.55
+        ],
+        [
+          -30.89,
+          -29.77
+        ],
+        [
+          -27.92,
+          -27.49
+        ],
+        [
+          18.67,
+          25.12
+        ],
+        [
+          54.63,
+          58.0
+        ]
+      ],
+      "below20cmVM": [
+        [
+          -45.0,
+          58.0
+        ]
+      ],
+      "passesContactCheck": false,
+      "passes20cmCheck": false
+    },
+    "gate": {
+      "samples": 351,
+      "west": {
+        "marginM": -0.15598,
+        "centerVM": 57.88,
+        "obstacleVM": 56.77,
+        "by": "arch"
+      },
+      "east": {
+        "marginM": -0.09906,
+        "centerVM": 54.76,
+        "obstacleVM": 55.63,
+        "by": "arch"
+      },
+      "gapM": 0,
+      "overlapOrUnsupportedVM": [
+        [
+          54.63,
+          58.0
+        ]
+      ],
+      "below20cmVM": [
+        [
+          54.5,
+          58.0
+        ]
+      ],
+      "passesContactCheck": false,
+      "passes20cmCheck": false
+    },
+    "street": {
+      "samples": 8451,
+      "west": {
+        "marginM": -0.21181,
+        "centerVM": 18.72,
+        "obstacleVM": 19.59,
+        "by": "W3"
+      },
+      "east": {
+        "marginM": -0.04476,
+        "centerVM": -29.98,
+        "obstacleVM": -31.33,
+        "by": "paving"
+      },
+      "gapM": 0,
+      "overlapOrUnsupportedVM": [
+        [
+          -30.0,
+          -29.77
+        ],
+        [
+          -27.92,
+          -27.49
+        ],
+        [
+          18.67,
+          25.12
+        ]
+      ],
+      "below20cmVM": [
+        [
+          -30.0,
+          54.5
+        ]
+      ],
+      "passesContactCheck": false,
+      "passes20cmCheck": false
+    },
+    "bridge": {
+      "samples": 1501,
+      "west": {
+        "marginM": -0.08134,
+        "centerVM": -41.92,
+        "obstacleVM": -42.37,
+        "by": "paving"
+      },
+      "east": {
+        "marginM": -0.06377,
+        "centerVM": -30.39,
+        "obstacleVM": -31.86,
+        "by": "bridge-rail"
+      },
+      "gapM": 0,
+      "overlapOrUnsupportedVM": [
+        [
+          -42.6,
+          -41.55
+        ],
+        [
+          -30.89,
+          -30.0
+        ]
+      ],
+      "below20cmVM": [
+        [
+          -45.0,
+          -30.0
+        ]
+      ],
+      "passesContactCheck": false,
+      "passes20cmCheck": false
+    }
+  },
+  "targetWidthHeroesM": 3.597935298469365,
+  "shortageAt34M": 0.19793529846936497,
+  "stationary": [
+    "person:coral:12.0",
+    "person:coral:58.55",
+    "person:coral:8.2",
+    "person:gold:-44.0",
+    "person:gold:29.7",
+    "person:mint:8.8",
+    "person:sky:-45.5",
+    "person:sky:34.4",
+    "person:teal:-13.6"
+  ],
+  "pairViews": {
+    "pair_street": {
+      "u": 0.0,
+      "v": -19.76,
+      "angle": 0.0,
+      "z": 0.09,
+      "spanM": 3.28
+    },
+    "pair_gate": {
+      "u": -0.3,
+      "v": 56.2,
+      "angle": 0.0,
+      "z": 0.09,
+      "spanM": 3.36
+    },
+    "pair_bridge": {
+      "u": -0.2771739130434788,
+      "v": -31.3,
+      "angle": 0.41923239375389526,
+      "z": 0.25098949204932103,
+      "spanM": 3.1
+    },
+    "pair_joint": {
+      "u": -0.06964673913043495,
+      "v": 53.13,
+      "angle": 0.0,
+      "z": 0.09,
+      "spanM": 3.36
+    }
+  }
+}

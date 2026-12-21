@@ -1,0 +1,506 @@
+{
+  "html": "9b48e3505ddf339328efdbecce97df30570efd27c7ca3c548bab6d0827db6670",
+  "runs": [
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "samples": [
+        {
+          "x": -19,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            0,
+            4.3201494597536645e-16
+          ],
+          "ms": 1651
+        },
+        {
+          "x": -19,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            0,
+            4.3201494597536645e-16
+          ],
+          "ms": 1661
+        },
+        {
+          "x": -15.162086137281293,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            3.1164155077197375e-16,
+            3.960137004774193e-16
+          ],
+          "ms": 2645,
+          "captured": true
+        },
+        {
+          "x": -13.275720053835801,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            3.1164155077197375e-16,
+            3.960137004774193e-16
+          ],
+          "ms": 3129
+        },
+        {
+          "x": -11.38935397039031,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            3.1164155077197375e-16,
+            3.960137004774193e-16
+          ],
+          "ms": 3621
+        },
+        {
+          "x": -9.502597577388965,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            0,
+            3.6001245497947207e-16
+          ],
+          "ms": 4102
+        },
+        {
+          "x": -7.616621803499328,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            1.5582077538598687e-16,
+            3.960137004774193e-16
+          ],
+          "ms": 4588
+        },
+        {
+          "x": -5.7946567967698535,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            3.1164155077197375e-16,
+            3.780130777284457e-16
+          ],
+          "ms": 5044
+        },
+        {
+          "x": -3.9734724091520865,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            3.1164155077197375e-16,
+            3.6001245497947207e-16
+          ],
+          "ms": 5515
+        },
+        {
+          "x": -2.0223149394347244,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            3.895519384649672e-16,
+            3.5101214360498524e-16
+          ],
+          "ms": 6022
+        },
+        {
+          "x": -1.6,
+          "z": 0,
+          "moving": false,
+          "following": false,
+          "projection": [
+            3.895519384649672e-16,
+            3.4201183223049847e-16
+          ],
+          "ms": 6533
+        }
+      ],
+      "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "samples": [
+        {
+          "x": -19,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            0,
+            8.871273209785867e-16
+          ],
+          "ms": 1677
+        },
+        {
+          "x": -19,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            0,
+            8.871273209785867e-16
+          ],
+          "ms": 1696
+        },
+        {
+          "x": -15.617577388963662,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            2.7328566760003855e-16,
+            7.392727674821555e-16
+          ],
+          "ms": 2557,
+          "captured": true
+        },
+        {
+          "x": -14.056339165545088,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            2.7328566760003855e-16,
+            8.132000442303711e-16
+          ],
+          "ms": 2956
+        },
+        {
+          "x": -12.625074024226112,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            1.3664283380001927e-16,
+            7.392727674821555e-16
+          ],
+          "ms": 3335
+        },
+        {
+          "x": -11.064226110363393,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            1.3664283380001927e-16,
+            7.392727674821555e-16
+          ],
+          "ms": 3732
+        },
+        {
+          "x": -9.56777927321669,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            1.3664283380001927e-16,
+            8.132000442303711e-16
+          ],
+          "ms": 4116
+        },
+        {
+          "x": -8.006541049798116,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            6.832141690000964e-17,
+            7.762364058562634e-16
+          ],
+          "ms": 4504
+        },
+        {
+          "x": -6.575666218034993,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            6.832141690000964e-17,
+            7.762364058562634e-16
+          ],
+          "ms": 4879
+        },
+        {
+          "x": -5.209582772543741,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            6.832141690000964e-17,
+            8.132000442303711e-16
+          ],
+          "ms": 5234
+        },
+        {
+          "x": -3.388398384925977,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            1.3664283380001927e-16,
+            7.023091291080477e-16
+          ],
+          "ms": 5690
+        },
+        {
+          "x": -1.6316150740242277,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            1.1956247957501688e-16,
+            7.207909482951016e-16
+          ],
+          "ms": 6146
+        },
+        {
+          "x": -1.6,
+          "z": 0,
+          "moving": false,
+          "following": false,
+          "projection": [
+            1.708035422500241e-16,
+            7.023091291080477e-16
+          ],
+          "ms": 6646
+        }
+      ],
+      "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "touch": false,
+      "samples": [
+        {
+          "x": -19,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            0,
+            7.50573312422641e-16
+          ],
+          "ms": 1360
+        },
+        {
+          "x": -19,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            0,
+            7.50573312422641e-16
+          ],
+          "ms": 1369
+        },
+        {
+          "x": -15.35763122476447,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            3.1273888017610046e-16,
+            6.88025536387421e-16
+          ],
+          "ms": 2313,
+          "captured": true
+        },
+        {
+          "x": -13.21092866756393,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            1.5636944008805023e-16,
+            6.88025536387421e-16
+          ],
+          "ms": 2864
+        },
+        {
+          "x": -10.739098250336475,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            1.5636944008805023e-16,
+            6.254777603522009e-16
+          ],
+          "ms": 3503
+        },
+        {
+          "x": -8.332449528936744,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            1.5636944008805023e-16,
+            6.254777603522009e-16
+          ],
+          "ms": 4116
+        },
+        {
+          "x": -5.795437415881564,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            7.818472004402512e-17,
+            6.88025536387421e-16
+          ],
+          "ms": 4770
+        },
+        {
+          "x": -3.9090713324360697,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            2.736465201540879e-16,
+            5.942038723345908e-16
+          ],
+          "ms": 5239
+        },
+        {
+          "x": -2.022314939434728,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            1.9546180011006278e-16,
+            5.629299843169808e-16
+          ],
+          "ms": 5732
+        },
+        {
+          "x": -1.6,
+          "z": 0,
+          "moving": false,
+          "following": false,
+          "projection": [
+            1.9546180011006278e-16,
+            5.942038723345908e-16
+          ],
+          "ms": 6323
+        }
+      ],
+      "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+    },
+    {
+      "width": 1536,
+      "height": 1024,
+      "touch": false,
+      "samples": [
+        {
+          "x": -19,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            0,
+            7.505733124226412e-16
+          ],
+          "ms": 2055
+        },
+        {
+          "x": -19,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            0,
+            7.505733124226412e-16
+          ],
+          "ms": 2060
+        },
+        {
+          "x": -13.991415074024227,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            1.6679406942725358e-16,
+            6.880255363874211e-16
+          ],
+          "ms": 3349,
+          "captured": true
+        },
+        {
+          "x": -10.869328936742935,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            0,
+            6.25477760352201e-16
+          ],
+          "ms": 4152
+        },
+        {
+          "x": -8.007188963660834,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            1.6679406942725358e-16,
+            5.94203872334591e-16
+          ],
+          "ms": 4880
+        },
+        {
+          "x": -5.145048990578734,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            0,
+            6.25477760352201e-16
+          ],
+          "ms": 5608
+        },
+        {
+          "x": -2.4128820995962306,
+          "z": 0,
+          "moving": true,
+          "following": true,
+          "projection": [
+            2.9188962149769376e-16,
+            5.629299843169809e-16
+          ],
+          "ms": 6315
+        },
+        {
+          "x": -1.6,
+          "z": 0,
+          "moving": false,
+          "following": false,
+          "projection": [
+            2.0849258678406698e-16,
+            5.94203872334591e-16
+          ],
+          "ms": 6999
+        }
+      ],
+      "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "pass": true
+}

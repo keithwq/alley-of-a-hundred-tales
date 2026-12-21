@@ -26,10 +26,11 @@ try{
     const settle=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
     const position=()=>p.evaluate(()=>{
       const home=document.getElementById('pin-home').style,studio=document.getElementById('pin-studio').style
-      return {x:parseFloat(home.left),y:parseFloat(home.top),streetX:parseFloat(studio.left),north:parseFloat(document.getElementById('compass').style.getPropertyValue('--direction'))}
+      const [,,, ,yaw,elevation]=JSON.parse(document.querySelector('canvas').dataset.view)
+      return {x:parseFloat(home.left),y:parseFloat(home.top),streetX:parseFloat(studio.left),north:parseFloat(document.getElementById('compass').style.getPropertyValue('--direction')),yaw,elevation}
     })
     const start=await position()
-    for(const action of (touch?['twist','tilt']:['right','pitch','shift'])){
+    for(const action of (touch?['twist','tilt']:['right','pitchDown','pitchUp','shift'])){
       await p.locator('#locate').click()
       if(touch){
         await pair('touchStart',70,0)
@@ -46,15 +47,21 @@ try{
         if(action==='shift')await p.keyboard.down('Shift')
         await p.mouse.move(x-140,y)
         await p.mouse.down({button})
-        await p.mouse.move(x-(action==='pitch'?140:20),y-(action==='pitch'?100:0),{steps:2})
+        const tx=action==='pitchDown'||action==='pitchUp'?x-140:x-20
+        const ty=action==='pitchDown'?y+100:action==='pitchUp'?y-100:y
+        await p.mouse.move(tx,ty,{steps:2})
         await p.mouse.up({button})
         if(action==='shift')await p.keyboard.up('Shift')
       }
       await settle()
-      const end=await position(),tilt=action==='tilt'||action==='pitch'
+      const end=await position()
       const centered=Math.abs(end.x-x)<1
-      const pass=centered&&(tilt?end.y>start.y+3&&Math.abs(end.streetX-start.streetX)<1:
-        Math.abs(end.north-start.north)>20&&Math.abs(end.streetX-start.streetX)>35&&Math.abs(end.y-start.y)<1)
+      let pass=false
+      if(action==='tilt')pass=centered&&end.y>start.y+3&&Math.abs(end.streetX-start.streetX)<1
+      else if(action==='twist')pass=centered&&Math.abs(end.north-start.north)>20&&Math.abs(end.streetX-start.streetX)>35&&Math.abs(end.y-start.y)<1
+      else if(action==='pitchDown')pass=centered&&end.elevation>start.elevation+15&&end.y>start.y+3&&Math.abs(end.streetX-start.streetX)<1
+      else if(action==='pitchUp')pass=centered&&end.elevation<start.elevation-10&&end.y<start.y-3&&Math.abs(end.streetX-start.streetX)<1
+      else pass=centered&&end.streetX>start.streetX+35&&Math.abs(end.y-start.y)<1&&Math.abs(((start.yaw-end.yaw+360)%360)-36)<1
       report.samples.push({width,height,action,start,end,pass})
       await p.screenshot({path:dir+'/'+width+'-'+action+'.jpg',type:'jpeg',quality:92})
       assert(await p.locator('#detail').isHidden())

@@ -1,0 +1,11 @@
+✔ B1 半周期换脚，手臂随对侧脚 (17.6072ms)
+✔ B2 转身、触地、重复停步不漂移 (10.4455ms)
+✔ B3 遮挡轮廓同姿，冻结单侧腿会被识别 (5.8812ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.4087

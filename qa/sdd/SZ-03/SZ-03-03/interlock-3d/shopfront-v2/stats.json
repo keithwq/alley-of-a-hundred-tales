@@ -1,0 +1,629 @@
+{
+  "pipeline": "Headless Blender 4.5.9 LTS (95-volume irregular interlocking plan -> GLB)",
+  "sourcePlan": "d:\\games\\18city\\qa\\sdd\\SZ-03\\SZ-03-03\\interlock-plan\\dongbei_interlock_plan.json",
+  "revision": "shopfront-v2",
+  "streetAudit": {
+    "vM": [
+      -32.0,
+      56.96
+    ],
+    "stepM": 0.01,
+    "sampleCount": 8897,
+    "testedTriangles": 13601,
+    "clearanceHeightM": 2.2,
+    "targetM": 1.8,
+    "minimum": {
+      "widthM": 2.45833,
+      "vM": 56.91,
+      "west": [
+        -1.665,
+        "arch"
+      ],
+      "east": [
+        0.79333,
+        "road"
+      ]
+    },
+    "street": {
+      "widthM": 2.60645,
+      "vM": -19.76,
+      "west": [
+        -1.3,
+        "W6"
+      ],
+      "east": [
+        1.30645,
+        "road"
+      ]
+    },
+    "archApproach": {
+      "widthM": 2.45833,
+      "vM": 56.91,
+      "west": [
+        -1.665,
+        "arch"
+      ],
+      "east": [
+        0.79333,
+        "road"
+      ]
+    },
+    "bridgeApproach": {
+      "widthM": 2.50486,
+      "vM": -30.56,
+      "west": [
+        -1.4684,
+        "bridge-rail"
+      ],
+      "east": [
+        1.03645,
+        "road"
+      ]
+    },
+    "adjacentCommonWidthM": 2.45033,
+    "commercialIncursions": {},
+    "disjointPavementRows": 19,
+    "firstDisjointVM": [
+      53.13
+    ],
+    "passed": true,
+    "method": "导出网格三角形，逆旋转还原米；路基中面按v横切，每厘米带内固定物投影取最窄连续区；路沿顶以上2.2米，铺面附件全高；桥面可走、桥栏计入，排除人物。"
+  },
+  "shopfronts": {
+    "W1": {
+      "side": "E",
+      "spanM": 10.9,
+      "partitionM": 4.2,
+      "bays": [
+        [
+          1.0,
+          3.6,
+          0.56,
+          0.84,
+          2.24
+        ],
+        [
+          4.2,
+          6.6,
+          0.64,
+          0,
+          2.6
+        ],
+        [
+          7.2,
+          9.8,
+          0.74,
+          0.84,
+          2.24
+        ]
+      ],
+      "widthsM": [
+        2.6,
+        2.4,
+        2.6
+      ],
+      "probeDepthM": [
+        4.08,
+        4.115,
+        4.08
+      ]
+    },
+    "W2a": {
+      "side": "E",
+      "spanM": 7.9,
+      "partitionM": 3.6,
+      "bays": [
+        [
+          0.62,
+          4.32,
+          0.32,
+          0.86,
+          2.32
+        ],
+        [
+          5.14,
+          6.72,
+          0.82,
+          0,
+          2.65
+        ]
+      ],
+      "widthsM": [
+        3.7,
+        1.58
+      ],
+      "probeDepthM": [
+        3.48,
+        3.515
+      ]
+    },
+    "W2b_ter": {
+      "side": "E",
+      "spanM": 3.6,
+      "partitionM": 1.65,
+      "bays": [
+        [
+          0.68,
+          2.78,
+          0.18,
+          0.96,
+          2.08
+        ]
+      ],
+      "widthsM": [
+        2.1
+      ],
+      "probeDepthM": [
+        1.34
+      ]
+    },
+    "W3": {
+      "side": "E",
+      "spanM": 12.4,
+      "partitionM": 4.6,
+      "bays": [
+        [
+          1,
+          4.8,
+          0.5,
+          0,
+          2.55
+        ],
+        [
+          5.08,
+          8.2,
+          0.5,
+          0,
+          2.55
+        ],
+        [
+          9,
+          11.6,
+          0.42,
+          0.9,
+          2.18
+        ]
+      ],
+      "widthsM": [
+        3.8,
+        3.12,
+        2.6
+      ],
+      "probeDepthM": [
+        4.515,
+        4.515,
+        4.302
+      ]
+    },
+    "W4": {
+      "side": "E",
+      "spanM": 9.8,
+      "partitionM": 3.8,
+      "bays": [
+        [
+          1.35,
+          3.3,
+          0.52,
+          0,
+          2.5
+        ],
+        [
+          4.45,
+          8.8,
+          0.62,
+          0.88,
+          2.16
+        ]
+      ],
+      "widthsM": [
+        1.95,
+        4.35
+      ],
+      "probeDepthM": [
+        3.715,
+        3.68
+      ]
+    },
+    "W5_main": {
+      "side": "E",
+      "spanM": 8.8,
+      "partitionM": 4.75,
+      "bays": [
+        [
+          0.92,
+          7.56,
+          1.15,
+          0,
+          2.72
+        ]
+      ],
+      "widthsM": [
+        6.64
+      ],
+      "probeDepthM": [
+        4.665
+      ]
+    },
+    "W6": {
+      "side": "E",
+      "spanM": 11.6,
+      "partitionM": 4.1,
+      "bays": [
+        [
+          0.8,
+          3.1,
+          0.72,
+          0,
+          2.68
+        ],
+        [
+          4.4,
+          7.25,
+          0.64,
+          0.85,
+          2.3
+        ],
+        [
+          7.58,
+          10.6,
+          0.58,
+          0.85,
+          2.3
+        ]
+      ],
+      "widthsM": [
+        2.3,
+        2.85,
+        3.02
+      ],
+      "probeDepthM": [
+        4.015,
+        3.98,
+        3.98
+      ]
+    },
+    "W7": {
+      "side": "E",
+      "spanM": 12.4,
+      "partitionM": 4,
+      "bays": [
+        [
+          1.8,
+          6.4,
+          0.6,
+          0,
+          2.72
+        ],
+        [
+          7.4,
+          10.9,
+          0.42,
+          0.84,
+          2.42
+        ]
+      ],
+      "widthsM": [
+        4.6,
+        3.5
+      ],
+      "probeDepthM": [
+        3.915,
+        3.88
+      ]
+    },
+    "E1_shop": {
+      "side": "W",
+      "spanM": 10.8,
+      "partitionM": 5.25,
+      "bays": [
+        [
+          0.84,
+          4.4,
+          0.38,
+          0.94,
+          2.1
+        ],
+        [
+          5.2,
+          9.2,
+          0.85,
+          0,
+          2.56
+        ]
+      ],
+      "widthsM": [
+        3.56,
+        4.0
+      ],
+      "probeDepthM": [
+        4.93,
+        5.165
+      ]
+    },
+    "E2_shop": {
+      "side": "W",
+      "spanM": 9.2,
+      "partitionM": 4.8,
+      "bays": [
+        [
+          0.7,
+          4.25,
+          0.5,
+          0,
+          2.65
+        ],
+        [
+          4.5,
+          8.4,
+          0.5,
+          0,
+          2.65
+        ]
+      ],
+      "widthsM": [
+        3.55,
+        3.9
+      ],
+      "probeDepthM": [
+        4.715,
+        4.715
+      ]
+    },
+    "E3_shop": {
+      "side": "W",
+      "spanM": 6.2,
+      "partitionM": 4.4,
+      "bays": [
+        [
+          1.35,
+          5.54,
+          0.34,
+          0,
+          2.54
+        ]
+      ],
+      "widthsM": [
+        4.19
+      ],
+      "probeDepthM": [
+        4.315
+      ]
+    },
+    "E4_front": {
+      "side": "W",
+      "spanM": 8.0,
+      "partitionM": 4.6,
+      "bays": [
+        [
+          0.62,
+          2.5,
+          0.44,
+          0.85,
+          2.2
+        ],
+        [
+          3.26,
+          7.14,
+          0.72,
+          0,
+          2.63
+        ]
+      ],
+      "widthsM": [
+        1.88,
+        3.88
+      ],
+      "probeDepthM": [
+        4.48,
+        4.515
+      ]
+    },
+    "E4_cheek": {
+      "side": "W",
+      "spanM": 6.2,
+      "partitionM": 3.15,
+      "bays": [
+        [
+          0.54,
+          1.98,
+          0.46,
+          0,
+          2.48
+        ],
+        [
+          2.36,
+          5.44,
+          0.46,
+          0,
+          2.48
+        ]
+      ],
+      "widthsM": [
+        1.44,
+        3.08
+      ],
+      "probeDepthM": [
+        3.065,
+        1.2
+      ]
+    },
+    "E5_front": {
+      "side": "W",
+      "spanM": 8.2,
+      "partitionM": 5.9,
+      "bays": [
+        [
+          0.58,
+          2.25,
+          0.28,
+          0.74,
+          2.46
+        ],
+        [
+          2.58,
+          5.02,
+          1.48,
+          0,
+          2.86
+        ],
+        [
+          5.35,
+          7.48,
+          0.28,
+          0.74,
+          2.46
+        ]
+      ],
+      "widthsM": [
+        1.67,
+        2.44,
+        2.13
+      ],
+      "probeDepthM": [
+        5.78,
+        5.815,
+        5.78
+      ]
+    },
+    "E6_front": {
+      "side": "W",
+      "spanM": 9.8,
+      "partitionM": 5.8,
+      "bays": [
+        [
+          0.84,
+          4.45,
+          0.5,
+          0.9,
+          2.27
+        ],
+        [
+          4.78,
+          8.5,
+          0.64,
+          0,
+          2.6
+        ]
+      ],
+      "widthsM": [
+        3.61,
+        3.72
+      ],
+      "probeDepthM": [
+        5.502,
+        5.715
+      ]
+    },
+    "E7_shop": {
+      "side": "W",
+      "spanM": 9.8,
+      "partitionM": 5.6,
+      "bays": [
+        [
+          1.52,
+          8.24,
+          0.82,
+          0,
+          2.84
+        ]
+      ],
+      "widthsM": [
+        6.72
+      ],
+      "probeDepthM": [
+        5.515
+      ]
+    },
+    "E8_shop": {
+      "side": "W",
+      "spanM": 12.0,
+      "partitionM": 5.5,
+      "bays": [
+        [
+          1.05,
+          3.9,
+          0.44,
+          0.95,
+          2.3
+        ],
+        [
+          4.56,
+          7.12,
+          0.55,
+          0,
+          2.54
+        ],
+        [
+          7.52,
+          10.78,
+          0.44,
+          0.95,
+          2.3
+        ]
+      ],
+      "widthsM": [
+        2.85,
+        2.56,
+        3.26
+      ],
+      "probeDepthM": [
+        5.183,
+        5.415,
+        5.183
+      ]
+    }
+  },
+  "bayColumnsM": [
+    "left",
+    "right",
+    "inset",
+    "sill",
+    "head"
+  ],
+  "evidence": "采风及游记仅为同街类型参照，未能定位到户；开口、进深和西排剖面均为原型推测。",
+  "aoRays": 16,
+  "gridAngle": 0.145,
+  "scale": 0.5,
+  "planVolumeCount": 95,
+  "buildingVolumeCount": 70,
+  "clayVerts": 244220,
+  "clayPolys": 248481,
+  "waterPolys": 184,
+  "glowPolys": 4103,
+  "glbBytes": 14563844,
+  "buildSeconds": 40.24,
+  "threeViews": {
+    "overview": [
+      6.64,
+      -2.99
+    ],
+    "archwayCanyon": [
+      -3.32,
+      -22.76
+    ],
+    "westThinRow": [
+      -3.98,
+      -6.49
+    ],
+    "e5StreetPocket": [
+      1.08,
+      -4.71
+    ],
+    "e5Anatomy": [
+      6.98,
+      -5.82
+    ],
+    "e5WellTerraceZoom": [
+      8.23,
+      -4.94
+    ],
+    "gardenGuojielou": [
+      17.09,
+      -7.55
+    ],
+    "qilinPlaza": [
+      8.83,
+      18.92
+    ]
+  }
+}

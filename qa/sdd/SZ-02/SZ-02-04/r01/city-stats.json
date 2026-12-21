@@ -1,0 +1,40 @@
+{
+  "total": 1084,
+  "batches": 47,
+  "instances": 24173,
+  "triangles": 626296,
+  "gusuMaxH": 7.16,
+  "byDist": {
+    "gusu": 830,
+    "huxi": 139,
+    "snd": 46,
+    "wuzhong": 69
+  },
+  "byBlock": {
+    "guanqian_north": 75,
+    "old_north": 139,
+    "pingjiang_east": 145,
+    "huxi_res": 76,
+    "garden_area": 84,
+    "lane_north": 52,
+    "lane_south": 55,
+    "lane_ganjiang": 30,
+    "gusu_south": 53,
+    "guanqian_south": 119,
+    "gusu_west": 78,
+    "huxi_west": 26,
+    "huxi_cbd": 37,
+    "snd_fringe": 46,
+    "wuzhong_fringe": 69
+  },
+  "byKind": {
+    "shophouse": 88,
+    "courtyard": 707,
+    "highrise": 115,
+    "waterside": 59,
+    "walkup": 35,
+    "commercial": 10,
+    "office": 62,
+    "complex": 8
+  }
+}

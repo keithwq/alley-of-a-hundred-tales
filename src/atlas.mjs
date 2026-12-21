@@ -9,6 +9,10 @@ const symbols={
   wide:'<path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/>'
 }
 
+function landmarkTitles(id,mark){
+  return id==='studio'?{title:mark.district,caption:mark.name}:{title:mark.name,caption:mark.district}
+}
+
 export function menu(sites,place,active){
   const button=(id,title,caption)=>{
     const icon=symbols[id]?'<svg aria-hidden="true" viewBox="0 0 24 24">'+symbols[id]+'</svg>':
@@ -19,7 +23,10 @@ export function menu(sites,place,active){
   return '<h2>一键导航</h2><p>只移动镜头，你还在'+sites[place].name+'。</p><div class="shortcuts">'+
     button('me','我的位置',sites[place].name)+button('birth','我的出生地',sites.home.name)+button('wide','全景','苏州')+
     '</div><h3>按地标查看街区</h3><div class="landmarks">'+
-    Object.entries(landmarks).map(([id,p])=>button(id,p.name,p.district)).join('')+'</div>'
+    Object.entries(landmarks).map(([id,p])=>{
+      const {title,caption}=landmarkTitles(id,p)
+      return button(id,title,caption)
+    }).join('')+'</div>'
 }
 
 const offsets=[[0,-30],[0,30],[-52,0],[52,0],[0,-56],[0,56],[-52,-30],[52,-30],[-52,30],[52,30]]
@@ -34,13 +41,14 @@ export function mapLabels(layer,navigate){
     el.className='map-label'
     el.dataset.landmark=id
     const name=document.createElement('span')
-    name.textContent=mark.name
-    el.setAttribute('aria-label','查看'+mark.name+'周边')
+    const {title:label}=landmarkTitles(id,mark)
+    name.textContent=label
+    el.setAttribute('aria-label',id==='studio'?'查看'+mark.district+'（'+mark.name+'）周边':'查看'+mark.name+'周边')
     el.onclick=()=>navigate(id)
     const line=document.createElement('i')
     el.append(line,name)
     layer.append(el)
-    return {el,line,mark}
+    return {el,line,mark,label}
   })
   const you=layer.querySelector('#you')
   return (camera,hero,avoid)=>{
@@ -51,9 +59,9 @@ export function mapLabels(layer,navigate){
     const [mx,my]=project(hero)
     you.style.left=mx+'px';you.style.top=my+'px'
     const taken=[...avoid,you.getBoundingClientRect()].filter(r=>r.width)
-    for(const {el,line,mark} of buttons){
+    for(const {el,line,mark,label} of buttons){
       const [x,y]=project(mark)
-      const w=mark.name.length===4?82:68,h=34
+      const w=label.length===4?82:68,h=34
       el.hidden=true
       if(x<0||y<0||x>innerWidth||y>innerHeight)continue
       for(const [dx,dy] of offsets){

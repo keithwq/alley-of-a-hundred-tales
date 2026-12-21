@@ -1,0 +1,5 @@
+683e3819b5c9a6db8aad57f0ec66357ef84a401f52e8f1e95c9c212d40f39bdc  src/main.mjs
+2592f15a22b273e7546304bf9161552edad6ad64e4ae1f4fc8db910d8cd4be29  src/camera.mjs
+615d35592c31f0aff2f12fd852af6cef0087ef7dace84f318a5b55f4213efed4  tests/follow.test.mjs
+a7236a6f7be579a41ecbe412c6070c607f7ffd6c8e7bf01f38998dcb3b01e427  tools/follow.mjs
+9cf5246c0dd02767814707fdabf34d7a0f1c85089da47bd07ad0ed6a9262f82e  docs/sdd/SZ-01/cards/SZ-01-02.md

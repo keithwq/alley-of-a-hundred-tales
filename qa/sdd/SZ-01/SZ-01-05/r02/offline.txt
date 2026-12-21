@@ -1,0 +1,4 @@
+390 11 positions, captured at -15.162086137281293 reloaded OK
+844 13 positions, captured at -15.617577388963662 reloaded OK
+1280 10 positions, captured at -15.35763122476447 reloaded OK
+1536 8 positions, captured at -13.991415074024227 reloaded OK

@@ -1,0 +1,12 @@
+{
+  "chromium": "159.0.8154.6",
+  "node": "v24.13.1",
+  "offline": true,
+  "runs": {
+    "desktop": "PASS",
+    "portrait": "PASS",
+    "landscape": "PASS",
+    "real": "PASS",
+    "denied": "PASS"
+  }
+}

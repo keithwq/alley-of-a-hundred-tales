@@ -1,0 +1,214 @@
+﻿{
+  "protoErrors": [],
+  "bbOverlaps": 0,
+  "bbSamples": [],
+  "xmUnion": {
+    "minX": 13.95,
+    "maxX": 18.93,
+    "minZ": 20.02,
+    "maxZ": 32.68
+  },
+  "xmHits": 0,
+  "gardenHits": 0,
+  "gateHits": 0,
+  "wallMerlonsAt182": 22,
+  "wallZRange": [
+    20.02,
+    32.68
+  ],
+  "roadHitsCount": 0,
+  "roadHitsSample": [],
+  "roadTreesCount": 0,
+  "roadTreesSample": [],
+  "eastMoatWaterside": 27,
+  "presetBlocked": [],
+  "pondChecks": [
+    {
+      "name": "garden_pond_center",
+      "pt": [
+        -13,
+        -40.4
+      ],
+      "allowed": false
+    },
+    {
+      "name": "garden_pond_west",
+      "pt": [
+        -16.5,
+        -39.8
+      ],
+      "allowed": false
+    },
+    {
+      "name": "garden_pond_east",
+      "pt": [
+        -9.5,
+        -39.8
+      ],
+      "allowed": false
+    },
+    {
+      "name": "garden_pond_north",
+      "pt": [
+        -13,
+        -42.5
+      ],
+      "allowed": false
+    },
+    {
+      "name": "garden_pond_south",
+      "pt": [
+        -15.5,
+        -38.1
+      ],
+      "allowed": false
+    }
+  ],
+  "ganjiangChecks": {
+    "renminBridgeAllowed": true,
+    "lindunBridgeAllowed": true,
+    "ganjiangMidWaterBlocked": true,
+    "gardenWestGateClear": true,
+    "snapRiver": [
+      1.25,
+      5
+    ],
+    "renminToSouthBridgeLen": 2,
+    "renminToSouthBridgeEnd": [
+      -62,
+      59
+    ],
+    "lindunToSouthLen": 2,
+    "lindunToSouthEnd": [
+      -25,
+      48
+    ],
+    "gusuToSouthBridgeLen": 3,
+    "gusuToSouthBridgeEnd": [
+      -62,
+      59
+    ],
+    "snapRiverAllowed": true
+  },
+  "shoeAudit": [
+    {
+      "name": "人民干将桥",
+      "x": -62,
+      "z": 42,
+      "feet": [
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        },
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        }
+      ]
+    },
+    {
+      "name": "临顿干将桥",
+      "x": -25,
+      "z": 42,
+      "feet": [
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        },
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        }
+      ]
+    },
+    {
+      "name": "湖西绿地草坪",
+      "x": 52,
+      "z": 24,
+      "feet": [
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        },
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        }
+      ]
+    },
+    {
+      "name": "东方之门广场草坪",
+      "x": 82,
+      "z": 15,
+      "feet": [
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        },
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        }
+      ]
+    },
+    {
+      "name": "园林西门洞",
+      "x": -20.1,
+      "z": -36,
+      "feet": [
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        },
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        }
+      ]
+    },
+    {
+      "name": "相门桥中",
+      "x": 23,
+      "z": 38,
+      "feet": [
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        },
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        }
+      ]
+    },
+    {
+      "name": "积庆桥中",
+      "x": -1,
+      "z": 0,
+      "feet": [
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        },
+        {
+          "gapPave": 0,
+          "gapTrue": 0,
+          "batch": "roll_pave"
+        }
+      ]
+    }
+  ]
+}

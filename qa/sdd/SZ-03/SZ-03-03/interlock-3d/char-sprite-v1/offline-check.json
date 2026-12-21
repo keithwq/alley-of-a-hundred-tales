@@ -1,0 +1,286 @@
+{
+  "offline": true,
+  "externalRequests": [],
+  "frames": [
+    {
+      "view": "char_showcase_front",
+      "file": "01-char-showcase-front.jpg",
+      "bytes": 222289,
+      "tones": 169,
+      "sig": 3022208710,
+      "pose": {
+        "x": 13.652504522052773,
+        "z": 22.21039441962543,
+        "yaw": 8.307888029396937,
+        "span": 4.35,
+        "heroPos": [
+          -3.1243492101757067,
+          0.09,
+          -19.250572511301435
+        ],
+        "heroYaw": -0.405,
+        "heroTexCol": 0,
+        "isWalking": false,
+        "actorCount": 17
+      }
+    },
+    {
+      "view": "char_showcase_side45",
+      "file": "02-char-showcase-45.jpg",
+      "bytes": 220664,
+      "tones": 180,
+      "sig": 1953546870,
+      "pose": {
+        "x": 13.652504522052773,
+        "z": 22.21039441962543,
+        "yaw": 8.307888029396937,
+        "span": 4.35,
+        "heroPos": [
+          -3.1243492101757067,
+          0.09,
+          -19.250572511301435
+        ],
+        "heroYaw": -0.405,
+        "heroTexCol": 1,
+        "isWalking": false,
+        "actorCount": 17
+      }
+    },
+    {
+      "view": "char_showcase_side90",
+      "file": "03-char-showcase-90.jpg",
+      "bytes": 214678,
+      "tones": 163,
+      "sig": 3191567194,
+      "pose": {
+        "x": 13.652504522052773,
+        "z": 22.21039441962543,
+        "yaw": 8.307888029396937,
+        "span": 4.35,
+        "heroPos": [
+          -3.1243492101757067,
+          0.09,
+          -19.250572511301435
+        ],
+        "heroYaw": -0.405,
+        "heroTexCol": 2,
+        "isWalking": false,
+        "actorCount": 17
+      }
+    },
+    {
+      "view": "char_showcase_back135",
+      "file": "04-char-showcase-135.jpg",
+      "bytes": 215962,
+      "tones": 174,
+      "sig": 998790631,
+      "pose": {
+        "x": 13.652504522052773,
+        "z": 22.21039441962543,
+        "yaw": 8.307888029396937,
+        "span": 4.35,
+        "heroPos": [
+          -3.1243492101757067,
+          0.09,
+          -19.250572511301435
+        ],
+        "heroYaw": -0.405,
+        "heroTexCol": 3,
+        "isWalking": false,
+        "actorCount": 17
+      }
+    },
+    {
+      "view": "char_showcase_back180",
+      "file": "05-char-showcase-180.jpg",
+      "bytes": 217384,
+      "tones": 189,
+      "sig": 2013680394,
+      "pose": {
+        "x": 13.652504522052773,
+        "z": 22.21039441962543,
+        "yaw": 8.307888029396937,
+        "span": 4.35,
+        "heroPos": [
+          -3.1243492101757067,
+          0.09,
+          -19.250572511301435
+        ],
+        "heroYaw": -0.405,
+        "heroTexCol": 4,
+        "isWalking": false,
+        "actorCount": 17
+      }
+    },
+    {
+      "view": "char_iso_street",
+      "file": "06-char-iso-street.jpg",
+      "bytes": 287070,
+      "tones": 126,
+      "sig": 1719750036,
+      "pose": {
+        "x": -2.9154559148374397,
+        "z": -18.927364232999782,
+        "yaw": 32.307888029396935,
+        "span": 6.2,
+        "heroPos": [
+          -3.1243492101757067,
+          0.09,
+          -19.250572511301435
+        ],
+        "heroYaw": -0.405,
+        "heroTexCol": 4,
+        "isWalking": false,
+        "actorCount": 17
+      }
+    },
+    {
+      "view": "pair_street",
+      "file": "07-pair-street.jpg",
+      "bytes": 162379,
+      "tones": 127,
+      "sig": 3410140648,
+      "pose": {
+        "x": 1.427585205540001,
+        "z": 9.776318350019261,
+        "yaw": 8.307888029396937,
+        "span": 3.24,
+        "heroPos": [
+          -3.1243492101757067,
+          0.09,
+          -19.250572511301435
+        ],
+        "heroYaw": -0.405,
+        "heroTexCol": 4,
+        "isWalking": false,
+        "actorCount": 17
+      }
+    },
+    {
+      "view": "archway_gate",
+      "file": "08-archway-gate.jpg",
+      "bytes": 187123,
+      "tones": 114,
+      "sig": 2374538592,
+      "pose": {
+        "x": -4.208663160746651,
+        "z": -27.783442090557717,
+        "yaw": 188.30788802939693,
+        "span": 6.2,
+        "heroPos": [
+          -3.1243492101757067,
+          0.09,
+          -19.250572511301435
+        ],
+        "heroYaw": -0.405,
+        "heroTexCol": 4,
+        "isWalking": false,
+        "actorCount": 17
+      }
+    },
+    {
+      "view": "W1_bamboo_tea",
+      "file": "09-W1-bamboo-tea.jpg",
+      "bytes": 206112,
+      "tones": 131,
+      "sig": 1594455100,
+      "pose": {
+        "x": -4.471535298214547,
+        "z": -24.081611700150415,
+        "yaw": 100.30788802939693,
+        "span": 6.8,
+        "heroPos": [
+          -3.1243492101757067,
+          0.09,
+          -19.250572511301435
+        ],
+        "heroYaw": -0.405,
+        "heroTexCol": 4,
+        "isWalking": false,
+        "actorCount": 17
+      }
+    },
+    {
+      "view": "W2a",
+      "file": "10-W2a-craft.jpg",
+      "bytes": 217151,
+      "tones": 167,
+      "sig": 196609635,
+      "pose": {
+        "x": -3.797368408104434,
+        "z": -19.430211480401603,
+        "yaw": 100.30788802939693,
+        "span": 5.45,
+        "heroPos": [
+          -3.1243492101757067,
+          0.09,
+          -19.250572511301435
+        ],
+        "heroYaw": -0.405,
+        "heroTexCol": 4,
+        "isWalking": false,
+        "actorCount": 17
+      }
+    },
+    {
+      "view": "E7_books",
+      "file": "11-E7-books.jpg",
+      "bytes": 282252,
+      "tones": 187,
+      "sig": 354575812,
+      "pose": {
+        "x": 3.2179007776901978,
+        "z": 4.734724340966517,
+        "yaw": -79.69211197060307,
+        "span": 8.2,
+        "heroPos": [
+          -3.1243492101757067,
+          0.09,
+          -19.250572511301435
+        ],
+        "heroYaw": -0.405,
+        "heroTexCol": 4,
+        "isWalking": false,
+        "actorCount": 17
+      }
+    },
+    {
+      "view": "QL_BAR_plaza",
+      "file": "12-QL-plaza.jpg",
+      "bytes": 286115,
+      "tones": 145,
+      "sig": 2534170286,
+      "pose": {
+        "x": 10.251606570409074,
+        "z": 20.02890567968069,
+        "yaw": 8.307888029396937,
+        "span": 14.5,
+        "heroPos": [
+          -3.1243492101757067,
+          0.09,
+          -19.250572511301435
+        ],
+        "heroYaw": -0.405,
+        "heroTexCol": 4,
+        "isWalking": false,
+        "actorCount": 17
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "name": "walk-step",
+      "before": [
+        -3.1243492101757067,
+        0.09,
+        -19.250572511301435
+      ],
+      "after": [
+        -2.737813206460663,
+        0.09,
+        -17.197436507560564
+      ]
+    }
+  ],
+  "errors": []
+}

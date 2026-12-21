@@ -1,0 +1,280 @@
+{
+  "entry": "index.html",
+  "html": "656eba0cc5613f69fd22162c084d3d520f3848a99bde261f8e680b382d4d0761",
+  "browser": "158.0.8127.108",
+  "errors": [],
+  "external": [],
+  "scenarios": {
+    "desktop1536": {
+      "initial": [
+        -43,
+        -24
+      ],
+      "orbitChecks": [
+        {
+          "name": "right_right",
+          "dYaw": -36,
+          "dElev": 0,
+          "ok": true
+        },
+        {
+          "name": "right_left",
+          "dYaw": 36,
+          "dElev": 0,
+          "ok": true
+        },
+        {
+          "name": "right_down",
+          "dYaw": 0,
+          "dElev": 16,
+          "ok": true
+        },
+        {
+          "name": "right_up",
+          "dYaw": 0,
+          "dElev": -12,
+          "ok": true
+        },
+        {
+          "name": "middle_right",
+          "dYaw": -36,
+          "dElev": 0,
+          "ok": true
+        },
+        {
+          "name": "middle_left",
+          "dYaw": 36,
+          "dElev": 0,
+          "ok": true
+        },
+        {
+          "name": "middle_down",
+          "dYaw": 0,
+          "dElev": 16,
+          "ok": true
+        },
+        {
+          "name": "middle_up",
+          "dYaw": 0,
+          "dElev": -12,
+          "ok": true
+        },
+        {
+          "name": "shift_left_right",
+          "dYaw": -36,
+          "dElev": 0,
+          "ok": true
+        },
+        {
+          "name": "shift_left_left",
+          "dYaw": 36,
+          "dElev": 0,
+          "ok": true
+        },
+        {
+          "name": "shift_left_down",
+          "dYaw": 0,
+          "dElev": 16,
+          "ok": true
+        },
+        {
+          "name": "shift_left_up",
+          "dYaw": 0,
+          "dElev": -12,
+          "ok": true
+        }
+      ],
+      "navThumbnails": [
+        {
+          "alt": "",
+          "complete": true,
+          "w": 304,
+          "h": 228
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "w": 264,
+          "h": 198
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "w": 232,
+          "h": 174
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "w": 304,
+          "h": 228
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "w": 424,
+          "h": 318
+        }
+      ],
+      "gusuWalk": {
+        "pos": [
+          -35.00110903327103,
+          -24.007898763357254
+        ],
+        "stats": "36 币\n精力 88.7　画艺 0"
+      },
+      "roofClick": {
+        "pos": [
+          -42.75,
+          -2
+        ],
+        "note": "停下脚步\n\n这里不能直接站立，走到附近的空地。\n\n散步已消耗 7.9 点精力"
+      },
+      "riverClick": {
+        "pos": [
+          1.25,
+          5
+        ],
+        "note": "停下脚步\n\n这里不能直接站立，走到附近的空地。\n\n散步已消耗 16.1 点精力"
+      },
+      "gardenTest": {
+        "doorwayEnd": [
+          -13.000626587061374,
+          -36.004457730928785
+        ],
+        "doorwayPassed": true,
+        "pondClickEnd": [
+          -18.5,
+          -39.75
+        ],
+        "pondNote": "停下脚步\n\n这里不能直接站立，走到附近的空地。\n\n散步已消耗 4.3 点精力",
+        "stoodInPond": false
+      },
+      "renminGanjiangCross": {
+        "pos": [
+          -62.00125246732046,
+          47.99108392161445
+        ],
+        "stats": "36 币\n精力 87　画艺 0"
+      }
+    },
+    "touchPortrait390": {
+      "crossedZhongan": {
+        "pos": [
+          -5.75,
+          -20.25
+        ],
+        "stats": "36 币\n精力 87.1　画艺 0"
+      }
+    },
+    "touchLandscape844": {
+      "lakeTest": {
+        "pos": [
+          92.75,
+          16.25
+        ],
+        "note": "停下脚步\n\n这里不能直接站立，走到附近的空地。\n\n散步已消耗 1.8 点精力",
+        "shoreX": 93.18
+      },
+      "xiangmenCross": {
+        "pos": [
+          17.003129065128732,
+          38.01975398918622
+        ],
+        "stats": "36 币\n精力 86　画艺 0"
+      }
+    },
+    "realtime1280": {
+      "doubleReload": {
+        "rel1Pos": [
+          -39.62064666371635,
+          0.7201900552735646
+        ],
+        "rel2Pos": [
+          -39.62064666371635,
+          0.7201900552735646
+        ],
+        "spent1": 0.5759,
+        "spent2": 1.2533,
+        "actualDist": 4.064,
+        "expectedDelta": 0.6774,
+        "actualDelta": 0.6774
+      },
+      "exhaustAndRecover": {
+        "tiredPos": [
+          -38.3054251077416,
+          1.0004831737599873
+        ],
+        "walkedDist": 4.8,
+        "restedStats": "78 币\n精力 24　画艺 0",
+        "morningClock": "第 2 天\n08:00",
+        "morningStats": "78 币\n精力 100　画艺 0"
+      }
+    },
+    "savesCompat": {
+      "oldNoWalks": {
+        "ok": true,
+        "pos": [
+          -43,
+          0
+        ],
+        "stats": "78 币\n精力 58　画艺 0"
+      },
+      "legacyRiverSnap": {
+        "rawCoord": [
+          -1,
+          5
+        ],
+        "snappedPos": [
+          1.25,
+          5
+        ],
+        "saveUntouchedBeforeClick": true,
+        "walkedOutPos": [
+          2.4955193447982893,
+          4.982027024316702
+        ]
+      },
+      "legacyBuildingSnap": {
+        "rawCoord": [
+          5.6,
+          -16
+        ],
+        "snappedPos": [
+          5.5,
+          -17.5
+        ],
+        "saveUntouched": true
+      },
+      "badSave": {
+        "warning": "旧存档无法读取。暂用新进度体验，保留原记录，本次不保存。",
+        "preservedOriginal": true
+      },
+      "storageDenied": {
+        "warning": "本次进度未保存。请保持页面打开。",
+        "moved": true
+      }
+    }
+  },
+  "defects": [],
+  "shots": [
+    "desktop-nav-menu.jpg",
+    "wide-panorama.jpg",
+    "desktop-gusu-walk.jpg",
+    "garden-doorway-pond.jpg",
+    "ganjiang-renmin-bridge.jpg",
+    "xiangmen-wall-waterside.jpg",
+    "pingjiang-willows.jpg",
+    "gate-front.jpg",
+    "gate-back-right.jpg",
+    "south-bridges-moat.jpg",
+    "audit-warn-donghuan-trees.jpg",
+    "portrait-zhongan-bridge.jpg",
+    "landscape-huxi-bridge.jpg",
+    "desktop-1280-tired.jpg",
+    "legacy-river-snap.jpg",
+    "bad-save-locked.jpg",
+    "storage-denied.jpg"
+  ],
+  "scriptPass": true
+}

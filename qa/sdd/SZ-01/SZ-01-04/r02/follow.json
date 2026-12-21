@@ -1,0 +1,773 @@
+{
+  "errors": [],
+  "external": [],
+  "runs": {
+    "mouse": {
+      "start": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          -19,
+          0.8,
+          0,
+          21.299999999999997,
+          14,
+          39
+        ],
+        "projection": [
+          0,
+          7.505733124226412e-16
+        ],
+        "position": [
+          -19,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "before": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          -15.172,
+          0.8,
+          0,
+          21.299999999999997,
+          14,
+          39
+        ],
+        "projection": [
+          0,
+          6.880255363874211e-16
+        ],
+        "position": [
+          -15.172,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "free": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          -17.00499610545718,
+          0.8,
+          1.8196026097728502,
+          21.299999999999997,
+          14,
+          39
+        ],
+        "projection": [
+          0.208333333333333,
+          0.11718749999999965
+        ],
+        "position": [
+          -15.172,
+          0
+        ],
+        "following": false,
+        "moving": true,
+        "wide": false,
+        "label": "",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "later": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          -17.00499610545718,
+          0.8,
+          1.8196026097728502,
+          21.299999999999997,
+          14,
+          39
+        ],
+        "projection": [
+          0.6839149005784694,
+          0.005254244543829176
+        ],
+        "position": [
+          -9.952,
+          0
+        ],
+        "following": false,
+        "moving": true,
+        "wide": false,
+        "label": "",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "end": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          -17.00499610545718,
+          0.8,
+          1.8196026097728502,
+          21.299999999999997,
+          14,
+          39
+        ],
+        "projection": [
+          1.4448454081706876,
+          -0.1738389641860437
+        ],
+        "position": [
+          -1.6,
+          0
+        ],
+        "following": false,
+        "moving": false,
+        "wide": false,
+        "label": "",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      }
+    },
+    "keyboard": {
+      "start": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          -19,
+          0.8,
+          0,
+          21.299999999999997,
+          14,
+          39
+        ],
+        "projection": [
+          0,
+          7.505733124226412e-16
+        ],
+        "position": [
+          -19,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "before": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          -15.172,
+          0.8,
+          0,
+          21.299999999999997,
+          14,
+          39
+        ],
+        "projection": [
+          0,
+          6.880255363874211e-16
+        ],
+        "position": [
+          -15.172,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "free": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          -15.172,
+          0.8,
+          0,
+          21.299999999999997,
+          74,
+          39
+        ],
+        "projection": [
+          2.5853080761224305e-15,
+          3.5026754579723257e-15
+        ],
+        "position": [
+          -15.172,
+          0
+        ],
+        "following": false,
+        "moving": true,
+        "wide": false,
+        "label": "",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "later": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          -15.172,
+          0.8,
+          0,
+          21.299999999999997,
+          74,
+          39
+        ],
+        "projection": [
+          0.1351011265131232,
+          -0.4447598705565141
+        ],
+        "position": [
+          -9.952,
+          0
+        ],
+        "following": false,
+        "moving": true,
+        "wide": false,
+        "label": "",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "end": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          -15.172,
+          0.8,
+          0,
+          21.299999999999997,
+          74,
+          39
+        ],
+        "projection": [
+          0.3512629289341162,
+          -1.1563756634469424
+        ],
+        "position": [
+          -1.6,
+          0
+        ],
+        "following": false,
+        "moving": false,
+        "wide": false,
+        "label": "",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      }
+    },
+    "touch": {
+      "start": {
+        "size": [
+          390,
+          844
+        ],
+        "view": [
+          -19,
+          0.8,
+          0,
+          11.4,
+          14,
+          39
+        ],
+        "projection": [
+          0,
+          4.3201494597536645e-16
+        ],
+        "position": [
+          -19,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "before": {
+        "size": [
+          390,
+          844
+        ],
+        "view": [
+          -15.172,
+          0.8,
+          0,
+          11.4,
+          14,
+          39
+        ],
+        "projection": [
+          0,
+          3.960137004774193e-16
+        ],
+        "position": [
+          -15.172,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "free": {
+        "size": [
+          390,
+          844
+        ],
+        "view": [
+          -15.298764585047897,
+          0.8,
+          -0.2858483772109826,
+          7.2,
+          14,
+          39
+        ],
+        "projection": [
+          0.014957264957265399,
+          -0.02488151658767703
+        ],
+        "position": [
+          -15.172,
+          0
+        ],
+        "following": false,
+        "moving": true,
+        "wide": false,
+        "label": "",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "later": {
+        "size": [
+          390,
+          844
+        ],
+        "view": [
+          -15.298764585047897,
+          0.8,
+          -0.2858483772109826,
+          7.2,
+          14,
+          39
+        ],
+        "projection": [
+          1.4218860680574603,
+          -0.1268902002231878
+        ],
+        "position": [
+          -9.952,
+          0
+        ],
+        "following": false,
+        "moving": true,
+        "wide": false,
+        "label": "",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "end": {
+        "size": [
+          390,
+          844
+        ],
+        "view": [
+          -15.298764585047897,
+          0.8,
+          -0.2858483772109826,
+          7.2,
+          14,
+          39
+        ],
+        "projection": [
+          3.672972153017773,
+          -0.2901040940400052
+        ],
+        "position": [
+          -1.6,
+          0
+        ],
+        "following": false,
+        "moving": false,
+        "wide": false,
+        "label": "",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      }
+    },
+    "landmark": {
+      "start": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          -19,
+          0.8,
+          0,
+          21.299999999999997,
+          14,
+          39
+        ],
+        "projection": [
+          0,
+          7.505733124226412e-16
+        ],
+        "position": [
+          -19,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "before": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          -15.172,
+          0.8,
+          0,
+          21.299999999999997,
+          14,
+          39
+        ],
+        "projection": [
+          0,
+          6.880255363874211e-16
+        ],
+        "position": [
+          -15.172,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "free": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          20,
+          5.31,
+          1.65,
+          27,
+          14,
+          39
+        ],
+        "projection": [
+          -2.498375567173326,
+          0.31749064680319533
+        ],
+        "position": [
+          -15.172,
+          0
+        ],
+        "following": false,
+        "moving": true,
+        "wide": false,
+        "label": "金鸡湖西 · 东方之门",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "later": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          20,
+          5.31,
+          1.65,
+          27,
+          14,
+          39
+        ],
+        "projection": [
+          -2.1231945530132736,
+          0.22918774527666086
+        ],
+        "position": [
+          -9.952,
+          0
+        ],
+        "following": false,
+        "moving": true,
+        "wide": false,
+        "label": "金鸡湖西 · 东方之门",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "end": {
+        "size": [
+          1536,
+          1024
+        ],
+        "view": [
+          20,
+          5.31,
+          1.65,
+          27,
+          14,
+          39
+        ],
+        "projection": [
+          -1.5229049303571904,
+          0.08790310283420573
+        ],
+        "position": [
+          -1.6,
+          0
+        ],
+        "following": false,
+        "moving": false,
+        "wide": false,
+        "label": "金鸡湖西 · 东方之门",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      }
+    },
+    "locate": {
+      "start": {
+        "size": [
+          390,
+          844
+        ],
+        "view": [
+          -19,
+          0.8,
+          0,
+          11.4,
+          14,
+          39
+        ],
+        "projection": [
+          0,
+          4.3201494597536645e-16
+        ],
+        "position": [
+          -19,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "before": {
+        "size": [
+          390,
+          844
+        ],
+        "view": [
+          -15.172,
+          0.8,
+          0,
+          11.4,
+          14,
+          39
+        ],
+        "projection": [
+          0,
+          3.960137004774193e-16
+        ],
+        "position": [
+          -15.172,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "rotated": {
+        "size": [
+          844,
+          390
+        ],
+        "view": [
+          -15.172,
+          0.8,
+          0,
+          26,
+          14,
+          39
+        ],
+        "projection": [
+          0,
+          8.132000442303711e-16
+        ],
+        "position": [
+          -15.172,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "free": {
+        "size": [
+          844,
+          390
+        ],
+        "view": [
+          0,
+          1,
+          0,
+          62.758974358974356,
+          6,
+          42
+        ],
+        "projection": [
+          -0.4808519052660322,
+          0.0629344258203154
+        ],
+        "position": [
+          -15.172,
+          0
+        ],
+        "following": false,
+        "moving": true,
+        "wide": true,
+        "label": "苏州 · 全景",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "later": {
+        "size": [
+          844,
+          390
+        ],
+        "view": [
+          0,
+          1,
+          0,
+          62.758974358974356,
+          6,
+          42
+        ],
+        "projection": [
+          -0.3154124809654332,
+          0.03775487597741936
+        ],
+        "position": [
+          -9.952,
+          0
+        ],
+        "following": false,
+        "moving": true,
+        "wide": true,
+        "label": "苏州 · 全景",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "resumed": {
+        "size": [
+          844,
+          390
+        ],
+        "view": [
+          -9.952,
+          0.8,
+          0,
+          26,
+          14,
+          39
+        ],
+        "projection": [
+          1.3664283380001927e-16,
+          8.132000442303711e-16
+        ],
+        "position": [
+          -9.952,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "bridge": {
+        "size": [
+          844,
+          390
+        ],
+        "view": [
+          -3.999999999999999,
+          0.8,
+          0,
+          26,
+          14,
+          39
+        ],
+        "projection": [
+          1.708035422500241e-16,
+          7.023091291080477e-16
+        ],
+        "position": [
+          -3.999999999999999,
+          0
+        ],
+        "following": true,
+        "moving": true,
+        "wide": false,
+        "label": "跟随中 · 前往平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      },
+      "end": {
+        "size": [
+          844,
+          390
+        ],
+        "view": [
+          -1.6,
+          0.8,
+          0,
+          26,
+          14,
+          39
+        ],
+        "projection": [
+          1.708035422500241e-16,
+          7.023091291080477e-16
+        ],
+        "position": [
+          -1.6,
+          0
+        ],
+        "following": false,
+        "moving": false,
+        "wide": false,
+        "label": "我的位置 · 平江路",
+        "save": "{\"version\":1,\"birth\":\"gusu\",\"city\":\"suzhou\",\"choices\":[\"shop\",\"studio\"]}"
+      }
+    }
+  },
+  "pass": true
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "file": "package.json",
+    "expected": "ade924ffdf7994f932f2c98488dd0e896e57a4c4c0f01cf177a4d15f8dba5f33",
+    "actual": "ade924ffdf7994f932f2c98488dd0e896e57a4c4c0f01cf177a4d15f8dba5f33"
+  },
+  {
+    "file": "tools/browser.mjs",
+    "expected": "ff28bf3d5c803a0ee230827de184e46f9e6a4ef9e9011823612b014eb4f82aa3",
+    "actual": "ff28bf3d5c803a0ee230827de184e46f9e6a4ef9e9011823612b014eb4f82aa3"
+  },
+  {
+    "file": "tools/desktop.mjs",
+    "expected": "bf537a874d15e496383728c00822fe20a49011ec8134d2282b1b1bd942bd8c71",
+    "actual": "bf537a874d15e496383728c00822fe20a49011ec8134d2282b1b1bd942bd8c71"
+  },
+  {
+    "file": "README.md",
+    "expected": "442fe04434bd959656c74a2d7a7f00d5e952eeecee51073780c55dac343644d8",
+    "actual": "442fe04434bd959656c74a2d7a7f00d5e952eeecee51073780c55dac343644d8"
+  },
+  {
+    "file": "index.html",
+    "expected": "bedffa6dc859a968b22ef489c9508da42206ed9266c9541e7001634ea6c5aa94",
+    "actual": "bedffa6dc859a968b22ef489c9508da42206ed9266c9541e7001634ea6c5aa94"
+  },
+  {
+    "file": "output/build/suzhou.glb",
+    "expected": "5df7fdd7cbcd0448ba2ec2ebebb10853b3ea519e1a61efd04d655eebc666888a",
+    "actual": "5df7fdd7cbcd0448ba2ec2ebebb10853b3ea519e1a61efd04d655eebc666888a"
+  },
+  {
+    "file": "src/journey.mjs",
+    "expected": "a73f2cf458365de95c338b0d415ad643ef9c7949932970b3d2422231a271580f",
+    "actual": "a73f2cf458365de95c338b0d415ad643ef9c7949932970b3d2422231a271580f"
+  },
+  {
+    "file": "src/walker.mjs",
+    "expected": "b622a502ad669ca040bd7df16add48e7066cfec3b796a0271eb569a846513c76",
+    "actual": "b622a502ad669ca040bd7df16add48e7066cfec3b796a0271eb569a846513c76"
+  },
+  {
+    "file": "src/travel.mjs",
+    "expected": "2a64bff34ff573b1130de7c4f65b12e4a900c19c6dc1d0290d6fb42721836d6e",
+    "actual": "2a64bff34ff573b1130de7c4f65b12e4a900c19c6dc1d0290d6fb42721836d6e"
+  },
+  {
+    "file": "src/main.mjs",
+    "expected": "683e3819b5c9a6db8aad57f0ec66357ef84a401f52e8f1e95c9c212d40f39bdc",
+    "actual": "683e3819b5c9a6db8aad57f0ec66357ef84a401f52e8f1e95c9c212d40f39bdc"
+  },
+  {
+    "file": "src/camera.mjs",
+    "expected": "2592f15a22b273e7546304bf9161552edad6ad64e4ae1f4fc8db910d8cd4be29",
+    "actual": "2592f15a22b273e7546304bf9161552edad6ad64e4ae1f4fc8db910d8cd4be29"
+  },
+  {
+    "file": "tools/travel.mjs",
+    "expected": "e5196270da1cd5fa5783de4e0fc6ba995bd3c654193ded5a2593e849ba4027de",
+    "actual": "e5196270da1cd5fa5783de4e0fc6ba995bd3c654193ded5a2593e849ba4027de"
+  },
+  {
+    "file": "tools/follow.mjs",
+    "expected": "a7236a6f7be579a41ecbe412c6070c607f7ffd6c8e7bf01f38998dcb3b01e427",
+    "actual": "a7236a6f7be579a41ecbe412c6070c607f7ffd6c8e7bf01f38998dcb3b01e427"
+  },
+  {
+    "file": "D:\\games\\18city\\output\\sdd\\SZ-01\\SZ-01-06\\r01\\build\\index.html",
+    "expected": "bedffa6dc859a968b22ef489c9508da42206ed9266c9541e7001634ea6c5aa94",
+    "actual": "bedffa6dc859a968b22ef489c9508da42206ed9266c9541e7001634ea6c5aa94"
+  },
+  {
+    "file": "D:\\games\\18city\\output\\sdd\\SZ-01\\SZ-01-06\\r01\\build\\suzhou.glb",
+    "expected": "5df7fdd7cbcd0448ba2ec2ebebb10853b3ea519e1a61efd04d655eebc666888a",
+    "actual": "5df7fdd7cbcd0448ba2ec2ebebb10853b3ea519e1a61efd04d655eebc666888a"
+  }
+]

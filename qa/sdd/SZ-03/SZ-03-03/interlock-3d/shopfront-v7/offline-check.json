@@ -1,0 +1,679 @@
+{
+  "offline": true,
+  "externalRequests": [],
+  "frames": [
+    {
+      "view": "pair_street",
+      "width": 1536,
+      "height": 1024,
+      "tones": 71,
+      "signature": 1863583384,
+      "fits": true,
+      "file": "pairs/1536-pair_street.jpg",
+      "bytes": 148581,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "pair_gate",
+      "width": 1536,
+      "height": 1024,
+      "tones": 84,
+      "signature": 2473774292,
+      "fits": true,
+      "file": "pairs/1536-pair_gate.jpg",
+      "bytes": 192242,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "pair_joint",
+      "width": 1536,
+      "height": 1024,
+      "tones": 70,
+      "signature": 324501771,
+      "fits": true,
+      "file": "pairs/1536-pair_joint.jpg",
+      "bytes": 146705,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "pair_bridge",
+      "width": 1536,
+      "height": 1024,
+      "tones": 88,
+      "signature": 1353803484,
+      "fits": true,
+      "file": "pairs/1536-pair_bridge.jpg",
+      "bytes": 203792,
+      "foot": 0.25098949204932103,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "overview",
+      "width": 1536,
+      "height": 1024,
+      "tones": 178,
+      "signature": 717702627,
+      "fits": true,
+      "file": "01-interlock-overview.jpg",
+      "bytes": 540433,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "archway",
+      "width": 1536,
+      "height": 1024,
+      "tones": 151,
+      "signature": 3506273699,
+      "fits": true,
+      "file": "02-archway-narrow-canyon.jpg",
+      "bytes": 345211,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "west_thin",
+      "width": 1536,
+      "height": 1024,
+      "tones": 155,
+      "signature": 2242297166,
+      "fits": true,
+      "file": "03-west-thin-row-and-dock.jpg",
+      "bytes": 521291,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "e5_pocket",
+      "width": 1536,
+      "height": 1024,
+      "tones": 154,
+      "signature": 3894804657,
+      "fits": true,
+      "file": "04-e5-street-pocket-view.jpg",
+      "bytes": 467981,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "e5_anatomy",
+      "width": 1536,
+      "height": 1024,
+      "tones": 136,
+      "signature": 191256667,
+      "fits": true,
+      "file": "05-e5-interlock-anatomy.jpg",
+      "bytes": 396971,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "e5_well_zoom",
+      "width": 1536,
+      "height": 1024,
+      "tones": 99,
+      "signature": 3470714943,
+      "fits": true,
+      "file": "06-e5-platform-and-well-zoom.jpg",
+      "bytes": 288742,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "garden_guojielou",
+      "width": 1536,
+      "height": 1024,
+      "tones": 133,
+      "signature": 2630548705,
+      "fits": true,
+      "file": "07-garden-beinong-guojielou.jpg",
+      "bytes": 451645,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "qilin_plaza",
+      "width": 1536,
+      "height": 1024,
+      "tones": 190,
+      "signature": 3289284883,
+      "fits": true,
+      "file": "08-qilin-plaza-waterside.jpg",
+      "bytes": 433639,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "archway_gate",
+      "width": 1536,
+      "height": 1024,
+      "tones": 97,
+      "signature": 2710752332,
+      "fits": true,
+      "file": "details/archway_gate.jpg",
+      "bytes": 181268,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "W1_bamboo_tea",
+      "width": 1536,
+      "height": 1024,
+      "tones": 112,
+      "signature": 2426383824,
+      "fits": true,
+      "file": "details/W1_bamboo_tea.jpg",
+      "bytes": 202671,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "W2a",
+      "width": 1536,
+      "height": 1024,
+      "tones": 154,
+      "signature": 3398602593,
+      "fits": true,
+      "file": "details/W2a.jpg",
+      "bytes": 210464,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "W2a_craft_zoom",
+      "width": 1536,
+      "height": 1024,
+      "tones": 123,
+      "signature": 707755149,
+      "fits": true,
+      "file": "details/W2a_craft_zoom.jpg",
+      "bytes": 188249,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "W2b_ter",
+      "width": 1536,
+      "height": 1024,
+      "tones": 142,
+      "signature": 1647607978,
+      "fits": true,
+      "file": "details/W2b_ter.jpg",
+      "bytes": 193638,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "W3_meihua",
+      "width": 1536,
+      "height": 1024,
+      "tones": 137,
+      "signature": 305727819,
+      "fits": true,
+      "file": "details/W3_meihua.jpg",
+      "bytes": 224004,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "W4_pottery",
+      "width": 1536,
+      "height": 1024,
+      "tones": 112,
+      "signature": 1448853267,
+      "fits": true,
+      "file": "details/W4_pottery.jpg",
+      "bytes": 217765,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "W5_main",
+      "width": 1536,
+      "height": 1024,
+      "tones": 122,
+      "signature": 3134377048,
+      "fits": true,
+      "file": "details/W5_main.jpg",
+      "bytes": 222130,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "W6_sachet",
+      "width": 1536,
+      "height": 1024,
+      "tones": 120,
+      "signature": 975026685,
+      "fits": true,
+      "file": "details/W6_sachet.jpg",
+      "bytes": 208011,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "E2_sweet",
+      "width": 1536,
+      "height": 1024,
+      "tones": 174,
+      "signature": 3325038657,
+      "fits": true,
+      "file": "details/E2_sweet.jpg",
+      "bytes": 241639,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "E3_yogurt",
+      "width": 1536,
+      "height": 1024,
+      "tones": 156,
+      "signature": 2129423218,
+      "fits": true,
+      "file": "details/E3_yogurt.jpg",
+      "bytes": 252318,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "E4_cheek",
+      "width": 1536,
+      "height": 1024,
+      "tones": 149,
+      "signature": 3560281567,
+      "fits": true,
+      "file": "details/E4_cheek.jpg",
+      "bytes": 244140,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "E5_front",
+      "width": 1536,
+      "height": 1024,
+      "tones": 176,
+      "signature": 654038579,
+      "fits": true,
+      "file": "details/E5_front.jpg",
+      "bytes": 257969,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "E6_shengjian",
+      "width": 1536,
+      "height": 1024,
+      "tones": 149,
+      "signature": 1624751646,
+      "fits": true,
+      "file": "details/E6_shengjian.jpg",
+      "bytes": 255261,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "E7_books",
+      "width": 1536,
+      "height": 1024,
+      "tones": 191,
+      "signature": 570497368,
+      "fits": true,
+      "file": "details/E7_books.jpg",
+      "bytes": 281174,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "E8_alley_corner",
+      "width": 1536,
+      "height": 1024,
+      "tones": 162,
+      "signature": 3862141114,
+      "fits": true,
+      "file": "details/E8_alley_corner.jpg",
+      "bytes": 257744,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "QL_BAR_plaza",
+      "width": 1536,
+      "height": 1024,
+      "tones": 153,
+      "signature": 1837432952,
+      "fits": true,
+      "file": "details/QL_BAR_plaza.jpg",
+      "bytes": 287122,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "west_row",
+      "width": 1536,
+      "height": 1024,
+      "tones": 170,
+      "signature": 1240851426,
+      "fits": true,
+      "file": "details/west_row.jpg",
+      "bytes": 345604,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "pair_street",
+      "width": 390,
+      "height": 844,
+      "tones": 91,
+      "signature": 1576955031,
+      "fits": true,
+      "file": "pairs/390-pair_street.jpg",
+      "bytes": 61439,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "pair_gate",
+      "width": 390,
+      "height": 844,
+      "tones": 100,
+      "signature": 842872240,
+      "fits": true,
+      "file": "pairs/390-pair_gate.jpg",
+      "bytes": 69330,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "pair_joint",
+      "width": 390,
+      "height": 844,
+      "tones": 82,
+      "signature": 3581115201,
+      "fits": true,
+      "file": "pairs/390-pair_joint.jpg",
+      "bytes": 61646,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "pair_bridge",
+      "width": 390,
+      "height": 844,
+      "tones": 149,
+      "signature": 3887424389,
+      "fits": true,
+      "file": "pairs/390-pair_bridge.jpg",
+      "bytes": 71205,
+      "foot": 0.25098949204932103,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "E5_front",
+      "width": 390,
+      "height": 844,
+      "tones": 171,
+      "signature": 991870939,
+      "fits": true,
+      "file": "details/390-E5_front.jpg",
+      "bytes": 72634,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "pair_street",
+      "width": 844,
+      "height": 390,
+      "tones": 77,
+      "signature": 499619493,
+      "fits": true,
+      "file": "pairs/844-pair_street.jpg",
+      "bytes": 53310,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "pair_gate",
+      "width": 844,
+      "height": 390,
+      "tones": 102,
+      "signature": 1099453305,
+      "fits": true,
+      "file": "pairs/844-pair_gate.jpg",
+      "bytes": 68149,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "pair_joint",
+      "width": 844,
+      "height": 390,
+      "tones": 71,
+      "signature": 4027695482,
+      "fits": true,
+      "file": "pairs/844-pair_joint.jpg",
+      "bytes": 57427,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "pair_bridge",
+      "width": 844,
+      "height": 390,
+      "tones": 102,
+      "signature": 2906973754,
+      "fits": true,
+      "file": "pairs/844-pair_bridge.jpg",
+      "bytes": 64124,
+      "foot": 0.25098949204932103,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "view": "W2a",
+      "width": 844,
+      "height": 390,
+      "tones": 177,
+      "signature": 2964952193,
+      "fits": true,
+      "file": "details/844-W2a.jpg",
+      "bytes": 70091,
+      "foot": 0.09,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "errors": [],
+  "interactions": [
+    {
+      "name": "desktop-left",
+      "prop": "x",
+      "before": 2.1241739130145962,
+      "after": 1.9681031049865523
+    },
+    {
+      "name": "desktop-right",
+      "prop": "yaw",
+      "before": -15.71235876786796,
+      "after": 320.28764123213205
+    },
+    {
+      "name": "desktop-zoom",
+      "prop": "span",
+      "before": 3.48,
+      "after": 3.8976
+    },
+    {
+      "name": "touch-pan-390",
+      "prop": "x",
+      "before": 2.1241739130145962,
+      "after": 1.6517430817737602
+    },
+    {
+      "name": "touch-pan-844",
+      "prop": "x",
+      "before": 2.1241739130145962,
+      "after": 1.9058705668251104
+    }
+  ]
+}
