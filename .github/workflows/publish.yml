@@ -55,7 +55,7 @@ jobs:
         env:
           BUTLER_API_KEY: ${{ secrets.ITCH_API_KEY }}
           ITCH_USER: ${{ secrets.ITCH_USER }}
-          ITCH_GAME: ${{ vars.ITCH_GAME || 'two-sided-suzhou' }}
+          ITCH_GAME: ${{ vars.ITCH_GAME || 'alley-of-a-hundred-tales' }}
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$BUTLER_API_KEY" ] || [ -z "$ITCH_USER" ]; then
@@ -64,15 +64,15 @@ jobs:
           fi
           curl -fSL -o butler.zip https://github.com/itchio/butler/releases/latest/download/butler-linux-amd64.zip
           unzip -q butler.zip && chmod +x butler
-          if [ ! -f output/two-sided-suzhou-collector-edition.zip ]; then
-            gh release download v1.0.0 -p "two-sided-suzhou-collector-edition.zip" -D output || true
+          if [ ! -f output/alley-of-a-hundred-tales-collector-edition.zip ]; then
+            gh release download v1.0.0 -p "alley-of-a-hundred-tales-collector-edition.zip" -D output || true
           fi
           ./butler push output/dist-demo "$ITCH_USER/$ITCH_GAME:html5-demo" --userversion "1.0.0"
-          ./butler push output/two-sided-suzhou-itch-full.zip "$ITCH_USER/$ITCH_GAME:full-edition" --userversion "1.0.0"
-          if [ -f output/two-sided-suzhou-collector-edition.zip ]; then
-            ./butler push output/two-sided-suzhou-collector-edition.zip "$ITCH_USER/$ITCH_GAME:collector-edition" --userversion "1.0.0"
+          ./butler push output/alley-of-a-hundred-tales-itch-full.zip "$ITCH_USER/$ITCH_GAME:full-edition" --userversion "1.0.0"
+          if [ -f output/alley-of-a-hundred-tales-collector-edition.zip ]; then
+            ./butler push output/alley-of-a-hundred-tales-collector-edition.zip "$ITCH_USER/$ITCH_GAME:collector-edition" --userversion "1.0.0"
           fi
-          ./butler push output/two-sided-suzhou-clay-kit.zip "$ITCH_USER/$ITCH_GAME:clay-asset-kit" --userversion "1.0.0"
+          ./butler push output/alley-of-a-hundred-tales-clay-kit.zip "$ITCH_USER/$ITCH_GAME:clay-asset-kit" --userversion "1.0.0"
 
   deploy-pages:
     if: github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/tags/')

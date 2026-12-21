@@ -21,7 +21,7 @@ function packItchHtml5(zipName, distDir, { includeOfflineFallback = false } = {}
   ]
   if (includeOfflineFallback) {
     runtimeFiles.push(['pingjiang-north.js', 'pingjiang-north.js'])
-    if (existsSync('启动双面苏州.cmd')) runtimeFiles.push(['启动双面苏州.cmd', '启动双面苏州.cmd'])
+    if (existsSync('启动水巷百事.cmd')) runtimeFiles.push(['启动水巷百事.cmd', '启动水巷百事.cmd'])
   }
   const entries = {}
   const hashes = {}
@@ -72,11 +72,11 @@ function packClayAssetKit() {
     hashes[f] = sha(bytes)
   }
   entries['SHA256.json'] = strToU8(JSON.stringify(hashes, null, 2))
-  const outPath = 'output/two-sided-suzhou-clay-kit.zip'
+  const outPath = 'output/alley-of-a-hundred-tales-clay-kit.zip'
   const zipped = zipSync(entries, { level: 9, mtime: new Date(2026, 11, 20, 0, 0, 0) })
   write(outPath, zipped)
   return {
-    name: 'two-sided-suzhou-clay-kit',
+    name: 'alley-of-a-hundred-tales-clay-kit',
     path: outPath,
     files: kitFiles.length,
     bytes: zipped.byteLength,
@@ -108,12 +108,12 @@ function packCustomArchive(zipName, pairs, level = 6) {
 
 mkdirSync('output', { recursive: true })
 const summary = [
-  packItchHtml5('two-sided-suzhou-itch-demo', 'output/dist-demo'),
-  packItchHtml5('two-sided-suzhou-itch-full', 'output/dist-full', { includeOfflineFallback: true }),
+  packItchHtml5('alley-of-a-hundred-tales-itch-demo', 'output/dist-demo'),
+  packItchHtml5('alley-of-a-hundred-tales-itch-full', 'output/dist-full', { includeOfflineFallback: true }),
   packClayAssetKit()
 ]
 
-const artbookPdf = 'output/collector/two-sided-suzhou-artbook-bilingual.pdf'
+const artbookPdf = 'output/collector/alley-of-a-hundred-tales-artbook-bilingual.pdf'
 const ostManifestPath = 'output/collector/ost/ost-manifest.json'
 if (existsSync(artbookPdf) && existsSync(ostManifestPath)) {
   const ostList = JSON.parse(read(ostManifestPath, 'utf8'))
@@ -123,9 +123,9 @@ if (existsSync(artbookPdf) && existsSync(ostManifestPath)) {
     ['OST/TRACKLIST-README.md', 'output/collector/ost/TRACKLIST-README.md'],
     ['OST/ost-manifest.json', ostManifestPath]
   ]
-  summary.push(packCustomArchive('two-sided-suzhou-ost-pack', ostPairs, 6))
-  summary.push(packCustomArchive('two-sided-suzhou-collector-edition', [
-    ['Two-Sided-Suzhou-Artbook-Bilingual.pdf', artbookPdf],
+  summary.push(packCustomArchive('alley-of-a-hundred-tales-ost-pack', ostPairs, 6))
+  summary.push(packCustomArchive('alley-of-a-hundred-tales-collector-edition', [
+    ['Alley-of-a-Hundred-Tales-Artbook-Bilingual.pdf', artbookPdf],
     ['Artbook-Web-Preview.html', 'output/collector/artbook-preview.html'],
     ...ostPairs
   ], 6))

@@ -50,7 +50,7 @@ try {
   assert.equal(errors.length, 0, errors.join(' | '))
 
   const cards = stopsMeta.map((m, i) => `<figure style="margin:0;background:#fffdf8;border:1.5px solid #dccaa8;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.08)"><img src="stop-${String(i + 1).padStart(2, '0')}.png" style="width:100%;display:block"><figcaption style="padding:12px 15px"><small style="color:#b9402e;font-weight:700">${m.tag}</small><h3 style="margin:4px 0;font-size:16px">${m.title}</h3><p style="margin:0;color:#5a6268;font-size:13px">${m.note}</p></figcaption></figure>`).join('')
-  writeFileSync(outPath('index.html'), `<!doctype html><meta charset="utf-8"><title>双面苏州 · 11 幕实机演出与蝴蝶效应图鉴</title><body style="margin:0;padding:28px;background:#f4ede0;color:#283036;font-family:system-ui,sans-serif"><h1 style="margin:0 0 6px">双面苏州 · 用脚投票 & 7 处 3D 蝴蝶效应实机巡览图鉴</h1><p style="margin:0 0 20px;color:#3f848c;font-weight:600">全部 11 幕均由实机 WebGL 真实交互点击并截取（零报错通过）</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px">${cards}</div></body>`)
+  writeFileSync(outPath('index.html'), `<!doctype html><meta charset="utf-8"><title>Alley of a Hundred Tales · 水巷百事 · 11 幕实机演出与蝴蝶效应图鉴</title><body style="margin:0;padding:28px;background:#f4ede0;color:#283036;font-family:system-ui,sans-serif"><h1 style="margin:0 0 6px">Alley of a Hundred Tales · 水巷百事 · 用脚投票 & 7 处 3D 蝴蝶效应实机巡览图鉴</h1><p style="margin:0 0 20px;color:#3f848c;font-weight:600">全部 11 幕均由实机 WebGL 真实交互点击并截取（零报错通过）</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px">${cards}</div></body>`)
   console.log('TOUR_CLOSED_LOOP_PASS', JSON.stringify({ verifiedStops: summary.length, items: summary }))
 } finally {
   await browser.close()

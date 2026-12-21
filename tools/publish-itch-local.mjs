@@ -15,20 +15,20 @@ const FILES = {
     F('output/itch-kit/shot-night-lanterns.png'),
     F('output/qa/loft-dialog.png')
   ].filter(existsSync),
-  demoZip: F('output/two-sided-suzhou-itch-demo.zip'),
-  fullZip: F('output/two-sided-suzhou-itch-full.zip'),
-  artbookPdf: F('output/collector/two-sided-suzhou-artbook-bilingual.pdf'),
-  clayZip: F('output/two-sided-suzhou-clay-kit.zip')
+  demoZip: F('output/alley-of-a-hundred-tales-itch-demo.zip'),
+  fullZip: F('output/alley-of-a-hundred-tales-itch-full.zip'),
+  collectorZip: F('output/alley-of-a-hundred-tales-collector-edition.zip'),
+  clayZip: F('output/alley-of-a-hundred-tales-clay-kit.zip')
 }
 
-const DESC_HTML = `<h3>双面苏州 · Two-Sided Suzhou</h3>
-<p>一款基于<strong>双釉手捏黏土 + HD-2D 纸片人</strong>美学的单机 3D 空间生活情境剧（原生支持 <b>中文 / English</b> 即时切换与 WebAudio 江南声景）。</p>
+const DESC_HTML = `<h3>Alley of a Hundred Tales · 水巷百事</h3>
+<p>An immersive <strong>3D Dual-Glaze Clay &amp; HD-2D</strong> life drama set between Suzhou's thousand-year Pingjiang water-alley and modern celadon-glazed Jinji Lake—packed with <b>organic rumors, multi-day storylines, and cross-city quests</b> (instant <b>EN / 中文</b> switch + Jiangnan WebAudio).</p>
 <ul>
-<li><b>85% 千年平江水巷 + 15% 青白瓷金鸡湖新城</b>：首帧直入 1:1 青石板河街与 9 处可推门细作室内；乘轨交 1 号线向东几站即达金鸡湖畔，东仰东方之门，西望相门五级宝塔，古今两千年一镜同框。</li>
-<li><b>无剧终倒计时 · 用脚投票</b>：无 22:00 宵禁、无头顶感叹号任务标。午后在评弹书场接听东城急电，用真实脚步决定赶地铁立项还是稳坐水巷邂逅奇遇。</li>
-<li><b>7 处 3D 蝴蝶效应</b>：盘下临河吉铺更换 3D 木雕店招、登台挂出书场水牌、熟客赠青白瓷镇纸与泥塑琵琶、点亮船首荷花夜灯与金鸡湖双面绣大屏风。</li>
+<li><b>No Quest Markers, Real Leads Everywhere</b>: Overhear gossip over morning pan-fried buns, spot unlit amber alley lanterns after dusk, and answer an urgent Jinji Lake boardroom phone call mid-Pingtan ballad—<b>vote with your feet</b> across Metro Line 1 in 55 in-game minutes.</li>
+<li><b>Multi-Day Regulars &amp; 4-Space Silk Mystery</b>: Lease a canal storefront (zero spreadsheet grind) to host returning regulars Su Lan, A-Ning, Old Zhou &amp; Matthew across 9 episodes; or follow the amber-lantern back-alley lead through pine-shadow curios and night sculling boats to unveil the split Double-Silk scroll at Jinji Lake.</li>
+<li><b>7 Living 3D Butterfly Effects</b>: Re-carve your shopfront wooden plaque, list your name on the teahouse stage bill, receive a celadon Gate paperweight and clay pipa, light twin lotus bow-lamps, and erect a gold-silk pavilion screen.</li>
 </ul>
-<p><b>Two-Sided Suzhou</b> is an open-ended 3D Dual-Glaze Clay &amp; HD-2D slice-of-life drama (instant 中文 / EN toggle + Jiangnan WebAudio). Stroll 1:1 Pingjiang Road across 9 handcrafted interiors, or hop Metro Line 1 four stops east to celadon-glazed Jinji Lake. Vote with your feet—no ending cap, no curfew, zero quest markers, and 7 butterfly-effect world mutations in 3D.</p>`
+<p><b>《水巷百事》</b>是一款基于<strong>双釉手捏黏土 + HD-2D 纸片人</strong>美学的沉浸式 3D 姑苏生活情境剧（原生支持 <b>EN / 中文</b> 即时切换与 WebAudio 江南声景）：无页游感叹号与剧终倒计时，但步步皆有风声委托与跨城悬念可追——早茶听风声接单、清音茶馆 55 分钟跨城急电用脚投票、盘租旺铺接待三位熟客 9 幕跨日连续剧、夜巷琥珀灯直通金鸡湖展厅的四环双面绣奇案，并将你的抉择永久刻进 7 处 3D 空间实体。</p>`
 
 async function showBanner(page, msg) {
   await page.evaluate(text => {
@@ -36,11 +36,34 @@ async function showBanner(page, msg) {
     if (!el) {
       el = document.createElement('div')
       el.id = 'tssz-pub-toast'
-      el.style.cssText = 'position:fixed;top:14px;right:14px;z-index:2147483647;max-width:390px;background:#2b5962;color:#fff8ea;border:2px solid #f0c86e;border-radius:12px;padding:10px 14px;font:600 13px/1.45 system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.35);pointer-events:none;'
+      el.style.cssText = 'position:fixed;top:14px;right:14px;z-index:2147483647;max-width:410px;background:#2b5962;color:#fff8ea;border:2px solid #f0c86e;border-radius:12px;padding:10px 14px;font:600 13px/1.45 system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.35);pointer-events:none;'
       document.documentElement.appendChild(el)
     }
-    el.textContent = '【双面苏州 · 自动上架】' + text
+    el.textContent = '【Alley of a Hundred Tales · 水巷百事】' + text
   }, msg).catch(() => {})
+}
+
+async function smartUpload(page, inputSel, btnSel, files) {
+  const list = Array.isArray(files) ? files.filter(Boolean) : [files].filter(Boolean)
+  if (!list.length) return false
+  const inp = page.locator(inputSel).first()
+  if (await inp.count().catch(() => 0) > 0) {
+    try {
+      await inp.setInputFiles(list, { timeout: 6000 })
+      return true
+    } catch {}
+  }
+  const btn = page.locator(btnSel).first()
+  if (await btn.count().catch(() => 0) > 0) {
+    await btn.scrollIntoViewIfNeeded().catch(() => {})
+    const [chooser] = await Promise.all([
+      page.waitForEvent('filechooser', { timeout: 15000 }),
+      btn.click()
+    ])
+    await chooser.setFiles(list)
+    return true
+  }
+  return false
 }
 
 let ctx
@@ -73,17 +96,17 @@ while (Date.now() < deadline) {
     const loggedIn = await page.locator('a[href*="/dashboard"], .user_panel, .header_user_menu').count().catch(() => 0)
     if (loggedIn > 0) await page.goto(URL_BASE + '/game/new', { waitUntil: 'domcontentloaded' }).catch(() => {})
   }
-  await showBanner(page, '请在此本地窗口登录你的 itch.io 账号（本机网络直连过验证）；登录成功后将自动填表并上传全套发行包…')
+  await showBanner(page, '请在此本地窗口登录你的 itch.io 账号（登录成功后将自动填表并上传全套发行包）…')
   await page.waitForTimeout(1000)
 }
 
-await showBanner(page, '已检测到登录成功！正在自动填写《双面苏州》项目信息、分类与 HTML5 模式…')
-await page.locator('input[name="game[title]"]').fill('双面苏州 · Two-Sided Suzhou')
+await showBanner(page, '已检测到登录成功！正在自动填写项目信息、分类与 HTML5 模式…')
+await page.locator('input[name="game[title]"]').fill('Alley of a Hundred Tales · 水巷百事')
 const slugEl = page.locator('input[name="game[slug]"]')
-if (await slugEl.count()) await slugEl.fill('two-sided-suzhou').catch(() => {})
+if (await slugEl.count()) await slugEl.fill('alley-of-a-hundred-tales').catch(() => {})
 const shortEl = page.locator('input[name="game[short_text]"]')
 if (await shortEl.count()) {
-  await shortEl.fill('HD-2D Dual-Glaze Clay slice-of-life drama across Pingjiang Road & Jinji Lake · 双釉黏土姑苏双城生活剧（中/EN）')
+  await shortEl.fill('Immersive 3D Dual-Glaze Clay life drama packed with canal rumors, multi-day regulars & cross-city quests · 沉浸式双釉黏土姑苏水巷百态剧（EN/中）')
 }
 await page.locator('select[name="game[classification]"]').selectOption('game').catch(() => {})
 await page.locator('select[name="game[type]"]').selectOption('html').catch(async () => {
@@ -92,33 +115,56 @@ await page.locator('select[name="game[type]"]').selectOption('html').catch(async
     if (sel) { sel.value = 'html'; sel.dispatchEvent(new Event('change', { bubbles: true })) }
   })
 })
-await page.waitForTimeout(500)
+await page.locator('select[name="game[genre]"]').selectOption('rpg').catch(() => {})
+await page.waitForTimeout(600)
 
-await showBanner(page, '正在从本机上传 630×500 双面绣封面图与 4 张高清实机截图…')
-const coverInput = page.locator('.cover_image_uploader input[type="file"], .edit_game_cover_col input[type="file"]').first()
-if (existsSync(FILES.cover) && await coverInput.count()) await coverInput.setInputFiles(FILES.cover).catch(() => {})
-const shotInput = page.locator('.screenshot_list_widget input[type="file"], .screenshots_col input[type="file"]').first()
-if (FILES.shots.length && await shotInput.count()) await shotInput.setInputFiles(FILES.shots).catch(() => {})
+await showBanner(page, '正在从本机上传 630×500 新封面图与 4 张高清实机截图…')
+if (existsSync(FILES.cover)) {
+  const okCover = await smartUpload(
+    page,
+    '.cover_image_uploader input[type="file"], .edit_game_cover_col input[type="file"]',
+    '.edit_game_cover_col .upload_btn, .cover_image_uploader .upload_btn, button:has-text("Upload Cover Image"), a:has-text("Upload Cover Image")',
+    FILES.cover
+  ).catch(() => false)
+  console.log('COVER_UPLOADED=' + okCover)
+}
+if (FILES.shots.length) {
+  const okShots = await smartUpload(
+    page,
+    '.screenshot_list_widget input[type="file"], .screenshots_col input[type="file"]',
+    '.screenshots_col .upload_btn, .screenshot_list_widget .upload_btn, button:has-text("Add screenshots"), a:has-text("Add screenshots")',
+    FILES.shots
+  ).catch(() => false)
+  console.log('SHOTS_UPLOADED=' + okShots)
+}
 await page.waitForTimeout(1500)
 
-await showBanner(page, '正在从本机高速上传 HTML5 网页直玩包、完整正式版、双语设定集与黏土 3D 资产包…')
-const upInput = page.locator('.upload_list_widget input[type="file"], .uploads input[type="file"]').first()
-const toUpload = [FILES.demoZip, FILES.fullZip, FILES.artbookPdf, FILES.clayZip].filter(existsSync)
-await upInput.setInputFiles(toUpload)
+await showBanner(page, '正在从本机上传 HTML5 网页直玩包、完整正式版、数字典藏版与黏土 3D 资产包…')
+const toUpload = [FILES.demoZip, FILES.fullZip, FILES.collectorZip, FILES.clayZip].filter(existsSync)
+const okFiles = await smartUpload(
+  page,
+  '.upload_list_widget input[type="file"], .uploads input[type="file"], .uploader input[type="file"]',
+  '.upload_list_widget .upload_btn, .uploads .upload_btn, .uploader .upload_btn, button:has-text("Upload files"), a:has-text("Upload files")',
+  toUpload
+)
+console.log('FILES_TRIGGERED=' + okFiles + ' COUNT=' + toUpload.length)
+if (!okFiles) {
+  throw new Error('Could not trigger itch.io file upload control')
+}
 
-const upDeadline = Date.now() + 240000
+const upDeadline = Date.now() + 360000
 while (Date.now() < upDeadline) {
   const uploading = await page.locator('.uploading, .progress_bar:visible').count().catch(() => 0)
   const rows = await page.locator('.uploader_row, .upload_row, .upload_card').count().catch(() => 0)
   if (rows >= toUpload.length && uploading === 0) break
-  await showBanner(page, `正在等待 ${toUpload.length} 份本地发行包上传完成…`)
-  await page.waitForTimeout(1200)
+  await showBanner(page, `正在等待 ${toUpload.length} 份发行包上传完成（当前可见 ${rows}/${toUpload.length}）…`)
+  await page.waitForTimeout(1500)
 }
-await page.waitForTimeout(1500)
+await page.waitForTimeout(1800)
 
 await page.evaluate(html => {
   for (const row of document.querySelectorAll('.uploader_row, .upload_row, li, div')) {
-    if (row.textContent?.includes('two-sided-suzhou-itch-demo.zip')) {
+    if (row.textContent?.includes('alley-of-a-hundred-tales-itch-demo.zip')) {
       for (const lbl of row.querySelectorAll('label')) {
         if (/played in the browser|浏览器/i.test(lbl.textContent || '')) {
           const cb = lbl.querySelector('input[type="checkbox"]') || document.getElementById(lbl.htmlFor)

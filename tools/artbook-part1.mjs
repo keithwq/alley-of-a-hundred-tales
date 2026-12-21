@@ -11,11 +11,11 @@ export function renderCoverAndPart1({ imgUri, pageNums = {} }) {
           <path d="M22 36 L25 20 Q32 14 39 20 L42 36" fill="none" stroke="#ffe59e" stroke-width="2.6" stroke-linecap="round"/>
         </svg>
         <div class="edition-kicker">
-          <div class="kicker-zh">《双面苏州》数字典藏版设定集 · 素烧粗陶 × 温润青白瓷</div>
-          <div class="kicker-en">TWO-SIDED SUZHOU · DIGITAL COLLECTOR EDITION ARTBOOK &amp; FOLKWAYS COMPENDIUM</div>
+          <div class="kicker-zh">《水巷百事》数字典藏版设定集 · 素烧粗陶 × 温润青白瓷</div>
+          <div class="kicker-en">ALLEY OF A HUNDRED TALES · DIGITAL COLLECTOR EDITION ARTBOOK</div>
         </div>
       </div>
-      <h1>双面苏州：古建与风物电子图册<span class="h1-en">Two-Sided Suzhou: Architecture &amp; Folkways Digital Artbook</span></h1>
+      <h1>水巷百事：古建与风物电子图册<span class="h1-en">Alley of a Hundred Tales: Architecture &amp; Folkways Artbook</span></h1>
       <p class="lead-bi">
         一面是千年平江路枕河水巷的粉墙黛瓦与评弹烟火，几站地铁向东便是金鸡湖畔温润如玉的青白瓷天际线。两面不撕裂、不焦虑对立，在同一块手捏黏土上织就古今交融的姑苏日常。<br>
         <span class="en-inline">On one side lies the thousand-year Pingjiang water-alley of whitewashed gables and Pingtan ballads; four metro stops east rises the warm celadon horizon of Jinji Lake—woven together on a single slab of hand-pinched clay.</span>
@@ -40,8 +40,8 @@ export function renderCoverAndPart1({ imgUri, pageNums = {} }) {
 
   <section id="sec-1">
     <h2>一、同一块黏土上的双釉美学 · Dual-Glaze Aesthetics on One Clay</h2>
-    <p>《双面苏州》摒弃冰冷锐利的写实玻璃幕墙与苦情生存套路，以<strong>双面苏绣（Double-Sided Su Embroidery）</strong>为空间母题：全城建筑与器物均由圆角焊接手捏黏土几何（<code>smoothClayGeo</code>）与多视角 HD-2D 纸片人共同构成，通过材质釉面与色温反差区分古今两核。</p>
-    <p class="en-p">Rejecting cold photorealistic glass and grim survival tropes, Two-Sided Suzhou models every gable, bridge, monument, and vessel from rounded hand-pinched clay geometry paired with multi-angle HD-2D paper sprites—uniting ancient and contemporary Suzhou through two distinct ceramic glazes.</p>
+    <p>《水巷百事》摒弃冰冷锐利的写实玻璃幕墙与苦情生存套路，以<strong>双面苏绣（Double-Sided Su Embroidery）</strong>为空间母题：全城建筑与器物均由圆角焊接手捏黏土几何（<code>smoothClayGeo</code>）与多视角 HD-2D 纸片人共同构成，通过材质釉面与色温反差区分古今两核。</p>
+    <p class="en-p">Rejecting cold photorealistic glass and grim survival tropes, Alley of a Hundred Tales models every gable, bridge, monument, and vessel from rounded hand-pinched clay geometry paired with multi-angle HD-2D paper sprites—uniting ancient and contemporary Suzhou through two distinct ceramic glazes.</p>
 
     <table>
       <thead>

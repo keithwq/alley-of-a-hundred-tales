@@ -50,7 +50,7 @@ export function parseQueue(text) {
       cards.set(id,{group,id,title,state,path,line,header,deps})
     } else if (heading && !header && line) heading.push(line)
   }
-  assert(cards.size || (!group && /^# (?:18city|双面苏州) 唯一任务队列/.test(text)),'未找到任务卡')
+  assert(cards.size || (!group && /^# (?:18city|双面苏州|水巷百事) 唯一任务队列/.test(text)),'未找到任务卡')
   return [...cards.values()]
 }
 

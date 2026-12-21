@@ -1,8 +1,8 @@
 import { UI_TEXT, tx } from './i18n.mjs'
 
-export const WORLD_SAVE_KEY = 'two_sided_suzhou/world/v2'
-export const ALMANAC_SAVE_KEY = 'two_sided_suzhou/almanac/v2'
-export const FAN_ART_SAVE_KEY = 'two_sided_suzhou/fan_art/v2'
+export const WORLD_SAVE_KEY = 'alley_of_a_hundred_tales/world/v2'
+export const ALMANAC_SAVE_KEY = 'alley_of_a_hundred_tales/almanac/v2'
+export const FAN_ART_SAVE_KEY = 'alley_of_a_hundred_tales/fan_art/v2'
 
 export const TIME_PERIODS = ['dawn', 'afternoon', 'dusk', 'night']
 

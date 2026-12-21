@@ -155,7 +155,7 @@ export const SPACES = {
     doorHint: { zh: '青白流线 · 古今苏工策展与国际买手对接', en: 'Celadon Curves · Heritage Curation & Collectors' },
     demoTeaser: {
       zh: '温润青白瓷弧墙内正布展《双面绣姑苏》。在 $4.99 完整版中，可将你在平江路淘到的古籍、亲题的苏扇或茶器铺联名款带进湖滨展厅，成为横跨古今的双城策展合伙人。',
-      en: 'Inside the celadon-glazed pavilion, curators prepare "Two-Sided Suzhou." Unlock the $4.99 Complete Edition to bring Pingjiang curios, fans, and shop collaborations onto the global lakeside stage.'
+      en: 'Inside the celadon-glazed pavilion, curators prepare "Double-Silk Suzhou." Unlock the $4.99 Complete Edition to bring Pingjiang curios, fans, and shop collaborations onto the global lakeside stage.'
     }
   }
 }
@@ -346,7 +346,7 @@ export function buildSpatialDrama(spaceId, hotspotId, state) {
             },
             {
               id: 'open_almanac',
-              label: { zh: '翻阅《双面苏州·百态履历图鉴》', en: 'Open Suzhou Life Almanac' },
+              label: { zh: '翻阅《水巷百事·百态履历图鉴》', en: 'Open Alley of a Hundred Tales Almanac' },
               specialAction: 'open_almanac'
             }
           ]
@@ -1224,7 +1224,7 @@ export function buildSpatialDrama(spaceId, hotspotId, state) {
       nodes: {
         root: {
           speaker: { zh: '湖滨主策展人·沈清 Clara', en: 'Chief Curator Clara Shen' },
-          title: { zh: '青白瓷流线展厅 ·《双面绣姑苏》特展', en: 'Celadon Lakeside Pavilion · "Two-Sided Suzhou" Exhibition' },
+          title: { zh: '青白瓷流线展厅 ·《双面绣姑苏》特展', en: 'Celadon Lakeside Pavilion · "Double-Silk Suzhou" Exhibition' },
           subtitle: { zh: '古今交融高光舞台 · 连接平江烟火与世界目光', en: 'Where Pingjiang Craft Meets Global Collectors' },
           paragraphs: [
             {

@@ -24,7 +24,7 @@ const MIME = {
 const REDIRECTS = {
   '/gallery': '/output/sz04-showcase/gallery.html',
   '/ost': '/output/collector/ost/ost-player.html',
-  '/artbook': '/output/collector/two-sided-suzhou-artbook-bilingual.pdf',
+  '/artbook': '/output/collector/alley-of-a-hundred-tales-artbook-bilingual.pdf',
   '/artbook-html': '/output/collector/artbook-preview.html'
 }
 
@@ -97,5 +97,5 @@ const server = createServer((req, res) => {
 })
 
 server.listen(PORT, HOST, () => {
-  console.log(`Two-Sided Suzhou local server ready at http://${HOST}:${PORT}/`)
+  console.log(`Alley of a Hundred Tales local server ready at http://${HOST}:${PORT}/`)
 })

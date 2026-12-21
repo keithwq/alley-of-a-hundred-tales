@@ -37,10 +37,10 @@ try {
     <svg viewBox="0 0 630 500" style="position:absolute;inset:0"><line x1="390" y1="0" x2="265" y2="500" stroke="#f0c86e" stroke-width="3"/></svg>
     <div style="position:absolute;left:22px;bottom:20px;right:22px;display:flex;align-items:flex-end;justify-content:space-between;color:#fff8ea">
       <div style="display:flex;align-items:center;gap:12px">
-        <div style="width:54px;height:54px;border-radius:12px;background:#b9402e;border:2px solid #f2cf92;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.1"><span style="font-size:15px">双面</span><span style="font-size:13px">姑苏</span></div>
-        <div><div style="font-size:27px;font-weight:800;letter-spacing:1px;text-shadow:0 2px 10px rgba(0,0,0,.5)">双面苏州</div><div style="font-size:14px;color:#f3d692;font-weight:700">Two-Sided Suzhou · HD-2D Dual-Glaze Clay</div></div>
+        <div style="width:54px;height:54px;border-radius:12px;background:#b9402e;border:2px solid #f2cf92;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.1"><span style="font-size:15px">水巷</span><span style="font-size:13px">百事</span></div>
+        <div><div style="font-size:22.5px;font-weight:800;letter-spacing:.3px;text-shadow:0 2px 10px rgba(0,0,0,.55)">Alley of a Hundred Tales</div><div style="font-size:14px;color:#f3d692;font-weight:700">水巷百事 · HD-2D Dual-Glaze Clay Drama</div></div>
       </div>
-      <span style="background:rgba(43,89,98,.92);border:1px solid #9ad0d2;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700">HTML5 · 中 / EN</span>
+      <span style="background:rgba(43,89,98,.92);border:1px solid #9ad0d2;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700">HTML5 · EN / 中</span>
     </div></body>`)
   await cov.waitForTimeout(150)
   await cov.screenshot({ path: pOut('cover-630x500.png') })

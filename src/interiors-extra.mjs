@@ -481,7 +481,7 @@ export function populateExpandedRoom(shopId, scene, kit) {
     })
     clickableMeshes = [floor]
 
-    const plaque = makePlaqueMesh('双面绣姑苏 · 湖滨艺术馆', 'TWO-SIDED SUZHOU PAVILION', '#25474e', '#d6ece9', { width: 2.55 })
+    const plaque = makePlaqueMesh('双面绣姑苏 · 湖滨艺术馆', 'DOUBLE-SILK SUZHOU PAVILION', '#25474e', '#d6ece9', { width: 2.55 })
     plaque.position.set(0, 2.46, -2.66)
     scene.add(plaque)
 

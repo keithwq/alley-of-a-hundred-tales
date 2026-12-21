@@ -32,7 +32,7 @@ function makeDummyTexBank() {
 test('REDLINE-1 七条否决红线检查：无重生18岁/无三天或十五天剧终上限/无22:00宵禁/无第二个古镇/无现实卖票货架', () => {
   const html = readFileSync('src/page.html', 'utf8')
   assert.doesNotMatch(html, /重生18岁|高考暑假|旧信/)
-  assert.match(html, /双面苏州 · Two-Sided Suzhou/)
+  assert.match(html, /Alley of a Hundred Tales · 水巷百事/)
 
   let s = createInitialWorldState()
   assert.equal(s.stage, 'pingjiang_street', '开局首帧必须直入平江路 1:1 实景')
@@ -127,9 +127,9 @@ test('DRAMA-2 蝴蝶效应与 3D 空间外观联动：盘店换木雕店招、�
 test('I18N & TIER 原生中英双语切换与 itch.io Demo / Full 门禁分级', () => {
   setLang('en')
   assert.equal(getLang(), 'en')
-  assert.equal(tx(UI_TEXT.gameTitle), 'Two-Sided Suzhou')
+  assert.equal(tx(UI_TEXT.gameTitle), 'Alley of a Hundred Tales')
   setLang('zh')
-  assert.equal(tx(UI_TEXT.gameTitle), '双面苏州')
+  assert.equal(tx(UI_TEXT.gameTitle), '水巷百事')
 
   const demoState = createInitialWorldState({ tier: 'demo' })
   const fullState = createInitialWorldState({ tier: 'full' })

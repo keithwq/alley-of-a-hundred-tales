@@ -79,7 +79,7 @@ if (!process.argv[2]) {
 
 const pjGlbBytes = read(pjGlbPath)
 const report = {
-  project: 'two-sided-suzhou',
+  project: 'alley-of-a-hundred-tales',
   tier,
   city: city.id,
   hashes: {

@@ -346,7 +346,7 @@ export function createOverlayController({
         <div class="tssz-dialog-head">
           <div>
             <span class="tssz-speaker">${tx(originInfo.name, lang)} · ${getStreetStandingSummary(state, lang)}</span>
-            <h3>${lang === 'en' ? 'Suzhou Life Almanac & Street Chronicle' : '双面苏州 · 百态履历与市井长卷'}</h3>
+            <h3>${lang === 'en' ? 'Alley of a Hundred Tales · Life Almanac' : '水巷百事 · 百态履历与市井长卷'}</h3>
             <small class="tssz-sub">${lang === 'en' ? `Visited ${almanac.visitedSpaces.length} spaces · No ending countdown` : `已踏足 ${almanac.visitedSpaces.length} 处空间 · 无剧终倒计时`}</small>
           </div>
           <button type="button" class="tssz-close" id="dlg-close">×</button>

@@ -1,4 +1,4 @@
-export const LANG_KEY = 'two_sided_suzhou/lang'
+export const LANG_KEY = 'alley_of_a_hundred_tales/lang'
 
 const SUPPORTED = new Set(['zh', 'en'])
 
@@ -55,9 +55,9 @@ export function tx(value, lang = currentLang) {
 }
 
 export const UI_TEXT = {
-  gameTitle: { zh: '双面苏州', en: 'Two-Sided Suzhou' },
-  sealMain: { zh: '双面', en: 'SUZHOU' },
-  sealSub: { zh: '姑苏', en: 'DUAL' },
+  gameTitle: { zh: '水巷百事', en: 'Alley of a Hundred Tales' },
+  sealMain: { zh: '水巷', en: 'ALLEY' },
+  sealSub: { zh: '百事', en: 'TALES' },
   demoBadge: { zh: '网页试玩版 Demo', en: 'Browser Demo' },
   fullBadge: { zh: '完整典藏架构', en: 'Complete Edition' },
   dayFmt: {

@@ -157,8 +157,8 @@ for (const tr of TRACK_SPECS) {
 writeFileSync(`${outDir}/ost-manifest.json`, JSON.stringify(manifest, null, 2) + '\n')
 
 const readmeLines = [
-  '# 《双面苏州》江南水巷评弹与青白瓷原声音乐集',
-  '# Two-Sided Suzhou · Original Dual-Glaze Soundtrack (44.1 kHz / 16-bit Stereo WAV)',
+  '# 《水巷百事》江南水巷评弹与青白瓷原声音乐集',
+  '# Alley of a Hundred Tales · Original Dual-Glaze Soundtrack (44.1 kHz / 16-bit Stereo WAV)',
   '',
   '本原声包收录于 7.99 美元数字典藏档（Digital Collector Edition），基于项目内 WebAudio 双釉声景基因离线精混母带制成：西岸千年平江路采用丝弦琵琶轮指、三弦、江南竹笛与枕河摇橹水波；东岸金鸡湖采用非谐波青白瓷钟磬泛音与暮色空间混响。',
   '',
@@ -170,15 +170,15 @@ const readmeLines = [
 ]
 writeFileSync(`${outDir}/TRACKLIST-README.md`, readmeLines.join('\n') + '\n')
 
-const playerHtml = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>双面苏州 · 双釉江南原声离线播放器</title>
+const playerHtml = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Alley of a Hundred Tales · 水巷百事原声离线播放器</title>
 <style>body{margin:0;padding:36px 20px;background:#f7f2e7;color:#1f2933;font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
 .wrap{max-width:780px;margin:0 auto;background:#fffdf8;border:1px solid #d9ccb4;border-radius:14px;padding:28px 32px;box-shadow:0 10px 28px rgba(31,63,71,.08)}
 h1{margin:0 0 6px;color:#1f3f47;font-size:22px}p.sub{margin:0 0 22px;color:#52606d;font-size:13.5px}
 .tr{border:1px solid #e4dac7;border-radius:10px;padding:14px 16px;margin-bottom:12px;background:#faf6ec}
 .tr strong{color:#1f3f47;font-size:15px}.tr em{color:#8c5424;font-style:normal;font-size:13px;margin-left:8px}
 .meta{font-size:12.5px;color:#52606d;margin:4px 0 10px}audio{width:100%;height:36px}</style>
-<body><div class="wrap"><h1>《双面苏州》江南水巷评弹与青白瓷原声音乐集</h1>
-<p class="sub">Two-Sided Suzhou Original Dual-Glaze Soundtrack · 44.1 kHz / 16-bit Uncompressed Stereo WAV</p>
+<body><div class="wrap"><h1>《水巷百事》江南水巷评弹与青白瓷原声音乐集</h1>
+<p class="sub">Alley of a Hundred Tales Original Dual-Glaze Soundtrack · 44.1 kHz / 16-bit Uncompressed Stereo WAV</p>
 ${manifest.map(m => `<div class="tr"><div><strong>${m.id} · ${m.titleZh}</strong><em>${m.titleEn}</em></div><div class="meta">${m.modeZh} · 0:${m.durationSec}</div><audio controls preload="metadata" src="${m.file}"></audio></div>`).join('\n')}
 </div></body></html>\n`
 writeFileSync(`${outDir}/ost-player.html`, playerHtml)

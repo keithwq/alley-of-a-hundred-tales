@@ -1,4 +1,4 @@
-# 双面苏州 · Two-Sided Suzhou 协作与交付规范
+# Alley of a Hundred Tales · 水巷百事 协作与交付规范
 
 ## 唯一基线准则
 

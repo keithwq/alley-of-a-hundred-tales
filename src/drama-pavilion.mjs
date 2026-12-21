@@ -54,7 +54,7 @@ export function buildEastGalleryChainDrama(state) {
     nodes: {
       root: {
         speaker: { zh: '湖滨主策展人·沈清 Clara', en: 'Chief Curator Clara Shen' },
-        title: { zh: '青白瓷流线展厅 ·《双面绣姑苏》特展', en: 'Celadon Lakeside Pavilion · "Two-Sided Suzhou" Exhibition' },
+        title: { zh: '青白瓷流线展厅 ·《双面绣姑苏》特展', en: 'Celadon Lakeside Pavilion · "Double-Silk Suzhou" Exhibition' },
         subtitle: state.worldMutations.eastExhibitInstalled
           ? { zh: '中央 3D 金丝双面绣屏风与户外青瓷铭牌已落成', en: '3D Gold-Silk Screen & Outdoor Stele Installed' }
           : { zh: '古今交融高光舞台 · 连接平江烟火与世界目光', en: 'Where Pingjiang Craft Meets Global Collectors' },

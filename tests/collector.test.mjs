@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 
 test('COLLECTOR-1 7.99美元典藏版中英双语图册PDF与七条红线、页码锚点及字号底线校验', () => {
-  const pdfPath = 'output/collector/two-sided-suzhou-artbook-bilingual.pdf'
+  const pdfPath = 'output/collector/alley-of-a-hundred-tales-artbook-bilingual.pdf'
   const repPath = 'output/collector/artbook-report.json'
   assert.ok(existsSync(pdfPath) && existsSync(repPath), '典藏版双语图册 PDF 与质检报告须已生成')
 

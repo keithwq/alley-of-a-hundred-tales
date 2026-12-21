@@ -33,7 +33,7 @@ const CSS = `
   margin: 18mm 16mm 20mm;
   background: var(--bg);
   @bottom-left {
-    content: "双面苏州古建与风物电子图册 · Two-Sided Suzhou Collector Artbook";
+    content: "Alley of a Hundred Tales · 水巷百事古建与风物电子图册";
     font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     font-size: 9.5pt;
     color: var(--muted);
@@ -106,7 +106,7 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 `
 
 function buildHtml(pageNums) {
-  return `<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><title>双面苏州古建与风物电子图册 · Two-Sided Suzhou Artbook</title><style>${CSS}</style></head><body><main class="document-flow">${renderCoverAndPart1({ imgUri, pageNums })}${renderPart2({ imgUri, ostManifest })}</main></body></html>`
+  return `<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><title>Alley of a Hundred Tales · 水巷百事古建与风物电子图册</title><style>${CSS}</style></head><body><main class="document-flow">${renderCoverAndPart1({ imgUri, pageNums })}${renderPart2({ imgUri, ostManifest })}</main></body></html>`
 }
 
 function extractPdfDestPages(pdfBuf) {
@@ -146,7 +146,7 @@ try {
   const pass2 = extractPdfDestPages(pdfBytes)
   assert.deepEqual(pass2.pageNums, pass1.pageNums, 'Pass 2 TOC page numbers shifted')
 
-  const pdfPath = `${outDir}/two-sided-suzhou-artbook-bilingual.pdf`
+  const pdfPath = `${outDir}/alley-of-a-hundred-tales-artbook-bilingual.pdf`
   writeFileSync(pdfPath, pdfBytes)
   const report = {
     pdfPath,
